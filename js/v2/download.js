@@ -74,11 +74,17 @@
 
   var systeme = systemeDetecte();
 
+  var estMobile = systeme === "mobile" || window.matchMedia("(pointer: coarse) and (max-width: 767px)").matches;
+
   /* Page anglaise (/en/download) : même motif que visionneuse.js. */
   var EN = (document.documentElement.lang || "fr").slice(0, 2) === "en";
 
   if (ligneReco) {
-    if (systeme === "windows") {
+    if (estMobile) {
+      ligneReco.textContent = EN
+        ? "AZERTY Global installs from a computer — send yourself the link below."
+        : "AZERTY Global s’installe depuis un ordinateur — envoyez-vous le lien ou essayez 4 gestes au doigt.";
+    } else if (systeme === "windows") {
       ligneReco.textContent = EN
         ? "Windows detected. The Microsoft Store app is recommended."
         : "Windows détecté — l’application Microsoft Store est recommandée.";
@@ -90,14 +96,10 @@
       ligneReco.textContent = EN
         ? "Linux detected. An installation script is provided, explained below."
         : "Linux détecté — un script d’installation est fourni, expliqué plus bas.";
-    } else if (systeme === "mobile") {
-      ligneReco.textContent = EN
-        ? "AZERTY Global installs from a computer. Send yourself the link below."
-        : "AZERTY Global s’installe depuis un ordinateur — envoyez-vous le lien plus bas.";
     }
   }
 
-  if (systeme === "macos" || systeme === "linux") {
+  if (!estMobile && (systeme === "macos" || systeme === "linux")) {
     activerOnglet(systeme, false);
     if (ctaPrincipal) {
       if (EN) {
@@ -114,27 +116,56 @@
   /* ——— Relais mobile : partager ou copier le lien de la page ——— */
 
   var relais = document.querySelector("[data-relais-mobile]");
-  if (relais && (systeme === "mobile" || window.matchMedia("(pointer: coarse) and (max-width: 767px)").matches)) {
+  if (relais && estMobile) {
     relais.hidden = false;
     var confirmation = relais.querySelector("[data-relais-confirmation]");
     var boutonCopie = relais.querySelector("[data-relais-copie]");
     var boutonPartage = relais.querySelector("[data-relais-partage]");
     var url = EN ? "https://azerty.global/en/download" : "https://azerty.global/download";
 
-    if (boutonCopie) {
-      boutonCopie.addEventListener("click", function () {
-        var confirmer = function () {
-          if (confirmation) confirmation.textContent = EN ? "Link copied." : "Lien copié.";
-          if (window.AGMesure) window.AGMesure.evenement("relais_mobile", { moyen: "copie" });
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(confirmer, function () {
-            if (confirmation) confirmation.textContent = url;
+    function copierLien(boutonRetour) {
+      var confirmer = function () {
+        if (confirmation) confirmation.textContent = EN ? "Link copied." : "Lien copié.";
+        if (boutonRetour) {
+          var libelle = boutonRetour.dataset.libelleInitial || boutonRetour.textContent;
+          boutonRetour.dataset.libelleInitial = libelle;
+          boutonRetour.textContent = EN ? "Link copied" : "Lien copié";
+          clearTimeout(boutonRetour._minuterieCopie);
+          boutonRetour._minuterieCopie = setTimeout(function () { boutonRetour.textContent = libelle; }, 3000);
+        }
+        if (window.AGMesure) window.AGMesure.evenement("relais_mobile", { moyen: "copie" });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(confirmer, function () {
+          if (confirmation) confirmation.textContent = url;
+        });
+      } else if (confirmation) {
+        confirmation.textContent = url;
+      }
+    }
+
+    if (ctaPrincipal) {
+      ctaPrincipal.textContent = EN ? "Send the link to my computer" : "Envoyer le lien à mon ordinateur";
+      ctaPrincipal.href = "#relais-mobile";
+      ctaPrincipal.removeAttribute("target");
+      ctaPrincipal.removeAttribute("rel");
+      ctaPrincipal.addEventListener("click", function (evenement) {
+        if (navigator.share) {
+          evenement.preventDefault();
+          navigator.share({ title: EN ? "Download AZERTY Global" : "Télécharger AZERTY Global", url: url }).then(function () {
+            if (window.AGMesure) window.AGMesure.evenement("relais_mobile", { moyen: "partage" });
+          }, function () {
+            /* partage annulé : rien à faire */
           });
-        } else if (confirmation) {
-          confirmation.textContent = url;
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          evenement.preventDefault();
+          copierLien(ctaPrincipal);
         }
       });
+    }
+
+    if (boutonCopie) {
+      boutonCopie.addEventListener("click", function () { copierLien(boutonCopie); });
     }
 
     if (boutonPartage && navigator.share) {

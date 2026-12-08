@@ -170,3 +170,19 @@ for (const route of ['/download', '/en/download']) {
     await assertCleanPage(network);
   });
 }
+
+test('/download sur mobile Android : le CTA principal bascule sur le relais ordinateur', async ({ browser }) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Mobile Safari/537.36'
+  });
+  const page = await ctx.newPage();
+  await page.goto('/download');
+  const cta = page.locator('[data-cta-principal]');
+  await expect(cta).toHaveText('Envoyer le lien à mon ordinateur');
+  await expect(cta).toHaveAttribute('href', '#relais-mobile');
+  await expect(page.locator('#relais-mobile')).toBeVisible();
+  await ctx.close();
+});

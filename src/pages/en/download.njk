@@ -131,7 +131,7 @@ eleventyComputed:
     <div class="conteneur">
       <h2>Install on your computer</h2>
 
-      <div class="relais-mobile" data-relais-mobile hidden>
+      <div class="relais-mobile" id="relais-mobile" data-relais-mobile hidden>
         <h3 class="texte-corps">On a phone or tablet?</h3>
         <p class="texte-petit texte-2">
           AZERTY Global installs from a computer. Send yourself the link to this page,
@@ -194,9 +194,9 @@ eleventyComputed:
             <h3>Business kit: signed MSIX</h3>
             <p class="canal__contexte">Microsoft Store blocked, managed computer or deployment across a fleet.</p>
             <ul class="canal__faits">
-              <li>Direct installation for Windows 10 and 11</li>
+              <li>Direct installation for Windows 10 and 11 (x64 and ARM64)</li>
               <li>Signed by the Association pour la Modernisation du Clavier Français</li>
-              <li>ZIP kit: signed MSIX, deployment sheet for IT departments (in French), printable materials</li>
+              <li>ZIP kit ({{ telechargements.tailleLisible(telechargements.kit('entreprise').octets) }}): signed MSIX, <strong>ADMX/ADML</strong> Group Policy templates (8&nbsp;settings), IT deployment sheet (in French), printable materials</li>
             </ul>
             <a href="{{ telechargements.kit('entreprise').url }}"
               id="btn-download-msix"
@@ -394,7 +394,12 @@ eleventyComputed:
         <div class="canaux">
           <article class="canal">
             <h3>Linux installer</h3>
-            <p class="canal__contexte">Ubuntu, Debian, Fedora, Arch, etc. Installation script included.</p>
+            <p class="canal__contexte">Ubuntu, Debian, Fedora, Arch and derivatives — Wayland and X11.</p>
+            <ul class="canal__faits">
+              <li>Native <strong>XKB</strong> layout + <code>~/.XCompose</code> (all dead keys included)</li>
+              <li>Works on GNOME, KDE Plasma and standard desktops</li>
+              <li>Archive ({{ telechargements.tailleLisible(telechargements.kit('linux').octets) }}), auditable installation script included</li>
+            </ul>
             <a href="{{ telechargements.kit('linux').url }}"
               id="btn-download-linux"
               data-mesure="telechargement" data-mesure-os="linux" data-mesure-canal="r2"
@@ -403,7 +408,7 @@ eleventyComputed:
             <p class="canal__note">This file still installs the 2026 layout. 2026.1 arrives with version 1.3.0 of the app.</p>
             {% endif %}
             <details class="notice">
-              <summary>Installation instructions</summary>
+              <summary>Installation instructions and checksum</summary>
               <div class="notice__contenu prose">
                 <p><strong>1. Unzip and open a terminal</strong> in the extracted folder.</p>
                 <p><strong>2. Run the script:</strong></p>
@@ -415,6 +420,7 @@ eleventyComputed:
                 KDE / Plasma: System Settings → Keyboard → Layouts → Add →
                 French (AZERTY Global).</p>
                 <p><strong>Check:</strong> press the key marked <kbd>;</kbd>. It should type a period. <a href="/en/guide">One-keystroke check in the guide</a>.</p>
+                <p><strong>SHA-256</strong> ({{ telechargements.kit('linux').fichier }}): <code>{{ telechargements.kit('linux').sha256 }}</code></p>
               </div>
             </details>
             <details class="notice">
@@ -597,7 +603,7 @@ eleventyComputed:
         </a>
         <a href="/testeur" hreflang="fr" class="etape-suivante">
           <strong>Try it in your browser<span class="visuellement-cache"> (in French)</span></strong>
-          <p>Three exercises on your keyboard, nothing to install</p>
+          <p>7 à-la-carte challenges with live comparison, nothing to install</p>
         </a>
         <a href="/en/faq" class="etape-suivante">
           <strong>Help and FAQ</strong>

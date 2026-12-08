@@ -191,8 +191,10 @@ jsonLd:
       <div class="prose">
         <p>
           Trois canaux existent, et un seul convient à un parc verrouillé&nbsp;: le
-          <strong>MSIX signé AMCF</strong>, que votre service informatique déploie en GPO ou
-          en Intune, sans passer par le Microsoft Store et sans SmartScreen. Là où le Store
+          <strong>MSIX signé AMCF (v{{ telechargements.kit('entreprise').version }})</strong>,
+          fourni dans le <a href="/download#installation">kit entreprise ZIP</a> avec son empreinte
+          SHA-256 et ses modèles <strong>ADMX/ADML</strong> (8&nbsp;stratégies de groupe pour GPO,
+          Intune ou SCCM), sans passer par le Microsoft Store et sans SmartScreen. Là où le Store
           est ouvert, l’<strong>application Microsoft Store</strong> s’installe sans droits
           administrateur. L’<strong>installateur EXE</strong> demande des droits
           administrateur et déclenche SmartScreen&nbsp;: il ne convient pas à un parc.
@@ -206,8 +208,9 @@ jsonLd:
             suspend AZERTY Global sans désinstallation ni redémarrage. Avec l’installateur
             EXE, sous macOS et sous Linux, on repasse à l’AZERTY habituel dans les paramètres de
             langue.</li>
-          <li>Sous macOS et Linux, la disposition est un fichier de description clavier, à
-            déposer par vos outils habituels de gestion de configuration.</li>
+          <li>Sous Linux (<strong>XKB et <code>.XCompose</code></strong>, Wayland et X11) et sous
+            macOS (<code>.keylayout</code>), la disposition se déploie par vos outils habituels de
+            gestion de configuration.</li>
         </ul>
       </div>
     </div>
@@ -283,7 +286,7 @@ jsonLd:
       <details class="notice" id="gpo-intune">
         <summary>Comment déployer sur un parc, en GPO ou en Intune&#8239;?</summary>
         <div class="notice__contenu prose">
-          <p>Par le <strong>kit entreprise MSIX signé AMCF</strong> (version&nbsp;1.3.0 disponible hors Store sur <a href="/download">la page téléchargement</a>, avec empreinte SHA-256, note Intune / SCCM / GPO et modèle d’administration <strong>ADMX/ADML</strong> offrant 8&nbsp;stratégies de groupe&nbsp;: notifications, liens sortants, lancement à la session, langue, statistiques, leçons). Détail complet dans la <a href="/assets/fiche-dsi-azerty-global-mairies.pdf" download>fiche DSI (PDF)</a> ou par mail à <!--email_off--><a href="mailto:pilote@azerty.global">pilote@azerty.global</a><!--/email_off-->.</p>
+          <p>Par le <strong>kit entreprise MSIX signé AMCF</strong> (version&nbsp;{{ telechargements.kit('entreprise').version }} disponible hors Store sur <a href="/download#installation">la page téléchargement</a>, avec empreinte SHA-256, note Intune / SCCM / GPO et modèle d’administration <strong>ADMX/ADML</strong> offrant 8&nbsp;stratégies de groupe&nbsp;: notifications, liens sortants, lancement à la session, langue, statistiques, leçons). Détail complet dans la <a href="/assets/fiche-dsi-azerty-global-mairies.pdf" download>fiche DSI (PDF)</a> ou par mail à <!--email_off--><a href="mailto:pilote@azerty.global">pilote@azerty.global</a><!--/email_off-->.</p>
         </div>
       </details>
 

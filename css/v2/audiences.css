@@ -51,6 +51,15 @@
   margin-block-start: var(--e-5);
 }
 
+/* Sous 480 px, les boutons empilés prennent la largeur utile pour éviter
+   l'effet d'escalier entre trois libellés de longueurs différentes. */
+@media (max-width: 479px) {
+  .hero-audience__actions .bouton {
+    flex: 1 1 100%;
+    max-width: 26rem;
+  }
+}
+
 /* Renvoi vers les pages voisines. Petit corps : borné en `rem` le 2026-08-29 pour
    s'aligner sur le paragraphe voisin, mais 36rem tenaient 89 à 95 caractères par
    ligne (mesure du 2026-10-19), au-delà de la règle du 68ch. Retour à `68ch` : la
