@@ -427,6 +427,16 @@ test('11 bis ·une touche morte seule se voit : message, touche allumée ; l’a
   await expect(zone).toHaveValue('´€´è´');
 });
 
+test('11 ter · chaînage de touches mortes : ^ puis ´ puis a donne ấ', async ({ page }) => {
+  await ouvrir(page);
+  const zone = zoneTexte(page);
+  await presser(zone, { code: 'BracketLeft', key: 'Dead' });
+  await presser(zone, { code: 'Quote', key: 'Dead' });
+  await expect(zone).toHaveValue('');
+  await presser(zone, { code: 'KeyQ', key: 'a' });
+  await expect(zone).toHaveValue('ấ');
+});
+
 test('12 · une frappe sans caractère à ce niveau n’écrit rien et le dit ; @ a sa ligne, é seul non', async ({ page }) => {
   await ouvrir(page);
   const zone = zoneTexte(page);

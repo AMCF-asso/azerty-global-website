@@ -1805,6 +1805,12 @@
 
         if (/^dk_/.test(valeur)) {
           if (morteEnAttente) {
+            var chainee = donnees.deadkeyChains && donnees.deadkeyChains[morteEnAttente] && donnees.deadkeyChains[morteEnAttente][valeur];
+            if (chainee && donnees.deadkeys[chainee]) {
+              morteEnAttente = chainee;
+              sortie.textContent = T.tapezUneLettre(nomDeMorte(chainee));
+              return;
+            }
             /* Deux touches mortes : la seconde vaut son accent d'espacement
                dans la table de la première (deux fois la même donne
                l'accent combinant). Sinon, les deux accents s'écrivent. */
