@@ -1,125 +1,14 @@
-/* Testeur v2 — la page /testeur : un parcours de trois étapes, et deux outils
-   (« Taper librement », « Chercher un caractère ») qui partagent le même clavier.
+/* Testeur v3 — page /testeur (refonte 2026-12-08).
+   Sept micro-défis à la carte (15 s chacun, zéro sondage bloquant) avec miroir
+   temps réel contre l'AZERTY traditionnel de Windows, compteur vécu des
+   habitudes conservées, clavier virtuel cliquable, essai intégré dans la
+   recherche, démo tactile 4 gestes sur mobile et mode stand OSXP (`?stand=1`).
 
-   Portage de la maquette retenue par Antoine le 2026-09-21 (variante C), refondu
-   le 2026-11-11 (lot 1 de la refonte) : la page s'ouvre sur le parcours, prêt à
-   taper, sans clic ; le clavier reste en place quand on change de vue.
+   Interface publique conservée (`window.Testeur`) :
+   pret, moteur, vue, surVue, enregistrerVue, allumer, eteindre, poserNiveau,
+   annoncer, montage, profilComplet, simulerTouche.
 
-   Ce que le testeur ne fait pas : reprise du parcours d'une visite à l'autre.
-   Rien n'est écrit sur l'appareil, et la saisie n'est jamais envoyée : seuls
-   partent les événements de mesure sans contenu (`testeur_debut`,
-   `testeur_etape`, `testeur_fin`, via mesure.js). La chaîne `/js/tester-*.js`
-   reste en place : la modale de la home v1 l'utilise toujours par
-   `lazy-tester.js`.
-
-   Les positions de touches et les caractères ne sont jamais écrits ici : ils
-   sortent de `/tester/azerty-global.json` (table de frappe, huit niveaux),
-   de `/data/AZERTY Global.json` (dessin canonique) et de
-   `/data/AZERTY Traditionnel.json` (nom gravé sur la touche physique). Le calcul
-   sans page (niveau, geste, composition) est dans `js/v2/testeur-moteur.js`.
-
-   CSP : `script-src 'self'`. Fichier externe, aucun `style=`, aucun `<style>`.
-
-   ══════════════════════════════════════════════════════════════════════════
-   INTERFACE POUR LES VUES : `window.Testeur`
-   ══════════════════════════════════════════════════════════════════════════
-   Les lots 2 (« Taper librement », `testeur-libre.js`) et 3 (« Chercher un
-   caractère », `testeur-recherche.js`) n'ont PAS le droit de modifier ce fichier
-   ni `testeur.njk` : tout ce qu'ils doivent piloter passe par cet objet. Il est
-   posé de façon synchrone à l'exécution de ce script, avant tout chargement,
-   donc disponible dans les scripts qui le suivent (tous en `defer`, dans
-   l'ordre de `testeur.njk`). Absent sur une page sans `#testeur` : une coquille
-   commence par `if (!window.Testeur) return;`. Sur tactile, où le testeur ne
-   démarre pas, l'objet existe mais `pret` ne se résout jamais : ni `entrer` ni
-   `frappe` ne sont appelés.
-
-   Les trois vues : 'parcours' (par défaut, interne), 'libre' et 'recherche'.
-   Les vues 'libre' et 'recherche' ont un point de montage dans la page,
-   `<section data-montage="…">` avec son titre, vide : la vue y construit son
-   interface. Le clavier, lui, ne bouge pas.
-
-   Testeur.pret : Promise
-       Résolue, avec le moteur du lot 0 (`TesteurMoteur.creer(…)`), quand les trois
-       fichiers de données sont chargés. Ne rejette jamais : si le chargement
-       échoue, elle reste en attente et la page affiche son message d'erreur.
-       Tant qu'elle n'est pas résolue, ni `entrer` ni `frappe` ne sont appelés.
-       Le moteur donne `trouverGeste`, `ligneGeste`, `chercherCaractere`,
-       `composer`, `estMorte`, `nommerCaractere`, `lireCaractere`, etc.
-
-   Testeur.moteur : le même moteur, ou null avant `pret`.
-
-   Testeur.vue() → 'parcours' | 'libre' | 'recherche'
-   Testeur.vue(nom) → nom, ou false si le nom est inconnu
-       Change de vue : la zone au-dessus du clavier change, le clavier reste. Le
-       parcours garde son étape, sa cible et sa saisie : y revenir reprend là où
-       on l'a laissé (une pause de réussite en cours est jouée avant de partir).
-       Quitter une vue éteint les touches allumées et rend le niveau réel.
-
-   Testeur.surVue(rappel) → fonction de désabonnement
-       `rappel(nom, precedent)` est appelé après chaque changement de vue.
-
-   Testeur.enregistrerVue(nom, { entrer, sortir, frappe })
-       `nom` : 'libre' ou 'recherche'. Tous les crochets sont facultatifs.
-       entrer({ montage, moteur, vue, precedent })
-           La vue devient active (le point de montage est visible, `moteur` est
-           chargé). Appelé aussi tout de suite si la vue est déjà active quand
-           elle s'enregistre.
-       sortir()
-           La vue cesse d'être active.
-       frappe(info)
-           La vue active reçoit les frappes ; le parcours ne les traite plus tant
-           qu'une autre vue est active. Appelé à chaque keydown ET keyup (y compris
-           les répétitions et les touches de modification), pour toute cible du
-           composant ou du corps de page (pas les liens, boutons, listes) : un
-           champ posé dans le point de montage reçoit donc ses frappes aussi.
-           `info` :
-             type       'keydown' ou 'keyup'
-             evenement  l'événement natif (`repeat`, `key`, `code`, `preventDefault`)
-             code       le `code` de la touche, recodé pour macOS (`moteur.recoder`)
-             position   la position de la touche sur le dessin (« E02 »…), ou null
-             niveau     le niveau réel des modificateurs, 0 à 7 (AltGr×4 + Verr. Maj.×2
-                        + Maj×1 ; `moteur.modificateurs[niveau]` les nomme)
-             caractere  le caractère que le moteur produit à ce niveau ; pour une
-                        touche morte, son identifiant (« dk_circumflex ») ; null
-                        pour une touche de commande ou sans caractère à ce niveau
-             morte      true si `caractere` est une touche morte (`moteur.composer`
-                        combine une touche morte avec la lettre suivante)
-           Le composant n'appelle PAS `preventDefault` pour une autre vue : si la
-           vue remplace la frappe (texte écrit par la vue), c'est à elle de le faire.
-           Le composant allume seul la touche enfoncée (`data-appuyee`) et le
-           niveau réel ; `enregistrerVue(nom, { …, appuyees: false })` coupe
-           l'allumage de la touche enfoncée (recherche dans un champ).
-
-   Testeur.allumer(geste, temps = 1) → nombre de temps du geste (0 si rien à allumer)
-       Allume la ou les touches attendues, et les modificateurs qu'elles
-       demandent (Maj, AltGr, Verr. Maj.), comme le parcours le fait pour la
-       consigne. Éteint d'abord ce qui était allumé. `geste` est :
-         - le résultat de `moteur.trouverGeste(c)` : { direct: {position, rang} }
-           ou { sequence: { morte, base } } ;
-         - ou un tableau de touches { position, rang } allumées ensemble ;
-         - ou une seule touche { position, rang }.
-       Une touche morte se joue en deux temps : `allumer(geste)` allume la touche
-       morte (temps 1, renvoie 2), puis `allumer(geste, 2)` la lettre à combiner.
-       `rang` est le niveau de la touche (`modificateurs[rang]` donne les
-       modificateurs à presser). Les touches allumées portent `data-attendue` /
-       `data-mod-attendu` (halo orangé de la feuille).
-
-   Testeur.eteindre()
-       Éteint toutes les touches et tous les modificateurs allumés.
-
-   Testeur.poserNiveau(niveau)
-       Affiche les légendes d'un niveau (0 à 7 ; 1 = Maj, 4 = AltGr, 2 = Verr. Maj.,
-       5 = Maj + AltGr…) quelles que soient les touches enfoncées : la bascule
-       Maj / AltGr / Verr. Maj. du mode libre. Seules les légendes et la ligne
-       d’état changent : les touches de modification du dessin ne s’allument
-       que si elles sont réellement enfoncées. `poserNiveau(null)` (ou sans
-       argument) revient au niveau réel des touches enfoncées.
-
-   Testeur.annoncer(texte)
-       Écrit dans la zone `aria-live` de la page.
-
-   Testeur.montage(nom) → l'élément de montage de la vue 'libre' ou 'recherche'.
-   ══════════════════════════════════════════════════════════════════════════ */
+   CSP : `script-src 'self'`. Aucun `style=`, aucun `<style>`, zéro `innerHTML`. */
 
 (async function () {
   'use strict';
@@ -127,58 +16,168 @@
   var racine = document.querySelector('#testeur');
   if (!racine) return;
 
-  /* Le drapeau qui affiche le plateau est pose sur `<html>` par
-     `js/v2/theme.js`, avant le premier rendu (P-01, audit perf du
-     2026-10-05). Celui-ci reste pour les lecteurs qui s'y fient. */
   racine.dataset.js = 'true';
 
   var $ = function (selecteur) { return racine.querySelector(selecteur); };
   var $$ = function (selecteur) { return Array.from(racine.querySelectorAll(selecteur)); };
 
   var TITRE_PAGE = 'Essayez AZERTY Global.';
+  var TITRE_BILAN = 'Pour écrire ainsi au quotidien, installez AZERTY Global.';
+  var TITRE_BILAN_PASSE = 'Les 5 changements d’AZERTY Global';
   var VUES = ['parcours', 'libre', 'recherche'];
+  var PAUSE_REUSSITE = 1100;
+
+  var DEFIS = [
+    {
+      id: 'majuscules',
+      nom: 'Verrouillage majuscule intelligent',
+      titre: 'Les majuscules accentuées.',
+      cible: 'É È À Ç — État et Ça',
+      caracteres: 'ÉÈÀÇ—',
+      geste: 'Verr. Maj., puis é, è, à ou ç : É È À Ç',
+      strict: false,
+      bravo: {
+        titre: 'Bravo, É, È, À et Ç sont écrits.',
+        texte: 'Même geste pour les quatre : Verr. Maj., puis la touche de la lettre.'
+      }
+    },
+    {
+      id: 'adresses',
+      nom: 'Le point et l’arobase directs',
+      titre: 'Le point sans Maj, @ en haut à gauche.',
+      cible: 'contact@exemple.fr',
+      caracteres: '@.',
+      geste: 'Le point direct (sans Maj) et @ sur la touche ²',
+      strict: false,
+      bravo: {
+        titre: 'Adresse écrite sans détour.',
+        texte: 'Sur l’AZERTY traditionnel de Windows, les mêmes touches écrivent « contact²exemple;fr ».'
+      }
+    },
+    {
+      id: 'code',
+      nom: 'Symboles du code sur la rangée centrale',
+      titre: 'Accolades, crochets, \\ et | sous les doigts.',
+      cible: 'if (a || b) { t[0] = "\\n"; }',
+      caracteres: '{}[]\\|',
+      geste: 'AltGr + D F { } · J K [ ] · G H \\ |',
+      strict: false,
+      bravo: {
+        titre: 'Code tapé sans quitter la rangée de repos.',
+        texte: 'Sur l’AZERTY traditionnel de Windows, ces symboles obligent à chercher la rangée des chiffres.'
+      }
+    },
+    {
+      id: 'documents',
+      nom: 'Typographie française avec AltGr',
+      titre: 'Guillemets, œ, apostrophe courbe et cadratin.',
+      cible: '« Un chef-d’œuvre ! » — 2026',
+      caracteres: '«»’œ —',
+      geste: 'AltGr + W X 4 O pour « » ’ œ · AltGr + Espace',
+      strict: true,
+      bravo: {
+        titre: 'Typographie française impeccable.',
+        texte: 'Guillemets, espaces insécables, apostrophe courbe et œ sans aucun code Alt.'
+      }
+    },
+    {
+      id: 'langues',
+      nom: 'Accents internationaux sur la touche ù',
+      titre: 'Accent aigu, grave et tilde sur ù.',
+      cible: 'São Paulo, María, Niccolò',
+      caracteres: 'ãíò',
+      gestes: { 'í': 'dk_acute', 'ò': 'dk_grave', 'ã': 'dk_tilde' },
+      geste: 'ù, Maj + ù ou AltGr + ù, puis la lettre : í ò ã',
+      strict: false,
+      bravo: {
+        titre: 'Trois langues écrites sur une seule touche.',
+        texte: 'Une seule touche ù concentre aigu, grave et tilde pour l’espagnol, l’italien et le portugais.'
+      }
+    },
+    {
+      id: 'afrique',
+      nom: 'Lettres des langues d’Afrique',
+      titre: 'Bambara, peul, wolof, lingala…',
+      cible: 'I ni sɔgɔma : ɛ ɔ ŋ ɲ ɓ ɗ',
+      caracteres: 'ɛɔŋɲɓɗ',
+      geste: 'AltGr + 6 puis E O N J · ù puis B · AltGr + 1 puis D',
+      strict: false,
+      bravo: {
+        titre: 'Bonjour du matin en bambara écrit.',
+        texte: 'Des lettres impossibles à saisir sur l’AZERTY traditionnel de Windows.'
+      }
+    },
+    {
+      id: 'habitudes',
+      nom: 'Preuve des habitudes conservées',
+      titre: 'Une phrase naturelle : mesurez ce qui ne bouge pas.',
+      cible: 'L’équipe prépare l’atelier à Paris : « C’est prêt ! »',
+      caracteres: '’«» ',
+      geste: '99 % des frappes d’un texte courant restent identiques',
+      strict: false,
+      bravo: {
+        titre: 'Vos habitudes restent intactes.',
+        texte: 'Presque toutes vos touches n’ont pas bougé — seuls les caractères impossibles se débloquent.'
+      }
+    }
+  ];
+
+  var DEFI_PAR_ID = {};
+  DEFIS.forEach(function (d, i) { DEFI_PAR_ID[d.id] = i; });
+
+  var mac = /Mac/.test(navigator.platform);
+  var tactile = Boolean(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+  if (tactile) racine.dataset.tactile = 'true';
+
+  var parametres = new URLSearchParams(location.search);
+  var complet = parametres.get('profil') === 'complet';
+  var programmation = parametres.get('lecon') === 'programmation' || parametres.get('profil') === 'dev';
+  var stand = parametres.get('stand') === '1';
+  if (stand) racine.dataset.stand = 'true';
+  var versionAssets = racine.dataset.version || '';
+  var suffixeVersion = versionAssets ? '?v=' + encodeURIComponent(versionAssets) : '';
+
+  var supplementsVisibles = new Set(Array.from('«»œæ—–…’€@#{}\\|[]°'));
+  var couche = TesteurMoteur.couche;
+  var modificateurs = TesteurMoteur.modificateurs;
+  var noms = TesteurMoteur.noms;
+  var zone = $('#tc-frappe');
 
   var etat = {
     vue: 'parcours',
-    ecran: 'parcours',   /* parcours | usage | synthese */
-    etape: 0,
-    cible: 0,
+    ecran: 'parcours',   /* parcours | synthese */
+    defi: mac ? DEFI_PAR_ID.adresses : 0,
     saisi: [],
+    miroir: [],          /* [{ texte, identique, vide }] */
     erreurs: 0,
-    valides: [false, false, false],
-    connu: false,
-    methode: null,
-    dernier: null,       /* le retour de la dernière cible réussie, repris en tête du bilan */
-    usages: [],
-    usageDemande: false,
-    faits: [],
+    valides: {},         /* { id: true } */
+    dernier: null,
     fin: false,
     debut: false,
-    bonus: false,
-    usage: 'documents',
     morte: null,
-    niveau: 0
+    morteTrad: null,
+    niveau: 0,
+    modsVirtuels: { maj: false, verrmaj: false, altgr: false },
+    totalFrappes: 0,
+    frappesIdentiques: 0,
+    gains: new Set()
   };
 
-  /* Le moteur de frappe (js/v2/testeur-moteur.js) : tout ce qui se calcule
-     sans la page, créé quand les trois JSON sont chargés. `parPosition` et
-     `positionParCode` sont ses index, repris en variables d'ici : vides tant
-     que le chargement court. */
   var moteur = null;
   var parPosition = {};
   var positionParCode = {};
+  var altRightActif = false;
   var minuteur;
   var minuteurSuite = null;
   var indiceTouche = null;
   var indiceCaractere = null;
-  var indiceSequence = null;   /* { suite: touche | null } quand le geste passe par une touche morte */
-  var niveauForce = null;      /* niveau posé par une vue (poserNiveau), null = niveau réel */
+  var indiceSequence = null;
+  var niveauForce = null;
 
-  /* ── L'interface `window.Testeur` : posée tout de suite, avant le test du
-        tactile et avant le premier `await`. ──────────────────────────────── */
   var resoudrePret;
   var vues = {};
   var abonnes = [];
+
   var Testeur = {
     pret: new Promise(function (resoudre) { resoudrePret = resoudre; }),
     moteur: null,
@@ -203,268 +202,125 @@
     eteindre: function () { eteindre(); },
     poserNiveau: function (niveau) { poserNiveau(niveau); },
     annoncer: function (texte) { annoncer(texte); },
-    montage: function (nom) { return racine.querySelector('[data-montage="' + nom + '"]'); }
+    montage: function (nom) { return racine.querySelector('[data-montage="' + nom + '"]'); },
+    profilComplet: function (actif) {
+      if (actif === undefined) return complet;
+      complet = Boolean(actif);
+      if (moteur) {
+        poserLegendes();
+        afficherNiveau(niveauForce === null ? niveauEffectif() : niveauForce);
+        accentuerExercice();
+      }
+      var btnStand = $('[data-action="stand-complet"]');
+      if (btnStand) btnStand.setAttribute('aria-pressed', complet ? 'true' : 'false');
+      return complet;
+    },
+    simulerTouche: function (position) { cliquerToucheVirtuelle(position); }
   };
   window.Testeur = Testeur;
 
-  /* Tactile : le parcours suppose un clavier physique et des modificateurs.
-     La notice `.tc__etroit` est déjà dans la page, la feuille l'affiche sous
-     900 px ; ce drapeau couvre la tablette large, que la largeur ne trahit
-     pas. Le testeur ne démarre pas du tout dans ce cas. */
-  var tactile = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  if (tactile) {
-    racine.dataset.tactile = 'true';
-    return;
-  }
-
-  var parametres = new URLSearchParams(location.search);
-  var complet = parametres.get('profil') === 'complet';
-  var programmation = parametres.get('lecon') === 'programmation';
-
-  /* Profil général : on n'affiche en AltGr que les caractères utiles au
-     français courant. `?profil=complet` lève le filtre et montre la carte
-     entière des légendes directes. */
-  var supplementsVisibles = new Set(Array.from('«»œæ—–…’€@#{}\\|[]°'));
-
-  /* Trois étapes : deux de tronc commun, une selon l'usage (lot B, 2026-11-10).
-     Les textes viennent de operations/2026-09-29-contenu-lecons/decisions.md.
-     `etapes[2]` est remplacée au départ par l'usage choisi (voir `usages`).
-     Espaces : U+202F devant « ! » et « ? », U+00A0 devant « : » et dans les
-     guillemets. */
-  var etapes = [
-    {
-      titre: 'Les majuscules accentuées.',
-      sous: 'É, È, À et Ç avec Verr. Maj., sur les touches que vous connaissez.',
-      cibles: ['É', 'ÇA GÈLE À MONTRÉAL, PAS À ABIDJAN !'],
-      caracteres: 'ÉÈÀÇ',
-      explication: 'Sur l’AZERTY traditionnel, Verr. Maj. puis é donne un 2. Ici, vous obtenez É.',
-      /* Le premier message ne dépend d'aucune réponse : bravoE(). */
-      bravos: [null, {
-        titre: 'Bravo, É, È, À et Ç sont écrits.',
-        texte: 'Même geste pour les quatre : Verr. Maj., puis la touche de la lettre accentuée.'
-      }]
+  /* ── Démonstration tactile 4 gestes (mobile et tablette) ────────────────── */
+  var GESTES_TACTILES = {
+    'e-aigu': {
+      consigne: 'Touchez Verr. Maj. puis é pour obtenir É.',
+      touches: ['Verr. Maj.', 'é'],
+      global: 'É',
+      windows: '2',
+      resume: 'Verr. Maj. + é donne É au lieu de 2 sur Windows.'
     },
-    {
-      titre: 'Une adresse, sans détour.',
-      sous: 'Le point sans Majuscule, l’arobase en haut à gauche.',
-      cibles: ['.fr .com .org .net', 'contact@exemple.com'],
-      caracteres: '@.',
-      explications: [
-        'Désactivez Verr. Maj. Le point n’a plus besoin de Maj.',
-        'L’arobase n’a plus besoin d’AltGr : touche ², en haut à gauche.'
-      ],
-      bravos: [{
-        titre: 'C’est écrit.',
-        texte: 'Avec les mêmes touches, l’AZERTY traditionnel de Windows écrit « ;fr ;com ;org ;net ».'
-      }, {
-        titre: 'C’est écrit.',
-        texte: 'Avec les mêmes touches, l’AZERTY traditionnel de Windows écrit « contact²exemple;com ».'
-      }]
+    arobase: {
+      consigne: 'Touchez la touche ² en haut à gauche du clavier.',
+      touches: ['² (en haut à gauche)'],
+      global: '@',
+      windows: '²',
+      resume: 'Arobase en accès direct sans AltGr.'
     },
-    null
-  ];
-
-  /* L'étape d'usage, une seule dans le parcours. `strict` : Documents exige les
-     espaces insécables et l'apostrophe typographique ; partout ailleurs la
-     frappe est tolérante (espace ≡ insécable, ' ≡ ’). `gestes` : le geste
-     préféré quand le caractère s'obtient de deux façons (Messages : ^ puis ç,
-     plutôt que Verr. Maj. + 9). */
-  var RETOUR = 'Avec les mêmes touches, l’AZERTY traditionnel de Windows écrit ';
-  var usages = {
-    documents: {
-      titre: 'La typographie française avec AltGr',
-      strict: true,
-      sous: 'Les guillemets, le tiret et la ligature œ se tapent directement avec AltGr.',
-      cibles: ['« Un chef-d’œuvre ! » — Maman'],
-      caracteres: '«»’œ —',
-      explication: 'Maintenez AltGr : W pour «, X pour », 4 pour ’ et O pour œ. L’indice montre les autres touches.',
-      bravos: [{ titre: 'C’est écrit.', texte: RETOUR + '« Un chef-d{uvre!  Maman ».' }]
+    accolade: {
+      consigne: 'Touchez AltGr puis D (sur la rangée de repos).',
+      touches: ['AltGr', 'D'],
+      global: '{',
+      windows: 'rien',
+      resume: 'Accolades { } sur D et F sans quitter la rangée centrale.'
     },
-    messages: {
-      titre: 'La majuscule accentuée en début de phrase',
-      sous: 'Une majuscule accentuée sans Verr. Maj., avec la touche morte ^.',
-      cibles: ['À table ! Ça refroidit !'],
-      caracteres: 'ÀÇ',
-      gestes: { 'À': 'dk_circumflex', 'Ç': 'dk_circumflex', 'É': 'dk_circumflex', 'È': 'dk_circumflex' },
-      explication: 'En début de phrase, appuyez sur ^, puis sur ç : vous obtenez Ç. Même geste avec à, é et è.',
-      bravos: [{ titre: 'C’est écrit.', texte: RETOUR + '« ^à table ! ^ça refroidit ! ».' }]
-    },
-    code: {
-      titre: 'Les symboles du code sur la rangée de repos',
-      sous: 'Accolades, crochets, barre oblique inverse et barre verticale, sans quitter la rangée centrale.',
-      cibles: ['if (a || b) { t[0] = "\\n"; }'],
-      caracteres: '{}[]\\|',
-      explication: 'Maintenez AltGr : { et } sur D et F, [ et ] sur J et K, \\ et | sur G et H.',
-      bravos: [{
-        titre: 'C’est écrit.',
-        texte: 'Sur l’AZERTY traditionnel de Windows, ces symboles sont sur la rangée des chiffres, avec AltGr.'
-      }]
-    },
-    langues: {
-      titre: 'Les accents des autres langues',
-      sous: 'Accent aigu, accent grave et tilde : une touche morte, puis la lettre.',
-      cibles: ['María et Niccolò arrivent à São Paulo.'],
-      caracteres: 'íòã',
-      explication: 'Accent aigu : ù, puis la voyelle. Accent grave : Maj + ù, puis la voyelle. Tilde : AltGr + ù, puis la lettre.',
-      bravos: [{ titre: 'C’est écrit.', texte: RETOUR + '« Marùia et Niccol%o arrivent à Sao Paulo; ».' }]
-    },
-    afrique: {
-      titre: 'Les lettres des langues d’Afrique',
-      sous: 'Des lettres que l’AZERTY traditionnel ne sait pas écrire.',
-      cibles: ['ɛ ɔ ŋ ɲ ɓ ɗ', 'I ni sɔgɔma!'],
-      caracteres: 'ɛɔŋɲɓɗ',
-      explications: [
-        'ɛ, ɔ, ŋ et ɲ : AltGr + 6, puis E, O, N ou J. ɓ : ù, puis B. ɗ : AltGr + 1, puis D.',
-        'Maintenant, bonjour du matin en bambara.'
-      ],
-      bravos: [{
-        titre: 'C’est écrit.',
-        texte: RETOUR + '« |e |o |n |j ùb d ».'
-      }, {
-        titre: 'Bravo, les lettres sont écrites.',
-        texte: 'Voilà « bonjour » du matin en bambara.'
-      }]
+    guillemet: {
+      consigne: 'Touchez AltGr puis W pour ouvrir des guillemets français.',
+      touches: ['AltGr', 'W'],
+      global: '«',
+      windows: 'rien',
+      resume: 'Guillemets français « » sur AltGr + W et X.'
     }
   };
+  var tactileActif = 'e-aigu';
+  var tactileEtape = 0;
+  var tactileReussis = {};
 
-  /* Le plus particulier d'abord (décision du 2026-10-01) ; rien de coché,
-     Documents. */
-  var ORDRE_USAGES = ['afrique', 'code', 'langues', 'documents', 'messages'];
-
-  function usageChoisi() {
-    for (var i = 0; i < ORDRE_USAGES.length; i += 1) {
-      if (etat.usages.indexOf(ORDRE_USAGES[i]) !== -1) return ORDRE_USAGES[i];
-    }
-    return 'documents';
+  function dessinerDemoTactile() {
+    var conteneur = $('[data-tactile-touches]');
+    if (!conteneur) return;
+    var g = GESTES_TACTILES[tactileActif];
+    $('[data-tactile-consigne]').textContent = g.consigne;
+    conteneur.replaceChildren();
+    g.touches.forEach(function (libelle, index) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tc__tactile-touche';
+      btn.dataset.tactileIndex = String(index);
+      if (index < tactileEtape) btn.dataset.etat = 'fait';
+      else if (index === tactileEtape) btn.dataset.etat = 'attendu';
+      btn.textContent = (g.touches.length > 1 ? (index + 1) + '. ' : '') + libelle;
+      conteneur.appendChild(btn);
+    });
+    var nb = Object.keys(tactileReussis).length;
+    $('[data-tactile-compteur]').textContent = nb + ' sur 4';
+    $$('[data-geste-id]').forEach(function (onglet) {
+      var id = onglet.dataset.gesteId;
+      onglet.setAttribute('aria-pressed', id === tactileActif ? 'true' : 'false');
+      onglet.toggleAttribute('data-fait', Boolean(tactileReussis[id]));
+    });
   }
 
-  function poserUsage(identifiant) {
-    etat.usage = identifiant;
-    etapes[2] = usages[identifiant];
+  function monterDemoTactile() {
+    var demo = $('[data-tactile-demo]');
+    if (!demo) return;
+    dessinerDemoTactile();
+    demo.addEventListener('click', function (evenement) {
+      var onglet = evenement.target.closest('[data-geste-id]');
+      if (onglet) {
+        tactileActif = onglet.dataset.gesteId;
+        tactileEtape = 0;
+        $('[data-tactile-global]').textContent = 'Touchez les touches ci-dessus';
+        $('[data-tactile-windows]').textContent = '';
+        $('[data-tactile-resultat]').removeAttribute('data-reussi');
+        dessinerDemoTactile();
+        return;
+      }
+      var touche = evenement.target.closest('[data-tactile-index]');
+      if (!touche) return;
+      var index = Number(touche.dataset.tactileIndex);
+      var g = GESTES_TACTILES[tactileActif];
+      if (index !== tactileEtape) return;
+      tactileEtape += 1;
+      if (tactileEtape >= g.touches.length) {
+        tactileReussis[tactileActif] = true;
+        $('[data-tactile-global]').textContent = 'AZERTY Global : ' + g.global;
+        $('[data-tactile-windows]').textContent = 'AZERTY Windows : ' + g.windows;
+        $('[data-tactile-resultat]').dataset.reussi = 'true';
+        annoncer(g.resume);
+        tactileEtape = 0;
+      } else {
+        $('[data-tactile-global]').textContent = g.touches[0] + ' actif — touchez ' + g.touches[1];
+        $('[data-tactile-windows]').textContent = '';
+      }
+      dessinerDemoTactile();
+    });
   }
-  poserUsage('documents');
+  monterDemoTactile();
 
-  /* La consigne d'arrivée (QCM du 2026-11-11), reprise tant que Verr. Maj. n'est
-     pas actif sur le premier É. */
-  var CONSIGNE_E = 'Tapez un É : Verr. Maj., puis la touche é.';
+  /* ── Utilitaires ────────────────────────────────────────────────────────── */
+  function defiCourant() { return DEFIS[etat.defi]; }
+  function cibleCourante() { return defiCourant().cible; }
+  function annoncer(texte) { $('[data-annonce]').textContent = texte; }
 
-  /* Après le É, on dit ce que la personne peut oublier : la méthode choisie à
-     la question qui suit le É (QCM d'Antoine du 2026-10-03, déplacée après le É
-     le 2026-11-11). */
-  var anciennesMethodes = {
-    copier: 'Fini le copier-coller',
-    alt: 'Plus besoin d’Alt 0201',
-    correcteur: 'Plus besoin d’attendre le correcteur',
-    table: 'Plus besoin d’ouvrir la table des caractères',
-    logiciel: 'Plus besoin d’un autre logiciel'
-  };
-
-  function phraseMethode(reponse) {
-    if (anciennesMethodes[reponse]) {
-      return anciennesMethodes[reponse] + ' : avec AZERTY Global, c’est Verr. Maj. puis é.';
-    }
-    return reponse === 'verrmaj'
-      ? 'Votre geste habituel : AZERTY Global le garde.'
-      : 'Plus besoin d’y renoncer : en français, les majuscules gardent leurs accents.';
-  }
-
-  /* Le premier bravo : neutre, la question sur la méthode vient après. Sans
-     réponse, la comparaison avec l'AZERTY traditionnel, qui ne vaut que pour
-     Windows : sous macOS, Verr. Maj. puis é y donne déjà É. */
-  function bravoE() {
-    return {
-      titre: 'Bravo, vous avez écrit É.',
-      texte: mac
-        ? 'Avec AZERTY Global, c’est Verr. Maj. puis é.'
-        : 'Sur l’AZERTY traditionnel de Windows, vous auriez eu 2.'
-    };
-  }
-
-  /* Le bilan du 20/10 (operations/2026-09-29-contenu-lecons/decisions.md:237-244 ;
-     gestes vérifiés sur la table 2026.1 dans lot1-synthese-variantes.md). Les
-     cinq changements du guide, dans l'ordre. Correspondance avec les étapes du
-     code : le changement 1 vient de l'étape É, les changements 2 et 3 de l'étape
-     adresse (l'« étape 3 » du 20/10), le 4 de l'usage code, le 5 de l'usage
-     autres langues. Documents, Messages et Langues d'Afrique sont « En plus ». */
-  var CHANGEMENTS = [
-    {
-      nom: 'Verrouillage majuscule intelligent',
-      geste: 'Verr. Maj., puis é, è, à ou ç : É È À Ç',
-      caracteres: 'É È À Ç'
-    },
-    {
-      nom: 'Le point sans Majuscule',
-      geste: 'Le point directement, sans Maj',
-      caracteres: '.'
-    },
-    {
-      nom: 'Arobase et dièse en haut à gauche',
-      geste: '@ : touche ², en haut à gauche',
-      caracteres: '@ #'
-    },
-    {
-      nom: 'Symboles de programmation sur la rangée de repos',
-      geste: 'AltGr + D et F : { } ; J et K : [ ] ; G et H : \\ |',
-      caracteres: '{ } [ ] \\ |'
-    },
-    {
-      nom: 'Accents internationaux sur la touche ù',
-      geste: 'ù, Maj + ù ou AltGr + ù, puis la lettre : í ò ã',
-      caracteres: 'í ò ã'
-    }
-  ];
-  var EN_PLUS = {
-    documents: {
-      nom: 'La typographie française',
-      geste: 'AltGr + W, X, 4 et O pour « » ’ œ'
-    },
-    messages: {
-      nom: 'La majuscule en début de phrase',
-      geste: '^ puis ç donne Ç, de même À É È'
-    },
-    afrique: {
-      nom: 'Les lettres des langues d’Afrique',
-      geste: 'AltGr + 6 puis E, O, N ou J pour ɛ ɔ ŋ ɲ ; ù puis B pour ɓ ; AltGr + 1 puis D pour ɗ'
-    }
-  };
-
-  /* Libellés des boutons « Essayer aussi » (K4, 20/10). `adresses` : l'étape
-     adresse passée, proposée au bilan (état partiel). */
-  var LIBELLES_BONUS = {
-    adresses: 'Des adresses . @',
-    code: 'Du code { } [ ]',
-    langues: 'D’autres langues í ò ã',
-    documents: 'Des documents « » œ',
-    messages: 'Des messages À Ç',
-    afrique: 'Une langue d’Afrique ɛ ɔ ŋ'
-  };
-
-  var TITRE_BILAN = 'Pour écrire ainsi au quotidien, installez AZERTY Global.';
-  var TITRE_BILAN_PASSE = 'Les 5 changements d’AZERTY Global';
-
-  /* Les huit niveaux de la table de frappe (rang = AltGr×4 + Verr. Maj.×2 +
-     Maj×1), leurs modificateurs et les noms des touches de modification : les
-     constantes du moteur, qui ne dépendent d'aucun JSON. */
-  var couche = TesteurMoteur.couche;
-  var modificateurs = TesteurMoteur.modificateurs;
-  var noms = TesteurMoteur.noms;
-
-  var mac = /Mac/.test(navigator.platform);
-  var zone = $('#tc-frappe');
-
-  function cibleCourante() {
-    return etapes[etat.etape].cibles[etat.cible];
-  }
-
-  function annoncer(texte) {
-    $('[data-annonce]').textContent = texte;
-  }
-
-  /* Message court sous la phrase : une faute (couleur d'erreur) ou une frappe
-     que le testeur ne peut pas lire (ton neutre). Il part à la frappe juste
-     suivante, avec l'indice. Le lecteur d'écran l'entend par `annoncer`. Elle
-     passe par-dessus le contenu de la bande de retour (la feuille masque ce qui
-     l'accompagne) : la bande a une hauteur réservée, rien ne bouge. */
   function alerter(texte, neutre) {
     var alerte = $('[data-alerte]');
     alerte.textContent = texte;
@@ -479,8 +335,10 @@
     });
   }
 
-  /* Fige la consigne : plus de minuteur, plus de recalcul au changement de
-     niveau, la faute affichée part ; le texte et les touches allumées restent. */
+  function relacherAppuyees() {
+    $$('[data-appuyee]').forEach(function (touche) { touche.removeAttribute('data-appuyee'); });
+  }
+
   function figerIndice() {
     clearTimeout(minuteur);
     indiceTouche = null;
@@ -496,15 +354,23 @@
     eteindre();
   }
 
-  /* Quatre coins par touche, un par famille de casse : base en bas à gauche,
-     Maj en haut à gauche, AltGr en bas à droite, Maj+AltGr en haut à droite.
-     Une seule légende par famille (jamais é ET É). Décision du 2026-09-21. */
+  function niveauVirtuel() {
+    return (etat.modsVirtuels.altgr ? 4 : 0)
+      + (etat.modsVirtuels.verrmaj ? 2 : 0)
+      + (etat.modsVirtuels.maj ? 1 : 0);
+  }
+
+  function niveauEffectif() {
+    return etat.niveau | niveauVirtuel();
+  }
+
   function poserLegendes() {
-    $('[data-mod="maj-d"] .clavier__libelle').textContent = 'Majuscule';
+    var altgrLibelle = $('[data-mod="altgr"] .clavier__libelle');
+    if (altgrLibelle) altgrLibelle.textContent = mac ? 'Option' : 'AltGr';
 
     $$('.clavier__touche[data-position]').forEach(function (touche) {
       var donnees = parPosition[touche.dataset.position];
-      var vues = new Set();
+      var vuesSet = new Set();
       var occupes = new Set();
       var champs = { base: 'base', maj: 'shift', verrmaj: 'caps', altgr: 'alt_gr', majaltgr: 'shift_alt_gr' };
 
@@ -517,44 +383,36 @@
         if (!glyphe) return;
         var valeur = donnees[champs[famille]];
         if (!valeur) return;
-
-        /* Le # en AltGr de B09 double celui de la touche ² : il n'a de sens
-           que pour la leçon programmation et sur la carte complète. */
         if (!complet && !programmation && touche.dataset.position === 'B09'
             && famille === 'altgr' && valeur === '#') return;
-
-        /* Une lettre garde une seule légende : sa minuscule au centre. */
         if (famille === 'maj' && touche.dataset.lettre) return;
         if ((famille === 'altgr' || famille === 'majaltgr') && !complet
             && !supplementsVisibles.has(valeur)) return;
         if (glyphe.dataset.invisible && famille !== 'base' && !complet) return;
 
         var identite = valeur.toLocaleLowerCase('fr');
-        if (vues.has(identite)) return;
+        if (vuesSet.has(identite)) return;
         if (occupes.has(famille)) return;
 
         glyphe.dataset.slot = famille;
-        glyphe.dataset.original = glyphe.textContent;
-        vues.add(identite);
+        if (!glyphe.dataset.original) glyphe.dataset.original = glyphe.textContent;
+        vuesSet.add(identite);
         occupes.add(famille);
       });
     });
 
     $('.clavier').setAttribute('aria-label',
-      'Clavier AZERTY Global. Lettres à leur place, légendes fixes. '
+      'Clavier AZERTY Global interactif. Lettres à leur place, légendes fixes. '
       + (complet ? 'Carte complète des légendes directes.' : 'Caractères utiles au français.'));
 
-    if (complet) {
-      $('[data-legende]').textContent =
-        'Carte complète des légendes directes. Les caractères avec AltGr se lisent à droite des touches.';
-    }
+    $('[data-legende]').textContent = complet
+      ? 'Carte complète des légendes directes. Les caractères avec ' + (mac ? 'Option' : 'AltGr') + ' se lisent à droite.'
+      : 'Les lettres gardent leur place. Tapez au clavier ou cliquez les touches.';
   }
 
-  /* Le niveau réel (touches enfoncées) : mémorisé, affiché sauf si une vue a
-     posé un autre niveau (`poserNiveau`). */
   function niveauActif(rang) {
     etat.niveau = rang;
-    afficherNiveau(niveauForce === null ? rang : niveauForce);
+    afficherNiveau(niveauForce === null ? niveauEffectif() : niveauForce);
   }
 
   function poserNiveau(niveau) {
@@ -563,12 +421,10 @@
       afficherNiveau(niveauForce);
     } else {
       niveauForce = null;
-      afficherNiveau(etat.niveau);
+      afficherNiveau(niveauEffectif());
     }
   }
 
-  /* Le niveau affiché ne déplace aucune légende : il change la couleur et la
-     graisse de celle qui est active. Décision 2A du 2026-09-21. */
   function afficherNiveau(rang) {
     $$('[data-actif],[data-mod-actif]').forEach(function (element) {
       element.removeAttribute('data-actif');
@@ -577,14 +433,12 @@
 
     racine.toggleAttribute('data-majuscules-actives', Boolean(rang & 2) && !(rang & 1));
 
-    /* Verr. Maj. actif : la légende de base montre la majuscule à sa place,
-       sans cinquième emplacement. */
     $$('.clavier__touche[data-position]').forEach(function (touche) {
       var donnees = parPosition[touche.dataset.position];
       var base = touche.querySelector('[data-slot="base"]');
       if (base && donnees.base && donnees.caps && donnees.base !== donnees.caps
           && donnees.base.toLocaleUpperCase('fr') === donnees.caps && !touche.dataset.lettre) {
-        base.textContent = rang & 2 ? donnees.caps : base.dataset.original;
+        base.textContent = (rang & 2) && !(rang & 1) ? donnees.caps : base.dataset.original;
       }
     });
 
@@ -596,10 +450,7 @@
 
     accentuerExercice();
 
-    /* Un niveau posé par une vue ne change que les légendes : les touches de
-       modification du dessin disent ce qui est réellement enfoncé, sinon le
-       dessin montre AltGr tenu alors que la frappe l’ignore. */
-    var reel = niveauForce === null ? rang : (etat.niveau || 0);
+    var reel = niveauForce === null ? rang : niveauEffectif();
     Object.keys(noms).forEach(function (identifiant) {
       if (modificateurs[reel].indexOf(noms[identifiant]) === -1) return;
       $$('[data-mod="' + identifiant + '"], [data-mod^="' + identifiant + '-"]').forEach(function (touche) {
@@ -614,8 +465,6 @@
     if (indiceTouche) consigne();
   }
 
-  /* La consigne distingue « activez Verr. Maj. » de « Verr. Maj. est actif » :
-     correction demandée par la revue A du 2026-09-21. */
   function marquerModificateurs(liste) {
     $$('[data-mod-attendu]').forEach(function (mod) { mod.removeAttribute('data-mod-attendu'); });
     Object.keys(noms).forEach(function (identifiant) {
@@ -626,7 +475,6 @@
     });
   }
 
-  /* Allumer les touches d'un geste, pour toute vue (`Testeur.allumer`). */
   function allumer(geste, temps) {
     var temps_ = [];
     if (Array.isArray(geste)) temps_ = [geste];
@@ -647,49 +495,49 @@
     return temps_.length;
   }
 
+  function avecPoint(texte) {
+    return /\.$/.test(texte) ? texte : texte + '.';
+  }
+
+  function minusculeAttendue() {
+    var cible = Array.from(cibleCourante());
+    for (var i = etat.saisi.length; i < cible.length; i += 1) {
+      var minuscule = cible[i].toLocaleLowerCase('fr');
+      if (minuscule === cible[i].toLocaleUpperCase('fr')) continue;
+      return cible[i] === minuscule;
+    }
+    return false;
+  }
+
   function consigne() {
     if (!indiceTouche) return;
     var touche = indiceTouche;
     var caractere = indiceCaractere;
-    var nom = moteur.nomTouche(touche.position);
+    var nom = moteur.nomTouche(touche.position, touche.rang);
     var aPresser = modificateurs[touche.rang];
     var texte = aPresser.concat([nom]).join(' + ');
+    var niv = niveauEffectif();
 
     if (indiceSequence) {
-      /* Touche morte puis lettre : à deux temps, la consigne dit les deux. */
       var suite = indiceSequence.suite;
       $('[data-indice]').textContent = suite
         ? 'Appuyez sur ' + texte + ', puis sur '
-          + avecPoint(modificateurs[suite.rang].concat([moteur.nomTouche(suite.position)]).join(' + '))
+          + avecPoint(modificateurs[suite.rang].concat([moteur.nomTouche(suite.position, suite.rang)]).join(' + '))
         : 'Maintenant, appuyez sur ' + avecPoint(texte);
       marquerModificateurs(aPresser);
       return;
     }
 
     if (touche.rang & 2) {
-      /* Verr. Maj. déjà actif : il n'est plus à presser, on ne le surligne pas. */
-      if (etat.niveau & 2) {
-        aPresser = aPresser.filter(function (mod) { return mod !== 'Verr. Maj.'; });
-      }
-      $('[data-indice]').textContent = etat.niveau & 2
+      if (niv & 2) aPresser = aPresser.filter(function (mod) { return mod !== 'Verr. Maj.'; });
+      $('[data-indice]').textContent = niv & 2
         ? 'Verr. Maj. est actif : appuyez sur ' + avecPoint(nom)
-        : etat.etape === 0 && etat.cible === 0
-          ? CONSIGNE_E
-          : 'Activez Verr. Maj., puis appuyez sur ' + avecPoint(nom);
-    } else if ((etat.niveau & 2) && touche.rang < 2) {
-      /* Verr. Maj. déjà actif : on cherche d'abord le geste qui marche dans
-         cet état, sans Maj puis avec. Avant le 2026-10-02, seul le rang + 2
-         était essayé, et le A de « ÇA » (Maj + a, rang 1) demandait de
-         désactiver Verr. Maj. alors qu'un simple a donnait A. */
-      /* « pour A » après la touche A, ou « pour  » après Espace, ne disait
-         rien (critique du 2026-10-03) : on ne nomme le caractère que s'il
-         diffère de la touche. */
+        : (etat.defi === 0 && etat.saisi.length === 0
+          ? 'Tapez un É : Verr. Maj., puis la touche é.'
+          : 'Activez Verr. Maj., puis appuyez sur ' + avecPoint(nom));
+    } else if ((niv & 2) && touche.rang < 2) {
       var pour = caractere === ' ' || caractere === nom ? '' : ' pour ' + caractere;
       if (minusculeAttendue()) {
-        /* Une minuscule est attendue et Verr. Maj. est resté actif (après l'étape
-           des majuscules) : « Maj + F pour f » apprenait un détour. On demande
-           d'abord de le désactiver, et la touche Verr. Maj. s'allume avant celle
-           de la lettre (lot 1c, 2026-11-12). */
         aPresser = ['Verr. Maj.'].concat(aPresser);
         $('[data-indice]').textContent = 'Désactivez Verr. Maj., puis appuyez sur ' + avecPoint(texte);
       } else if (moteur.caractere(touche.code, 2) === caractere) {
@@ -708,32 +556,10 @@
     marquerModificateurs(aPresser);
   }
 
-  /* « appuyez sur ; pour .. » : le caractère est déjà un point, la phrase n'en
-     reçoit pas un second. */
-  function avecPoint(texte) {
-    return /\.$/.test(texte) ? texte : texte + '.';
-  }
-
-  /* La prochaine lettre à casse de la cible est-elle une minuscule ? Les signes
-     sans casse (point, espace, guillemet) se sautent : au « . » de « .fr », la
-     minuscule f est la suite, et Verr. Maj. doit déjà être éteint. Une
-     majuscule d'abord (le A de « ÇA GÈLE ») : Verr. Maj. sert, on le garde. */
-  function minusculeAttendue() {
-    var cible = Array.from(cibleCourante());
-    for (var i = etat.saisi.length; i < cible.length; i += 1) {
-      var minuscule = cible[i].toLocaleLowerCase('fr');
-      if (minuscule === cible[i].toLocaleUpperCase('fr')) continue;
-      return cible[i] === minuscule;
-    }
-    return false;
-  }
-
-  /* Décision 3A : seules les nouveautés de l'exercice en cours sont mises en
-     évidence sur le clavier. */
   function accentuerExercice() {
     $$('[data-exercice]').forEach(function (glyphe) { glyphe.removeAttribute('data-exercice'); });
     if (etat.vue !== 'parcours' || etat.ecran !== 'parcours') return;
-    var attendus = etapes[etat.etape].caracteres.toLocaleLowerCase('fr');
+    var attendus = defiCourant().caracteres.toLocaleLowerCase('fr');
     $$('.clavier__glyphe[data-slot]').forEach(function (glyphe) {
       if (glyphe.textContent.length === 1
           && attendus.indexOf(glyphe.textContent.toLocaleLowerCase('fr')) !== -1) {
@@ -742,27 +568,22 @@
     });
   }
 
-  /* Guidage : immédiat sur les caractères que l'exercice enseigne, différé de
-     trois secondes sur les autres, pour ne pas souffler une lettre connue. */
   function indice(forcer) {
     effacerIndice();
     if (!moteur || etat.vue !== 'parcours' || etat.ecran !== 'parcours') return;
 
     var caractere = Array.from(cibleCourante())[etat.saisi.length];
     if (!caractere) return;
-    var geste = moteur.trouverGeste(caractere, etapes[etat.etape].gestes);
+    var geste = moteur.trouverGeste(caractere, defiCourant().gestes);
     if (!geste) return;
-    /* Touche morte déjà posée comme prévu : reste la lettre à combiner. */
+
     var deuxieme = Boolean(geste.sequence) && etat.morte === geste.sequence.dk;
     var touche = geste.direct || (deuxieme ? geste.sequence.base : geste.sequence.morte);
-
-    /* Immédiat : après une faute, sur un caractère que l'étape enseigne, et quand
-       Verr. Maj. est resté actif alors qu'une minuscule vient (lot 1c) : le
-       laisser trois secondes sans consigne, c'est laisser taper F pour f. */
-    var capsAEteindre = Boolean(geste.direct) && (etat.niveau & 2) !== 0
+    var capsAEteindre = Boolean(geste.direct) && (niveauEffectif() & 2) !== 0
       && touche.rang < 2 && minusculeAttendue();
     var immediat = forcer || capsAEteindre
-      || etapes[etat.etape].caracteres.indexOf(caractere) !== -1;
+      || defiCourant().caracteres.indexOf(caractere) !== -1
+      || etat.saisi.length === 0;
 
     var montrer = function () {
       var element = $('[data-position="' + touche.position + '"]');
@@ -773,8 +594,6 @@
         ? { suite: deuxieme ? null : geste.sequence.base }
         : null;
       consigne();
-      /* Après une faute (forcer), la bonne touche reste allumée : la consigne
-         ne s'éteint pas (décision du 2026-09-29). */
       if (!immediat) {
         minuteur = setTimeout(function () {
           effacerIndice();
@@ -786,19 +605,39 @@
     if (immediat) {
       montrer();
     } else {
-      /* Lettre connue : ligne vide, sa hauteur reste réservée (retour du
-         2026-11-12 : « Continuez à votre rythme. » déconcentrait). */
       $('[data-indice]').textContent = '';
-      minuteur = setTimeout(montrer, 3000);
+      minuteur = setTimeout(montrer, 2500);
     }
   }
 
-  /* « Passer » (toujours là) devient « Passer cet exercice » après deux fautes
-     de suite : un seul des deux est affiché à la fois. */
-  function majPasser() {
-    var enParcours = etat.vue === 'parcours' && etat.ecran === 'parcours';
-    $('[data-action="passer"]').hidden = !enParcours || etat.erreurs >= 2;
-    $('[data-action="passer-exercice"]').hidden = !enParcours || etat.erreurs < 2;
+  function dessinerMiroir() {
+    var cibleMiroir = $('[data-miroir]');
+    var habitudes = $('[data-habitudes]');
+    if (!cibleMiroir) return;
+
+    cibleMiroir.replaceChildren();
+    if (!etat.miroir.length) {
+      cibleMiroir.textContent = 'Tapez ou cliquez une touche pour voir la différence en direct.';
+    } else {
+      etat.miroir.forEach(function (item) {
+        var span = document.createElement('span');
+        span.dataset.diff = item.identique ? 'meme' : (item.vide ? 'vide' : 'ecart');
+        span.textContent = item.texte;
+        cibleMiroir.appendChild(span);
+      });
+    }
+
+    if (habitudes) {
+      if (etat.totalFrappes >= 3) {
+        var pct = Math.round((etat.frappesIdentiques / etat.totalFrappes) * 100);
+        habitudes.textContent = etat.frappesIdentiques + '/' + etat.totalFrappes
+          + ' touches identiques (' + pct + ' %)'
+          + (etat.gains.size ? ' · ' + etat.gains.size + ' gain' + (etat.gains.size > 1 ? 's' : '') : '');
+        habitudes.hidden = false;
+      } else {
+        habitudes.hidden = true;
+      }
+    }
   }
 
   function dessinerLigne() {
@@ -813,33 +652,27 @@
       span.textContent = saisi || caractere;
       ligne.append(span);
     });
-
     zone.setAttribute('aria-label',
       'À écrire : ' + cibleCourante() + '. Saisi : ' + (etat.saisi.join('') || 'rien'));
-
-    var fini = etat.saisi.join('') === cibleCourante();
-    majPasser();
-    return fini;
+    dessinerMiroir();
+    return etat.saisi.join('') === cibleCourante();
   }
 
-  /* Plus de bouton Continuer (QCM d'Antoine du 2026-10-03) : la cible réussie
-     reste un instant à l'écran, en vert, puis la suivante arrive seule. La
-     première frappe pendant ce temps l'appelle tout de suite et compte déjà
-     pour elle : personne n'attend. Les félicitations restent affichées sous
-     la nouvelle cible, le temps de les lire, et partent à la première vraie
-     frappe de cette cible (retour d'Antoine du 2026-11-10, amende la
-     décision du 2026-10-03). */
-  var PAUSE_REUSSITE = 800;
-
-  /* La cible qui suit, pour l'annonce ; rien quand la suite est la question
-     d'usage ou le bilan. */
-  function prochaineCible() {
-    var cibles = etapes[etat.etape].cibles;
-    if (etat.cible + 1 < cibles.length) return cibles[etat.cible + 1];
-    if (etat.bonus) return null;
-    if (etat.etape + 1 >= etapes.length) return null;
-    if (etat.etape + 1 === 2 && !etat.usageDemande) return null;
-    return etapes[etat.etape + 1].cibles[0];
+  function majRubanDefis() {
+    var nbFaits = Object.keys(etat.valides).length;
+    $$('[data-defi]').forEach(function (bouton) {
+      var id = bouton.dataset.defi;
+      var actif = etat.vue === 'parcours' && etat.ecran === 'parcours' && defiCourant().id === id;
+      if (actif) bouton.setAttribute('aria-current', 'step');
+      else bouton.removeAttribute('aria-current');
+      bouton.toggleAttribute('data-fait', Boolean(etat.valides[id]));
+    });
+    var btnBilan = $('[data-action="voir-bilan"].tc__lien--bilan');
+    if (btnBilan) {
+      btnBilan.hidden = !(etat.vue === 'parcours' && etat.ecran === 'parcours' && nbFaits >= 1);
+    }
+    var passer = $('[data-action="passer"]');
+    if (passer) passer.hidden = !(etat.vue === 'parcours' && etat.ecran === 'parcours');
   }
 
   function montrerBravo(bravo) {
@@ -848,114 +681,68 @@
     $('[data-bravo]').hidden = false;
   }
 
-  function cacherBravo() {
-    $('[data-bravo]').hidden = true;
+  function cacherBravo() { $('[data-bravo]').hidden = true; }
+  function cacherNote() { $('[data-note]').hidden = true; }
+
+  function commencerMesure() {
+    if (etat.debut) return;
+    etat.debut = true;
+    mesurer('testeur_debut');
   }
 
-  /* La question sur la méthode, et la phrase qui la remplace après une
-     réponse : toutes deux s'effacent avec le bravo, à la frappe suivante. */
-  function montrerMethode() {
-    $('[data-methode]').hidden = false;
-    $('[data-methode-reponse]').hidden = true;
-    majDroite();
-    /* La question prend toute la zone et le parcours l'attend : la cible
-       suivante ne s'affiche qu'après la réponse, ou « Passer la question »
-       (retour d'Antoine du 2026-11-12). */
-    etat.question = true;
-    racine.dataset.question = '';
+  function mesurer(nom, details) {
+    if (window.AGMesure) window.AGMesure.evenement(nom, details);
   }
 
-  /* La question est close (réponse, « Passer la question », Entrée ou Échap) :
-     le parcours reprend à la cible suivante. */
-  function fermerQuestion(reprendre) {
-    if (!etat.question) return;
-    etat.question = false;
-    delete racine.dataset.question;
-    if (!reprendre) return;
+  function choisirDefi(index, focus) {
     clearTimeout(minuteurSuite);
-    minuteurSuite = setTimeout(avancer, PAUSE_REUSSITE);
-    avancer();
-  }
-
-  function passerQuestion() {
-    $('[data-methode]').hidden = true;
-    majDroite();
-    fermerQuestion(true);
-    zone.focus({ preventScroll: true });
-  }
-
-  /* La partie droite de la bande ne garde sa place que si elle montre la question
-     ou sa réponse : vide, elle cède toute la largeur au bravo, qui sans cela
-     s'écrasait sur trois lignes et poussait le clavier (lot 1c). */
-  function majDroite() {
-    $('.tc__droite').hidden = $('[data-methode]').hidden && $('[data-methode-reponse]').hidden;
-  }
-
-  function effacerSuite() {
+    minuteurSuite = null;
+    etat.defi = Math.max(0, Math.min(DEFIS.length - 1, index));
+    etat.saisi = [];
+    etat.miroir = [];
+    etat.erreurs = 0;
+    etat.morte = null;
+    etat.morteTrad = null;
     cacherBravo();
-    etat.dernier = null;
-    $('[data-methode]').hidden = true;
-    $('[data-methode-reponse]').hidden = true;
-    majDroite();
-    fermerQuestion(false);
-  }
-
-  /* La note d'arrivée cède la place à la bande de retour dès la première frappe
-     comptée (ou le premier « Passer »), pour de bon. Pas au chargement : une
-     arrivée `?de=` compte déjà le début, et la personne n'a encore rien tapé. */
-  function cacherNote() {
-    $('[data-note]').hidden = true;
-  }
-
-  function repondreMethode(reponse) {
-    etat.methode = reponse;
-    etat.connu = reponse === 'verrmaj';
-    $('[data-methode]').hidden = true;
-    var phrase = $('[data-methode-reponse]');
-    phrase.textContent = phraseMethode(reponse);
-    phrase.hidden = false;
-    majDroite();
-    fermerQuestion(true);
-    /* Le clic a donné le focus au bouton, que la frappe ignore : la zone le
-       reprend, la frappe continue. */
-    zone.focus({ preventScroll: true });
+    afficher('parcours', focus);
   }
 
   function reussir() {
-    /* La consigne et les touches allumées restent affichées pendant la pause :
-       la cible suivante les remplace (avancer), rien ne s'éteint ni ne se vide
-       avant (lot 1c, 2026-11-12). */
     figerIndice();
-    var premier = etat.etape === 0 && etat.cible === 0;
-    var bravo = premier ? bravoE() : etapes[etat.etape].bravos[etat.cible];
-    montrerBravo(bravo);
-    /* Si c'est la dernière cible, ce retour reste en tête du bilan. */
-    etat.dernier = bravo;
-    if (premier) montrerMethode();
-    /* Le vert ne vient qu'ici : pendant la frappe, juste = encre grasse, que
-       le gris « à taper » ne rejoint pas en luminance (critique du 2026-10-03). */
+    var defi = defiCourant();
+    etat.valides[defi.id] = true;
+    mesurer('testeur_etape', { etape: defi.id });
+    montrerBravo(defi.bravo);
+    etat.dernier = defi.bravo;
     zone.dataset.reussie = '';
+    majRubanDefis();
 
-    var ensuite = prochaineCible();
-    annoncer(bravo.titre + ' ' + bravo.texte
-      + (ensuite ? ' À écrire maintenant : ' + ensuite : ''));
+    var suivantIndex = (etat.defi + 1) < DEFIS.length ? etat.defi + 1 : -1;
+    var tousFaits = Object.keys(etat.valides).length === DEFIS.length;
+    annoncer(defi.bravo.titre + ' ' + defi.bravo.texte);
 
     clearTimeout(minuteurSuite);
-    /* Après le premier É, la question attend sa réponse : pas de minuteur. */
-    minuteurSuite = premier ? null : setTimeout(avancer, PAUSE_REUSSITE);
+    minuteurSuite = setTimeout(function () {
+      minuteurSuite = null;
+      if (tousFaits || suivantIndex === -1) {
+        ouvrirBilan();
+      } else {
+        choisirDefi(suivantIndex, true);
+      }
+    }, PAUSE_REUSSITE);
   }
 
-  function avancer() {
-    if (minuteurSuite === null) return;
+  function ouvrirBilan() {
     clearTimeout(minuteurSuite);
     minuteurSuite = null;
-    suivant(false);
+    if (etat.vue !== 'parcours') changerVue('parcours');
+    afficher('synthese', true);
+    if (Object.keys(etat.valides).length > 0 && !etat.fin) {
+      etat.fin = true;
+      mesurer('testeur_fin');
+    }
   }
 
-  /* ── Les vues ───────────────────────────────────────────────────────────── */
-
-  /* Qui est visible : `data-zone` (une vue), `data-ecrans` (des écrans du
-     parcours, seulement dans la vue parcours), `data-vues` (des vues). */
   function majVisibilite() {
     $$('[data-zone],[data-ecrans],[data-vues]').forEach(function (element) {
       var visible = true;
@@ -974,16 +761,13 @@
         bouton.removeAttribute('aria-current');
       }
     });
-    majPasser();
-  }
-
-  function titreBilan() {
-    return etat.valides.some(Boolean) ? TITRE_BILAN : TITRE_BILAN_PASSE;
+    majRubanDefis();
   }
 
   function majTitre() {
+    var nbFaits = Object.keys(etat.valides).length;
     $('[data-titre]').textContent = etat.vue === 'parcours' && etat.ecran === 'synthese'
-      ? titreBilan()
+      ? (nbFaits > 0 ? TITRE_BILAN : TITRE_BILAN_PASSE)
       : TITRE_PAGE;
   }
 
@@ -994,129 +778,78 @@
     return noeud;
   }
 
-  /* Le bilan (B1, 20/10) : les changements essayés avec leur geste, ceux qu'il
-     reste à essayer avec leurs caractères, puis « En plus ». */
   function dessinerBilan() {
-    var statuts = [
-      etat.valides[0],
-      etat.valides[1],
-      etat.valides[1],
-      etat.faits.indexOf('code') !== -1,
-      etat.faits.indexOf('langues') !== -1
-    ];
     var faits = $('[data-bilan-faits]');
     var reste = $('[data-bilan-reste]');
-    var plus = $('[data-bilan-plus]');
-    [faits, reste, plus].forEach(function (liste) { liste.replaceChildren(); });
+    faits.replaceChildren();
+    reste.replaceChildren();
 
-    CHANGEMENTS.forEach(function (changement, index) {
-      var ligne = element('li');
-      if (statuts[index]) {
-        ligne.dataset.bilanFait = String(index);
-        ligne.append(element('strong', '', changement.nom), element('span', '', changement.geste));
-        faits.append(ligne);
+    DEFIS.forEach(function (d, index) {
+      var li = element('li');
+      if (etat.valides[d.id]) {
+        li.dataset.bilanFait = d.id;
+        li.append(element('strong', '', d.nom), element('span', '', d.geste));
+        faits.append(li);
       } else {
-        ligne.dataset.bilanReste = String(index);
-        ligne.append(element('strong', '', changement.caracteres), element('span', '', changement.nom));
-        if (index === 0 && etat.connu) ligne.append(element('span', '', 'Déjà connu'));
-        reste.append(ligne);
+        li.dataset.bilanReste = d.id;
+        var btn = element('button', 'tc__bilan-essayer', d.nom);
+        btn.type = 'button';
+        btn.dataset.bilanDefi = String(index);
+        li.append(btn, element('span', '', d.geste));
+        reste.append(li);
       }
-    });
-
-    ['documents', 'messages', 'afrique'].forEach(function (identifiant) {
-      if (etat.faits.indexOf(identifiant) === -1) return;
-      var ligne = element('li');
-      ligne.dataset.bilanPlus = identifiant;
-      ligne.append(element('strong', '', EN_PLUS[identifiant].nom), element('span', '', EN_PLUS[identifiant].geste));
-      plus.append(ligne);
     });
 
     $('[data-bilan-faits-titre]').hidden = !faits.children.length;
     faits.hidden = !faits.children.length;
     $('[data-bilan-reste-titre]').hidden = !reste.children.length;
     reste.hidden = !reste.children.length;
-    $('[data-bilan-plus-titre]').hidden = !plus.children.length;
-    plus.hidden = !plus.children.length;
 
-    /* Essayer aussi : l'étape adresse passée d'abord (état partiel), puis les
-       usages cochés pas encore joués. « Ou encore : » seulement s'il y a un
-       second lien. */
-    var liste = $('[data-bonus-liste]');
-    liste.replaceChildren();
-    var offres = [];
-    if (!etat.valides[1]) offres.push('adresses');
-    ORDRE_USAGES.forEach(function (identifiant) {
-      if (etat.usages.indexOf(identifiant) === -1 || etat.faits.indexOf(identifiant) !== -1
-        || identifiant === usageChoisi()) return;
-      offres.push(identifiant);
-    });
-    offres.forEach(function (identifiant, index) {
-      if (index === 1) liste.append(element('span', 'tc__ou-encore', 'Ou encore :'));
-      var bouton = element('button', 'tc__lien', LIBELLES_BONUS[identifiant]);
-      bouton.type = 'button';
-      bouton.dataset.action = 'bonus';
-      bouton.dataset.bonus = identifiant;
-      liste.append(bouton);
-    });
-    $('[data-bonus-bloc]').hidden = !offres.length;
+    var bilanHab = $('[data-bilan-habitudes]');
+    if (bilanHab) {
+      if (etat.totalFrappes >= 5) {
+        var pct = Math.round((etat.frappesIdentiques / etat.totalFrappes) * 100);
+        bilanHab.textContent = 'Mesuré sur votre essai : ' + etat.frappesIdentiques
+          + ' touches sur ' + etat.totalFrappes + ' identiques à vos habitudes (' + pct + ' %)'
+          + (etat.gains.size ? ', et ' + etat.gains.size + ' nouveaux caractères débloqués (' + Array.from(etat.gains).slice(0, 6).join(' ') + ').' : '.');
+        bilanHab.hidden = false;
+      } else {
+        bilanHab.hidden = true;
+      }
+    }
+
+    var qr = $('[data-stand-qr]');
+    if (qr) qr.hidden = !stand;
   }
 
-  /* Le dernier retour (« C’est écrit. Avec les mêmes touches… », décision du
-     2026-10-03) : celui de la dernière cible réussie, en tête du bilan, sans clic
-     ni délai. Rien quand le bilan vient d'un « Passer » ou d'une adresse directe :
-     aucune cible n'a été réussie juste avant. */
-  function montrerDernier() {
-    var dernier = etat.dernier;
-    $('[data-dernier]').hidden = !dernier;
-    $('[data-dernier-titre]').textContent = dernier ? dernier.titre : '';
-    $('[data-dernier-texte]').textContent = dernier ? dernier.texte : '';
-  }
-
-  /* L'écran du parcours : parcours (une cible à taper), usage (la question
-     d'usage) ou synthese (le bilan). */
-  function afficher(ecran, prendreLeFocus) {
-    effacerIndice();
-    clearTimeout(minuteurSuite);
-    minuteurSuite = null;
-    zone.removeAttribute('data-reussie');
-    var entree = ecran === 'parcours' && etat.ecran !== 'parcours';
+  function afficher(ecran, focus) {
     etat.ecran = ecran;
     racine.dataset.ecran = ecran;
+    racine.dataset.etape = String(etat.defi + 1);
+    effacerIndice();
+    relacherAppuyees();
     majVisibilite();
     majTitre();
 
     if (ecran === 'parcours') {
-      $('[data-etape-numero]').textContent = 'Étape ' + (etat.etape + 1) + ' sur ' + etapes.length;
-      /* Les trois pas de la barre : faits, en cours, à venir (testeur.css). */
-      racine.dataset.etape = String(etat.etape + 1);
-      $('[data-etape-titre]').textContent = etapes[etat.etape].titre;
-      $('[data-explication]').textContent = etapes[etat.etape].explications
-        ? etapes[etat.etape].explications[etat.cible]
-        : etapes[etat.etape].explication;
+      var defi = defiCourant();
+      $('[data-etape-numero]').textContent = 'Défi ' + (etat.defi + 1) + ' sur ' + DEFIS.length;
+      $('[data-etape-titre]').textContent = defi.titre;
+      zone.removeAttribute('data-reussie');
       dessinerLigne();
       indice(false);
-      if (prendreLeFocus) zone.focus({ preventScroll: true });
-      /* À l'entrée dans le parcours depuis le bilan, si la page a défilé, le
-         testeur remonte en haut de l'écran (critique du 2026-10-03). À
-         l'arrivée et depuis la question d'usage, il y est déjà : rien ne
-         bouge. */
-      if (prendreLeFocus && entree && racine.getBoundingClientRect().top < 0) {
-        racine.scrollIntoView({ block: 'start' });
-      }
-    } else if (ecran === 'usage') {
-      /* Le bravo de l'étape qui vient de finir n'a plus lieu d'être : sans cela,
-         il se réaffichait, périmé, à l'arrivée de l'étape suivante (lot 1c). */
-      effacerSuite();
-      /* La question ouvre l'étape suivante : la barre garde ses trois pas et
-         annonce cette étape, sans intitulé (il dépend de la réponse). */
-      $('[data-etape-numero]').textContent = 'Étape ' + (etat.etape + 1) + ' sur ' + etapes.length;
-      racine.dataset.etape = String(etat.etape + 1);
-      $('[data-etape-titre]').textContent = '';
-      annoncer('Qu’écrivez-vous au quotidien ? Plusieurs réponses possibles.');
+      if (focus) zone.focus({ preventScroll: true });
     } else if (ecran === 'synthese') {
+      var dernier = $('[data-dernier]');
+      if (etat.dernier) {
+        $('[data-dernier-titre]').textContent = etat.dernier.titre;
+        $('[data-dernier-texte]').textContent = etat.dernier.texte;
+        dernier.hidden = false;
+      } else {
+        dernier.hidden = true;
+      }
       dessinerBilan();
-      montrerDernier();
-      if (prendreLeFocus) {
+      if (focus) {
         $('[data-titre]').tabIndex = -1;
         $('[data-titre]').focus({ preventScroll: true });
       }
@@ -1138,14 +871,16 @@
     var precedent = etat.vue;
 
     if (precedent === 'parcours') {
-      /* Une pause de réussite en cours est jouée : on revient à la cible
-         suivante, prête. */
-      if (minuteurSuite !== null) avancer();
+      if (minuteurSuite !== null) {
+        clearTimeout(minuteurSuite);
+        minuteurSuite = null;
+      }
       effacerIndice();
     } else if (vues[precedent] && typeof vues[precedent].sortir === 'function') {
       vues[precedent].sortir();
     }
     eteindre();
+    relacherAppuyees();
     niveauForce = null;
 
     etat.vue = nom;
@@ -1154,155 +889,205 @@
     majTitre();
 
     if (nom === 'parcours') {
-      /* Là où on l'a laissé : mêmes étape, cible et saisie, indice recalculé. */
       afficher(etat.ecran, true);
     } else {
       accentuerExercice();
-      afficherNiveau(etat.niveau);
+      afficherNiveau(niveauEffectif());
       if (moteur) entrerVue(nom, precedent);
     }
     abonnes.slice().forEach(function (rappel) { rappel(nom, precedent); });
     return nom;
   }
 
-  /* Un seul décompte par parcours : le début est la première frappe comptée
-     (ou le premier « Passer »), jamais le chargement de la page. */
-  function commencerMesure() {
-    if (etat.debut) return;
-    etat.debut = true;
-    mesurer('testeur_debut');
-  }
-
-  /* Plan de marquage du 2026-10-05 : début, étape terminée, fin. La fin est la
-     synthèse atteinte au bout des exercices avec au moins une étape réussie ;
-     « Passer » n'est pas une fin. */
-  var NOMS_ETAPES = ['majuscules', 'adresse', 'usage'];
-  function mesurer(nom, details) {
-    if (window.AGMesure) window.AGMesure.evenement(nom, details);
-  }
-
-  function reinitialiserCible() {
-    etat.cible = 0;
-    etat.saisi = [];
-    etat.erreurs = 0;
-    etat.morte = null;
-  }
-
-  function suivant(passer) {
-    if (passer) {
-      effacerSuite();
-      commencerMesure();
-      cacherNote();
-    }
-    var termine = passer || etat.cible + 1 >= etapes[etat.etape].cibles.length;
-    if (!termine) {
-      etat.cible += 1;
-      etat.saisi = [];
-      etat.erreurs = 0;
-      etat.morte = null;
-    } else {
-      if (!passer) {
-        etat.valides[etat.etape] = true;
-        if (etat.etape === 2 && etat.faits.indexOf(etat.usage) === -1) etat.faits.push(etat.usage);
-        mesurer('testeur_etape', { etape: etat.etape === 2 ? etat.usage : NOMS_ETAPES[etat.etape] });
-      }
-      etat.etape += 1;
-      reinitialiserCible();
-    }
-
-    if (termine && (etat.bonus || etat.etape >= etapes.length)) {
-      etat.bonus = false;
-      etat.etape = 2;
-      afficher('synthese', true);
-      if (etat.valides.some(Boolean) && !etat.fin) {
-        etat.fin = true;
-        mesurer('testeur_fin');
-      }
-    } else if (termine && etat.etape === 2 && !etat.usageDemande) {
-      afficher('usage', false);
-    } else {
-      afficher('parcours', true);
-    }
-  }
-
-  /* La question d'usage : « Continuer », ou une frappe, qui compte. Sans
-     réponse cochée, l'usage par défaut (Documents). */
-  function continuerUsage() {
-    etat.usages = $$('[data-usage][aria-pressed="true"]').map(function (bouton) {
-      return bouton.dataset.usage;
-    });
-    /* Un seul usage dans le parcours : le plus particulier des cochés. */
-    poserUsage(usageChoisi());
-    etat.usageDemande = true;
-    etat.etape = 2;
-    reinitialiserCible();
-    afficher('parcours', true);
-  }
-
-  /* « Recommencer avec un autre usage » : le parcours reprend à la première
-     étape, la question d'usage sera reposée avant la troisième. */
   function recommencer() {
-    etat.connu = false;
-    etat.methode = null;
-    etat.faits = [];
+    clearTimeout(minuteurSuite);
+    minuteurSuite = null;
+    etat.valides = {};
+    etat.dernier = null;
     etat.fin = false;
-    etat.bonus = false;
-    etat.usageDemande = false;
-    etat.valides = [false, false, false];
-    etat.etape = 0;
-    reinitialiserCible();
-    effacerSuite();
-    poserUsage('documents');
-    afficher('parcours', true);
     etat.debut = false;
-    commencerMesure();
+    etat.totalFrappes = 0;
+    etat.frappesIdentiques = 0;
+    etat.gains = new Set();
+    etat.modsVirtuels = { maj: false, verrmaj: false, altgr: false };
+    $('[data-note]').hidden = false;
+    var rep = $('[data-methode-reponse]');
+    if (rep) { rep.textContent = ''; rep.hidden = true; }
+    if (etat.vue !== 'parcours') changerVue('parcours');
+    choisirDefi(mac ? DEFI_PAR_ID.adresses : 0, true);
+    annoncer('Testeur remis à zéro pour le visiteur suivant.');
   }
+
+  /* ── Traitement d'une frappe (clavier physique OU clic sur clavier virtuel) ─ */
+  function traiterFrappeParcours(code, niveau) {
+    if (minuteurSuite !== null) {
+      clearTimeout(minuteurSuite);
+      minuteurSuite = null;
+      var suivantIndex = (etat.defi + 1) < DEFIS.length ? etat.defi + 1 : -1;
+      if (suivantIndex === -1) { ouvrirBilan(); return; }
+      choisirDefi(suivantIndex, true);
+    }
+
+    var touche = $('[data-position="' + positionParCode[code] + '"]');
+    if (touche) touche.dataset.appuyee = '';
+    commencerMesure();
+    cacherNote();
+    cacherBravo();
+
+    var valeur = moteur.caractere(code, niveau);
+    if (!valeur) {
+      alerter(moteur.texteAbsent(code, niveau), true);
+      annoncer($('[data-alerte]').textContent);
+      return;
+    }
+
+    if (moteur.estMorte(valeur)) {
+      etat.morte = valeur;
+      etat.morteTrad = moteur.traduireTraditionnel(code, niveau);
+      indice(true);
+      if (indiceSequence && indiceSequence.suite === null) {
+        annoncer($('[data-indice]').textContent);
+        return;
+      }
+      alerter('Touche morte : tapez le caractère à combiner, ou Échap pour annuler.', true);
+      annoncer($('[data-alerte]').textContent);
+      return;
+    }
+
+    var morteAvantTrad = null;
+    if (etat.morte) {
+      valeur = moteur.composer(etat.morte, valeur);
+      morteAvantTrad = etat.morteTrad;
+      etat.morte = null;
+      etat.morteTrad = null;
+      if (moteur.estMorte(valeur)) {
+        etat.morte = valeur;
+        indice(true);
+        return;
+      }
+    }
+
+    var cibles = Array.from(cibleCourante());
+    if (etat.saisi.length >= cibles.length) return;
+    var attendu = cibles[etat.saisi.length];
+    if (!moteur.equivalent(attendu, valeur, Boolean(defiCourant().strict))) {
+      etat.erreurs += 1;
+      dessinerLigne();
+      var texteFaute = moteur.nommerCaractere(valeur) + ' au lieu de ' + moteur.nommerCaractere(attendu) + '.';
+      indice(true);
+      alerter(texteFaute);
+      annoncer(texteFaute + ' ' + $('[data-indice]').textContent);
+      return;
+    }
+
+    var comparaison = moteur.comparerTraditionnel(code, niveau, attendu, morteAvantTrad);
+    etat.saisi.push(attendu);
+    etat.miroir.push(comparaison);
+    etat.erreurs = 0;
+    etat.totalFrappes += 1;
+    if (comparaison.identique) {
+      etat.frappesIdentiques += 1;
+    } else if (attendu.trim()) {
+      etat.gains.add(attendu);
+    }
+
+    annoncer(moteur.lireCaractere(attendu) + ' écrit.');
+    if (dessinerLigne()) reussir(); else indice(false);
+  }
+
+  /* ── Clavier virtuel cliquable (ordinateur) ─────────────────────────────── */
+  function cliquerToucheVirtuelle(position) {
+    if (!moteur) return;
+    var code = moteur.codeDePosition(position);
+    if (!code) return;
+    var niveau = niveauEffectif();
+
+    if (etat.vue === 'parcours' && etat.ecran === 'parcours') {
+      traiterFrappeParcours(code, niveau);
+    } else if (vues[etat.vue] && typeof vues[etat.vue].frappe === 'function') {
+      var caractere = moteur.caractere(code, niveau) || null;
+      vues[etat.vue].frappe({
+        type: 'keydown',
+        evenement: { key: caractere || code, code: code, preventDefault: function () {}, repeat: false, ctrlKey: false, altKey: Boolean(niveau & 4), metaKey: false, isComposing: false },
+        code: code,
+        position: position,
+        niveau: niveau,
+        caractere: caractere,
+        morte: Boolean(caractere) && moteur.estMorte(caractere),
+        virtuel: true
+      });
+    }
+
+    /* Flash visuel bref et relâchement des modificateurs ponctuels (Maj/AltGr). */
+    var elTouche = $('[data-position="' + position + '"]');
+    if (elTouche) {
+      elTouche.dataset.appuyee = '';
+      setTimeout(function () { elTouche.removeAttribute('data-appuyee'); }, 140);
+    }
+    if (etat.modsVirtuels.maj || etat.modsVirtuels.altgr) {
+      etat.modsVirtuels.maj = false;
+      etat.modsVirtuels.altgr = false;
+      afficherNiveau(niveauForce === null ? niveauEffectif() : niveauForce);
+    }
+  }
+
+  function basculerModVirtuel(mod) {
+    if (mod.indexOf('maj') === 0) etat.modsVirtuels.maj = !etat.modsVirtuels.maj;
+    else if (mod === 'verrmaj') etat.modsVirtuels.verrmaj = !etat.modsVirtuels.verrmaj;
+    else if (mod.indexOf('altgr') === 0) etat.modsVirtuels.altgr = !etat.modsVirtuels.altgr;
+    afficherNiveau(niveauForce === null ? niveauEffectif() : niveauForce);
+  }
+
+  /* ── Événements clic & partage ──────────────────────────────────────────── */
+  var ANCIENNES_METHODES = {
+    copier: 'Fini le copier-coller : avec AZERTY Global, c’est Verr. Maj. puis é.',
+    alt: 'Plus besoin d’Alt 0201 : c’est Verr. Maj. puis é.',
+    correcteur: 'Plus besoin d’attendre le correcteur : c’est Verr. Maj. puis é.',
+    verrmaj: 'Votre geste habituel : AZERTY Global le garde.',
+    sans: 'Plus besoin d’y renoncer : en français, les majuscules gardent leurs accents.'
+  };
 
   racine.addEventListener('click', async function (evenement) {
-    var usage = evenement.target.closest('[data-usage]');
-    if (usage) {
-      usage.setAttribute('aria-pressed', usage.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    var defiBtn = evenement.target.closest('[data-defi]');
+    if (defiBtn && moteur) {
+      var idx = DEFI_PAR_ID[defiBtn.dataset.defi];
+      if (idx !== undefined) choisirDefi(idx, true);
+      return;
+    }
+
+    var bilanDefi = evenement.target.closest('[data-bilan-defi]');
+    if (bilanDefi && moteur) {
+      choisirDefi(Number(bilanDefi.dataset.bilanDefi), true);
       return;
     }
 
     var reponse = evenement.target.closest('[data-reponse]');
     if (reponse) {
-      repondreMethode(reponse.dataset.reponse);
+      var phrase = $('[data-methode-reponse]');
+      if (phrase) {
+        phrase.textContent = ANCIENNES_METHODES[reponse.dataset.reponse] || '';
+        phrase.hidden = false;
+      }
       return;
     }
 
-    if (evenement.target.closest('[data-action="passer-question"]')) {
-      passerQuestion();
-      return;
-    }
-
-    var action = evenement.target.closest('[data-action]');
-    action = action && action.dataset.action;
+    var actionEl = evenement.target.closest('[data-action]');
+    var action = actionEl && actionEl.dataset.action;
     if (!action) return;
 
-    if (action === 'vue') changerVue(evenement.target.closest('[data-vue-cible]').dataset.vueCible);
-    if (action === 'usage-suite') continuerUsage();
-    if (action === 'passer' || action === 'passer-exercice') suivant(true);
-    if (action === 'bonus') {
-      var bonus = evenement.target.closest('[data-bonus]').dataset.bonus;
-      if (bonus === 'adresses') {
-        etat.etape = 1;
-      } else {
-        poserUsage(bonus);
-        etat.etape = 2;
-      }
-      etat.bonus = true;
-      reinitialiserCible();
-      effacerSuite();
-      afficher('parcours', true);
+    if (action === 'vue') changerVue(actionEl.dataset.vueCible);
+    if (action === 'passer') {
       commencerMesure();
+      cacherNote();
+      if (etat.defi + 1 < DEFIS.length) choisirDefi(etat.defi + 1, true);
+      else ouvrirBilan();
     }
-    if (action === 'refaire') recommencer();
-    if (action === 'partager') await partager(evenement.target);
+    if (action === 'voir-bilan') ouvrirBilan();
+    if (action === 'refaire' || action === 'visiteur-suivant') recommencer();
+    if (action === 'partager' || action === 'partager-mobile') await partager(actionEl);
+    if (action === 'stand-complet') Testeur.profilComplet(!complet);
   });
 
-  /* Partage : `navigator.share` quand il existe, sinon copie du lien. Le texte
-     est celui d'Antoine (M3, 20/10) et parle à sa place, jamais à la nôtre. */
   async function partager(bouton) {
     var url = 'https://azerty.global/testeur';
     try {
@@ -1312,10 +1097,18 @@
           text: 'J’ai essayé AZERTY Global, un AZERTY amélioré, gratuit et libre : É, È, À, Ç en majuscules et @ en accès direct. Enfin.',
           url: url
         });
-      } else {
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(url);
         annoncer('Lien copié.');
-        bouton.textContent = 'Lien copié';
+        if (bouton) {
+          var libelle = bouton.dataset.libelleInitial || bouton.textContent;
+          bouton.dataset.libelleInitial = libelle;
+          bouton.textContent = 'Lien copié';
+          clearTimeout(bouton._minuterieCopie);
+          bouton._minuterieCopie = setTimeout(function () { bouton.textContent = libelle; }, 3000);
+        }
+      } else {
+        throw new Error('clipboard indisponible');
       }
     } catch (erreur) {
       if (erreur.name !== 'AbortError') {
@@ -1324,13 +1117,15 @@
     }
   }
 
-  /* Le niveau d'une frappe : la page lit l'événement, le moteur compte (AltGr
-     arrive comme Ctrl+Alt sous Windows, comme Option sous macOS). Les deux
-     fonctions sont celles de l'API statique, pas de l'instance : une touche
-     relâchée pendant le chargement des JSON passe ici avant `moteur`. */
+  /* ── Événements clavier physique & clics sur le clavier virtuel ─────────── */
   function niveauDe(evenement) {
+    var altRight = !mac && (
+      (evenement.type === 'keydown' && evenement.code === 'AltRight')
+      || (altRightActif && evenement.altKey)
+    );
     return TesteurMoteur.niveau({
       altgr: evenement.getModifierState('AltGraph'),
+      altRight: altRight,
       verrmaj: evenement.getModifierState('CapsLock'),
       maj: evenement.shiftKey,
       alt: evenement.altKey,
@@ -1338,22 +1133,8 @@
     }, mac);
   }
 
-  function recoder(code) {
-    return TesteurMoteur.recoder(code, mac);
-  }
+  function recoder(code) { return TesteurMoteur.recoder(code, mac); }
 
-  /* Une frappe qui compterait dans le parcours : une touche qui produit un
-     caractère, ni répétition, ni raccourci. Sert à la question d'usage, où
-     une frappe vaut « Continuer ». */
-  function frappeComptable(evenement) {
-    if (evenement.repeat || evenement.key === 'Backspace') return false;
-    if (evenement.ctrlKey && !evenement.altKey) return false;
-    if (evenement.isComposing || !evenement.code) return false;
-    return moteur.codeConnu(recoder(evenement.code));
-  }
-
-  /* Les frappes des autres vues (libre, recherche) : le composant lit le
-     niveau, allume la touche enfoncée, et passe la frappe à la vue active. */
   function frapperVue(evenement) {
     var niveau = niveauDe(evenement);
     niveauActif(niveau);
@@ -1380,62 +1161,40 @@
 
   function frapper(evenement) {
     if (evenement.key === 'Tab' || evenement.metaKey || !moteur) return;
-    /* Les autres vues reçoivent leurs frappes du gestionnaire du document. */
-    if (etat.vue !== 'parcours') return;
+    if (etat.vue !== 'parcours' || etat.ecran !== 'parcours') return;
 
-    /* Question d'usage : une frappe vaut « Continuer » avec les usages cochés,
-       et compte pour la première cible de l'étape. */
-    if (etat.ecran === 'usage') {
-      if (!frappeComptable(evenement)) return;
-      continuerUsage();
-    }
-
-    /* La question sur la méthode attend sa réponse : Entrée ou Échap la
-       passent, aucune autre frappe ne compte (elle viserait une cible qui
-       n'est pas encore affichée). */
-    if (etat.question) {
-      if (evenement.key === 'Enter' || evenement.key === 'Escape') {
-        evenement.preventDefault();
-        passerQuestion();
-      }
-      return;
-    }
-
-    /* Cible réussie, la suivante pas encore affichée : Entrée ou toute autre
-       frappe l'appelle, et cette frappe compte déjà pour elle. Une répétition
-       ou un retour arrière n'efface pas une réussite. */
     if (minuteurSuite !== null) {
-      /* Espace pour « continuer » vaut Entrée : aucune cible ne commence
-         par une espace, elle aurait compté comme faute. */
       var passe = evenement.key === 'Enter' || evenement.code === 'Space';
       if (evenement.repeat || evenement.key === 'Backspace' || passe) evenement.preventDefault();
       if (evenement.repeat || evenement.key === 'Backspace') return;
-      avancer();
+      clearTimeout(minuteurSuite);
+      minuteurSuite = null;
+      if (etat.defi + 1 < DEFIS.length) choisirDefi(etat.defi + 1, true);
+      else ouvrirBilan();
       if (passe) return;
-      if (etat.ecran === 'usage') {
-        if (!frappeComptable(evenement)) return;
-        continuerUsage();
-      } else if (etat.ecran !== 'parcours') {
-        return;
-      }
     }
 
+    if (evenement.code === 'AltRight') altRightActif = true;
     var niveau = niveauDe(evenement);
     niveauActif(niveau);
+
+    if (evenement.key === 'Escape' && etat.morte) {
+      evenement.preventDefault();
+      etat.morte = null;
+      etat.morteTrad = null;
+      indice(false);
+      annoncer('Touche morte annulée.');
+      return;
+    }
 
     if (evenement.key === 'Backspace') {
       evenement.preventDefault();
       var efface = etat.saisi.pop();
+      etat.miroir.pop();
       etat.morte = null;
+      etat.morteTrad = null;
       dessinerLigne();
-      /* ⛔ Sans cette annonce, la région live gardait le texte de l'erreur
-         précédente : au retour arrière, un lecteur d'écran n'avait aucun
-         retour et l'utilisateur entendait encore « z au lieu de É » après
-         avoir corrigé. Mesuré à l'arbre d'accessibilité le 2026-09-22
-         (WCAG 2.2, SC 4.1.3 Messages d'état). */
       var attendu = Array.from(cibleCourante())[etat.saisi.length];
-      /* Une faute n'est plus écrite : le retour arrière n'efface qu'une frappe
-         juste, l'indice reprend son cours normal. */
       indice(false);
       annoncer(efface
         ? moteur.nommerCaractere(efface) + ' effacé. À écrire : ' + moteur.nommerCaractere(attendu) + '.'
@@ -1444,20 +1203,16 @@
     }
     if (evenement.ctrlKey && !evenement.altKey) return;
 
-    /* Clavier virtuel ou méthode de saisie : `code` est vide ou trompeur, la
-       frappe ne se lit pas. Le testeur le dit au lieu de rester muet. */
     if (evenement.isComposing || evenement.key === 'Process'
         || evenement.key === 'Unidentified' || !evenement.code) {
       if (evenement.repeat) return;
-      alerter('Le testeur ne lit pas cette frappe (clavier à l’écran, saisie vocale ou accents assistés). Tapez sur les touches de votre clavier.', true);
+      alerter('Le testeur ne lit pas cette frappe. Tapez sur votre clavier physique ou cliquez les touches.', true);
       annoncer($('[data-alerte]').textContent);
       return;
     }
 
     var code = recoder(evenement.code);
     if (!moteur.codeConnu(code)) {
-      /* Les touches de commande et de navigation ne sont pas des frappes
-         ratées : silence. Le reste, le testeur le dit au lieu de se taire. */
       if (evenement.repeat || moteur.toucheSilencieuse(evenement.key)) return;
       alerter('Le testeur ne traite pas cette touche.', true);
       annoncer($('[data-alerte]').textContent);
@@ -1466,88 +1221,13 @@
 
     evenement.preventDefault();
     if (evenement.repeat) return;
-
-    var touche = $('[data-position="' + positionParCode[code] + '"]');
-    if (touche) touche.dataset.appuyee = '';
-    commencerMesure();
-    cacherNote();
-
-    var valeur = moteur.caractere(code, niveau);
-    if (!valeur) {
-      alerter(moteur.texteAbsent(code, niveau), true);
-      annoncer($('[data-alerte]').textContent);
-      return;
-    }
-
-    /* Le « bravo » de la cible réussie reste jusqu'ici : la première vraie
-       frappe de la cible suivante le retire, avec la question sur la méthode
-       (retour d'Antoine du 2026-11-10). */
-    effacerSuite();
-
-    if (moteur.estMorte(valeur)) {
-      etat.morte = valeur;
-      /* `valeur` est un identifiant (dk_circumflex) : on ne le montre pas. Les
-         touches mortes ne font pas que des accents (grec, devises, ponctuation) :
-         le texte tient pour toutes. */
-      /* Une touche morte attendue (geste de l'étape) : pas d'alerte, la
-         consigne passe à la lettre à combiner. Sinon, elle est accidentelle
-         (AltGr + 3, par exemple) : on le dit et on propose la sortie. */
-      indice(true);
-      if (indiceSequence && indiceSequence.suite === null) {
-        annoncer($('[data-indice]').textContent);
-        return;
-      }
-      alerter('Touche morte : tapez le caractère à combiner. Si ce n’était pas voulu, tapez Espace.', true);
-      annoncer($('[data-alerte]').textContent + ' ' + $('[data-indice]').textContent);
-      return;
-    }
-    if (etat.morte) {
-      valeur = moteur.composer(etat.morte, valeur);
-      etat.morte = null;
-    }
-
-    /* Une faute n'est pas écrite (décision du 2026-09-29, retour d'Antoine du
-       2026-11-10) : la ligne ne bouge pas, la bonne touche reste allumée, la
-       frappe juste suivante continue. Avant, le faux caractère restait dans
-       la ligne et bloquait la suite jusqu'au retour arrière. Une faute compte
-       pour proposer « Passer cet exercice ». */
-    var cibles = Array.from(cibleCourante());
-    if (etat.saisi.length >= cibles.length) return;
-
-    var attendu = cibles[etat.saisi.length];
-    if (!moteur.equivalent(attendu, valeur, Boolean(etapes[etat.etape].strict))) {
-      etat.erreurs += 1;
-      dessinerLigne();
-      signalerFaute(valeur, attendu);
-      return;
-    }
-    /* Une frappe tolérée écrit le caractère du modèle : sinon la ligne ne
-       serait jamais égale à la cible et l'étape ne finirait pas. */
-    etat.saisi.push(attendu);
-    etat.erreurs = 0;
-
-    annoncer(moteur.lireCaractere(attendu) + ' écrit.');
-    if (dessinerLigne()) reussir(); else indice(false);
-  }
-
-  /* La faute, à l'écran comme au lecteur d'écran : le caractère tapé, celui
-     attendu, puis la consigne qui reste. */
-  function signalerFaute(tape, attendu) {
-    var texte = moteur.nommerCaractere(tape) + ' au lieu de ' + moteur.nommerCaractere(attendu) + '.';
-    /* indice() commence par tout effacer, l'alerte comprise : elle vient après. */
-    indice(true);
-    alerter(texte);
-    annoncer(texte + ' ' + $('[data-indice]').textContent);
+    traiterFrappeParcours(code, niveauEffectif());
   }
 
   zone.addEventListener('keydown', frapper);
 
-  /* Une frappe ailleurs que dans la zone n'est plus perdue : dès l'arrivée, sans
-     clic, elle est prise. Dans le parcours elle ramène le focus à la zone et
-     compte (retour d'Antoine du 2026-10-03) ; dans une autre vue elle va à la
-     vue. Les liens, boutons et champs gardent leurs touches ; la zone hors de
-     l'écran, Espace fait défiler la page comme partout (lecture de la FAQ). */
   document.addEventListener('keydown', function (evenement) {
+    if (evenement.code === 'AltRight') altRightActif = true;
     if (!moteur) return;
     var cible = evenement.target;
     if (cible !== document.body && !racine.contains(cible)) return;
@@ -1559,17 +1239,6 @@
       return;
     }
     if (evenement.defaultPrevented || etat.ecran === 'synthese') return;
-    /* Pendant la question, la zone de frappe est masquée : elle ne peut pas
-       recevoir le focus, et la frappe arrive sur la page. Entrée et Échap
-       passent la question d'ici aussi ; frapper() ignore le reste. */
-    if (etat.question) {
-      frapper(evenement);
-      return;
-    }
-    if (etat.ecran === 'usage') {
-      frapper(evenement);
-      return;
-    }
     if (cible === zone || zone.contains(cible)) return;
     if (cible.closest && cible.closest('input, textarea, [contenteditable="true"]')) return;
     if (evenement.ctrlKey && !evenement.altKey) return;
@@ -1579,28 +1248,35 @@
     frapper(evenement);
   });
 
-  /* Un clic sur le clavier dessiné ou dans le cadre de l'exercice laisse le
-     focus à la zone de frappe : les touches dessinées ne sont pas cliquables. */
+  /* Clic sur le clavier virtuel : tape le caractère ou bascule le modificateur. */
   racine.addEventListener('mousedown', function (evenement) {
-    if (etat.vue !== 'parcours' || etat.ecran !== 'parcours' || evenement.button !== 0) return;
-    if (evenement.target.closest('a, button, input, select, textarea, summary, .tc__retours')) return;
-    if (!evenement.target.closest('.tc__instrument, .tc__exercice')) return;
-    evenement.preventDefault();
-    zone.focus({ preventScroll: true });
+    if (evenement.button !== 0) return;
+    var touche = evenement.target.closest('.tc__instrument .clavier__touche');
+    if (touche && moteur) {
+      evenement.preventDefault();
+      if (touche.dataset.mod) {
+        basculerModVirtuel(touche.dataset.mod);
+      } else if (touche.dataset.position) {
+        cliquerToucheVirtuelle(touche.dataset.position);
+      }
+      if (etat.vue === 'parcours' && etat.ecran === 'parcours') zone.focus({ preventScroll: true });
+      return;
+    }
+    if (etat.vue === 'parcours' && etat.ecran === 'parcours'
+        && !evenement.target.closest('a, button, input, select, textarea, summary, .tc__retours')
+        && evenement.target.closest('.tc__instrument, .tc__exercice')) {
+      evenement.preventDefault();
+      zone.focus({ preventScroll: true });
+    }
   });
 
-  /* Le cadre du clavier ne défile que sous 640 px, où le testeur ne s'affiche
-     pas. Son arrêt de tabulation, posé au build, ne servait ici qu'à prendre
-     le focus au clic : la frappe suivante l'entourait de l'anneau bleu et ne
-     s'écrivait plus (retour d'Antoine du 2026-10-03). */
   var cadreClavier = $('.clavier-defilement');
   if (cadreClavier) {
     ['tabindex', 'role', 'aria-label'].forEach(function (nom) { cadreClavier.removeAttribute(nom); });
   }
 
-  /* Le relâchement d'une touche : la touche s'éteint, le niveau suit, et la
-     vue active le sait. */
   document.addEventListener('keyup', function (evenement) {
+    if (evenement.code === 'AltRight') altRightActif = false;
     if (!moteur) return;
     var cible = evenement.target;
     if (cible !== document.body && !racine.contains(cible)) return;
@@ -1610,56 +1286,50 @@
     else niveauActif(niveauDe(evenement));
   });
 
-  /* Perdre le focus ne désactive pas le verrouillage de l'utilisateur : on dit
-     que la frappe est inactive, pas que Verr. Maj. l'est. */
   zone.addEventListener('blur', function () {
-    $$('[data-appuyee]').forEach(function (touche) { touche.removeAttribute('data-appuyee'); });
+    altRightActif = false;
+    relacherAppuyees();
     niveauActif(etat.niveau & 2);
     $('[data-mode]').textContent = 'Frappe inactive';
   });
   window.addEventListener('blur', function () {
-    $$('[data-appuyee]').forEach(function (touche) { touche.removeAttribute('data-appuyee'); });
+    altRightActif = false;
+    relacherAppuyees();
   });
 
-  /* P14d : arrivée depuis une page caractère, par `?de=<slug>`. L'hôte porte
-     la carte `slug:module:leçon` rendue depuis `landings.js` — une seule
-     source, jamais recopiée ici. Le parcours n'ayant que trois exercices, on
-     retient celui qui couvre le module du caractère ; un module sans exercice
-     correspondant ouvre le parcours au début plutôt que de mentir. */
-  /* Module 1 (majuscules) → étape 1, module 0 (point et arobase) → étape 2,
-     module 3 (typographie) → l'étape d'usage, sur Documents (`?de=guillemets`). */
-  var MODULE_VERS_ETAPE = { 1: 0, 0: 1, 3: 2 };
-
-  function etapeDOrigine() {
-    var slug = parametres.get('de');
-    if (!slug) return null;
-    var carte = (racine.dataset.testeurLecons || '').trim().split(/\s+/);
-    for (var i = 0; i < carte.length; i += 1) {
-      var parts = carte[i].split(':');
-      if (parts[0] !== slug) continue;
-      var etape = MODULE_VERS_ETAPE[Number(parts[1])];
-      return etape === undefined ? null : etape;
-    }
-    return null;
-  }
+  /* Arrivée depuis une page caractère `?de=<slug>` ou paramètre `?defi=` / `?usage=`. */
+  var SLUG_VERS_DEFI = {
+    'e-aigu-majuscule': 'majuscules',
+    'e-grave-majuscule': 'majuscules',
+    'c-cedille-majuscule': 'majuscules',
+    'a-grave-majuscule': 'majuscules',
+    arobase: 'adresses',
+    guillemets: 'documents',
+    'e-dans-l-o': 'documents',
+    'e-dans-l-a': 'documents',
+    'tiret-cadratin': 'documents',
+    crochets: 'code',
+    accolades: 'code'
+  };
 
   try {
     var reponses = await Promise.all(
       ['/tester/azerty-global.json', '/data/AZERTY Global.json', '/data/AZERTY Traditionnel.json']
         .map(async function (url) {
-          var reponse = await fetch(url);
+          var reponse = await fetch(url + suffixeVersion);
           if (!reponse.ok) throw new Error(url);
           return reponse.json();
         })
     );
-    /* Le moteur apparie `event.code` et position du dessin (par la signature
-       des quatre niveaux directs) et construit ses index à la création. */
+
     moteur = TesteurMoteur.creer({
       table: reponses[0],
       canonique: reponses[1],
       traditionnel: reponses[2],
       mac: mac
     });
+    modificateurs = moteur.modificateurs;
+    noms = moteur.noms;
     parPosition = moteur.parPosition;
     positionParCode = moteur.positionParCode;
     Testeur.moteur = moteur;
@@ -1667,31 +1337,47 @@
     poserLegendes();
     niveauActif(0);
 
-    /* Arrivée : le parcours, prêt à taper, sans clic. Les adresses publiées
-       (`?de=`, `?ecran=`, `?etape=`) restent, `?vue=` ouvre un outil. */
-    var depuisCaractere = etapeDOrigine();
-    var ecranDemande = parametres.get('ecran');
+    var barreStand = $('[data-stand-barre]');
+    if (barreStand) {
+      barreStand.hidden = !stand;
+      if (stand) racine.dataset.stand = 'true';
+      var btnStandComplet = $('[data-action="stand-complet"]');
+      if (btnStandComplet) btnStandComplet.setAttribute('aria-pressed', complet ? 'true' : 'false');
+    }
 
-    if (ecranDemande === 'parcours') {
-      etat.etape = Math.max(0, Math.min(2, Number(parametres.get('etape') || 1) - 1));
-      etat.cible = etat.etape === 0 ? 1 : 0;
-      afficher('parcours', false);
+    var defiDemande = parametres.get('defi') || parametres.get('usage')
+      || (parametres.get('profil') === 'dev' ? 'code' : null)
+      || SLUG_VERS_DEFI[parametres.get('de') || ''] || null;
+    var ecranDemande = parametres.get('ecran');
+    var etapeNum = Number(parametres.get('etape') || 0);
+    var etroit = Boolean(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+
+    if (defiDemande && DEFI_PAR_ID[defiDemande] !== undefined) {
+      etat.defi = DEFI_PAR_ID[defiDemande];
+    } else if (etapeNum >= 1 && etapeNum <= DEFIS.length) {
+      etat.defi = etapeNum - 1;
+    }
+
+    if (tactile || (etroit && !ecranDemande && !defiDemande)) {
+      changerVue('recherche');
     } else if (ecranDemande === 'synthese') {
-      etat.valides = [true, true, true];
-      etat.faits = ['documents'];
+      etat.valides = { majuscules: true, adresses: true, documents: true };
       afficher('synthese', false);
-    } else if (depuisCaractere !== null) {
-      etat.etape = depuisCaractere;
-      poserUsage('documents');
-      afficher('parcours', true);
-      /* Venu d'une page caractère : le parcours commence là, sans question. */
-      commencerMesure();
     } else {
-      afficher('parcours', false);
+      afficher('parcours', Boolean(parametres.get('de')));
+      if (parametres.get('de')) commencerMesure();
     }
 
     var vueDemandee = parametres.get('vue');
-    if (vueDemandee === 'libre' || vueDemandee === 'recherche') changerVue(vueDemandee);
+    if (!tactile && (vueDemandee === 'libre' || vueDemandee === 'recherche')) changerVue(vueDemandee);
+
+    if (!tactile && window.matchMedia) {
+      var mqEtroit = window.matchMedia('(max-width: 767px)');
+      var surEtroit = function (e) {
+        if (e.matches && etat.vue !== 'recherche') changerVue('recherche');
+      };
+      if (mqEtroit.addEventListener) mqEtroit.addEventListener('change', surEtroit);
+    }
 
     racine.dataset.ready = 'true';
     resoudrePret(moteur);

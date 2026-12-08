@@ -36,11 +36,16 @@ test("ailleurs, l'auteur devient une référence et son bloc autonome disparaît
   assert.deepEqual(enAnglais.author, { "@id": ld.ID_AUTEUR });
 });
 
-test("Robert Hodge reste une Person simple, à côté de la référence", () => {
-  const apropos = { "@type": "AboutPage", "author": [personne("Robert Hodge"), personne("Antoine Olivier")] };
-  const [resultat] = ld.normaliserJsonLd([apropos], "a-propos.html", false);
-  assert.deepEqual(resultat.author, [personne("Robert Hodge"), { "@id": ld.ID_AUTEUR }]);
-  assert.deepEqual(ld.logiciel.author, [personne("Robert Hodge"), { "@id": ld.ID_AUTEUR }]);
+test("Antoine Olivier est le seul auteur déclaré (paternité du 2026-11-24)", () => {
+  assert.deepEqual(ld.logiciel.author, { "@id": ld.ID_AUTEUR });
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const pages = path.join(__dirname, "..", "..", "src");
+  const fichiers = fs.readdirSync(pages, { recursive: true }).filter((f) => /\.(njk|js)$/.test(String(f)));
+  for (const fichier of fichiers) {
+    const texte = fs.readFileSync(path.join(pages, String(fichier)), "utf8");
+    assert.doesNotMatch(texte, /"name":\s*"Robert Hodge"/, `${fichier} déclare Robert Hodge comme auteur`);
+  }
 });
 
 test("le texte de l'auteur reste en apostrophe droite (C-02)", () => {

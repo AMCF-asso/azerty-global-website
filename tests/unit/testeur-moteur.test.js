@@ -181,11 +181,12 @@ test('ligneGeste : le nom de la touche est celui du clavier physique, la préfé
 });
 
 test('le message d\'une touche sans caractère dit le modificateur, et le verrou à part', () => {
-  assert.strictEqual(windows.texteAbsent('Digit8', 5), 'Aucun caractère sur la touche _ avec AltGr + Maj.');
+  assert.strictEqual(windows.texteAbsent('Digit8', 5), 'Aucun caractère sur la touche 8 avec AltGr + Maj.');
   assert.strictEqual(
     windows.texteAbsent('Digit8', 7),
-    'Aucun caractère sur la touche _ avec AltGr + Maj, Verr. Maj. étant actif.'
+    'Aucun caractère sur la touche 8 avec AltGr + Maj, Verr. Maj. étant actif.'
   );
+  assert.strictEqual(mac.texteAbsent('Digit8', 5), 'Aucun caractère sur la touche 8 avec Option + Maj.');
 });
 
 test('l\'index des positions : une position par code, hors pavé numérique', () => {
@@ -248,4 +249,64 @@ test('les touches de commande et de navigation sont silencieuses, pas les autres
   for (const touche of ['a', 'Dead', 'Process', 'Backspace', 'F123']) {
     assert.strictEqual(windows.toucheSilencieuse(touche), false, touche);
   }
+});
+
+test('AltRight QWERTY-US (Windows/Linux) vaut AltGr sans casser Alt gauche seul', () => {
+  assert.strictEqual(windows.niveau(avec({ alt: true, altRight: true })), 4);
+  assert.strictEqual(windows.niveau(avec({ alt: true, altRight: true, maj: true })), 5);
+  assert.strictEqual(windows.niveau(avec({ alt: true, altRight: false })), 0);
+  assert.strictEqual(TesteurMoteur.niveau(avec({ alt: true, altRight: true }), false), 4);
+});
+
+test('macOS : Option remplace AltGr dans les modificateurs et lignes de geste', () => {
+  assert.deepStrictEqual(mac.modificateurs[4], ['Option']);
+  assert.deepStrictEqual(mac.modificateurs[5], ['Option', 'Maj']);
+  assert.strictEqual(mac.noms.altgr, 'Option');
+  assert.strictEqual(mac.ligneGeste('€'), '€ : Option + E.');
+  assert.strictEqual(mac.ligneGeste('’'), '’ : Option + 4.');
+});
+
+test('rangée des chiffres E01–E10 : nommée par son chiffre en AltGr, par sa lettre en Verr. Maj.', () => {
+  assert.strictEqual(windows.ligneGeste('’'), '’ : AltGr + 4.');
+  assert.strictEqual(windows.ligneGeste('ɛ'), 'ɛ : AltGr + 6, puis E.');
+  assert.strictEqual(windows.ligneGeste('ŋ'), 'ŋ : AltGr + 6, puis N.');
+  assert.strictEqual(windows.ligneGeste('ɗ'), 'ɗ : AltGr + 1, puis D.');
+  assert.strictEqual(windows.ligneGeste('É'), 'É : Verr. Maj., puis é.');
+  assert.strictEqual(windows.ligneGeste('Ç', { 'Ç': 'dk_circumflex' }), 'Ç : ^, puis ç.');
+});
+
+test('touches mortes : la lettre de base intuitive prime sur un raccourci d\'autre lettre (^ + P)', () => {
+  assert.strictEqual(windows.ligneGeste('ã'), 'ã : AltGr + ù, puis A.');
+  assert.strictEqual(windows.ligneGeste('Ã'), 'Ã : AltGr + ù, puis Maj + A.');
+  assert.strictEqual(windows.ligneGeste('č'), 'č : AltGr + ^, puis C.');
+  assert.strictEqual(windows.ligneGeste('š'), 'š : AltGr + ^, puis S.');
+  assert.strictEqual(windows.ligneGeste('ê'), 'ê : ^, puis E.');
+});
+
+test('couche[3] (Verr. Maj. + Maj) correspond à la couche maj', () => {
+  assert.strictEqual(windows.couche[3], 'maj');
+  assert.strictEqual(TesteurMoteur.couche[3], 'maj');
+});
+
+test('miroir Windows traditionnel : traduireTraditionnel, comparerTraditionnel et codeDePosition', () => {
+  assert.strictEqual(windows.codeDePosition('E02'), 'Digit2');
+  assert.strictEqual(windows.codeDePosition('D03'), 'KeyE');
+  /* Verr. Maj. + é : É sur AZERTY Global, 2 sur Windows traditionnel. */
+  assert.deepStrictEqual(windows.comparerTraditionnel('Digit2', 2, 'É'), { texte: '2', identique: false, vide: false });
+  /* Point sans Maj (Comma = B08) : . vs ; */
+  assert.deepStrictEqual(windows.comparerTraditionnel('Comma', 0, '.'), { texte: ';', identique: false, vide: false });
+  /* Arobase sur ² (Backquote = E00) : @ vs ² */
+  assert.deepStrictEqual(windows.comparerTraditionnel('Backquote', 0, '@'), { texte: '²', identique: false, vide: false });
+  /* AltGr + D ({) : rien sur Windows traditionnel. */
+  assert.deepStrictEqual(windows.comparerTraditionnel('KeyD', 4, '{'), { texte: '∅', identique: false, vide: true });
+  /* AltGr + W («) : rien sur Windows traditionnel. */
+  assert.deepStrictEqual(windows.comparerTraditionnel('KeyZ', 4, '«'), { texte: '∅', identique: false, vide: true });
+  /* Lettre ordinaire a (KeyQ) : identique. */
+  assert.deepStrictEqual(windows.comparerTraditionnel('KeyQ', 0, 'a'), { texte: 'a', identique: true, vide: false });
+  /* Touche morte ^ + e : ê sur les deux -> identique. */
+  const morteCirc = windows.traduireTraditionnel('BracketLeft', 0);
+  assert.deepStrictEqual(windows.comparerTraditionnel('KeyE', 0, 'ê', morteCirc), { texte: 'ê', identique: true, vide: false });
+  /* Touche morte ù + i : í sur AZERTY Global vs ùi sur Windows traditionnel. */
+  const morteAigu = windows.traduireTraditionnel('Quote', 0);
+  assert.deepStrictEqual(windows.comparerTraditionnel('KeyI', 0, 'í', morteAigu), { texte: 'ùi', identique: false, vide: false });
 });

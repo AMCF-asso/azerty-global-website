@@ -10,8 +10,8 @@
    - SoftwareApplication : /download (SEO.md § 3, type propre de la page) ;
    - Organization (NGO) : /association (la page de l'association).
 
-   Arbitrages (SEO-04) : auteurs = Robert Hodge et Antoine Olivier (texte de
-   /a-propos et /presse) ; licence = texte officiel de l'EUPL 1.2 en français ;
+   Arbitrages (SEO-04) : auteur = Antoine Olivier seul (décision du 2026-11-24
+   et QCM du 2026-11-25) ; licence = texte officiel de l'EUPL 1.2 en français ;
    `url` de l'AMCF = /association ; logo = celui du socle (SEO.md § 3,
    2026-09-28). `softwareVersion` lit le registre des kits : la version
    déclarée est la version servie (décision D32).
@@ -99,10 +99,7 @@ const logiciel = {
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "description": "Disposition de clavier française modernisée pour Windows, macOS et Linux. Facilite les majuscules accentuées, la programmation, la typographie française et les langues étrangères. Alternative à l'AZERTY AFNOR avec une transition douce.",
   "softwareVersion": telechargements.kit("msixbundle").version,
-  "author": [
-    { "@type": "Person", "name": "Robert Hodge" },
-    { "@id": ID_AUTEUR }
-  ],
+  "author": { "@id": ID_AUTEUR },
   "publisher": { "@id": ID_ORGANISATION },
   "downloadUrl": SITE + "/download",
   "softwareHelp": SITE + "/guide",

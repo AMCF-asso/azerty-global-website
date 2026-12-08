@@ -213,4 +213,16 @@
     if (mobile) famille.open = false;
     famille.setAttribute("data-memo-pret", "");
   });
+
+  function ouvrirAncreDetails() {
+    var id = (window.location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var cible = document.getElementById(id);
+    if (cible && cible.tagName === "DETAILS") {
+      cible.open = true;
+      cible.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", ouvrirAncreDetails);
+  ouvrirAncreDetails();
 })();

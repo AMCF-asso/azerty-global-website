@@ -87,13 +87,13 @@ eleventyComputed:
             <a href="https://apps.microsoft.com/detail/9n4bts43sssz?hl=fr-FR&amp;gl=FR&amp;cid=website_download"
               id="btn-download-store"
               class="bouton bouton--primaire" data-cta-principal>Télécharger depuis le Microsoft Store</a>
-            {# ⚠️ Pré-bascule : /testeur est un chantier bloquant du registre — lien mort en préversion tant que la page n'existe pas. #}
             <a href="/testeur" class="bouton bouton--secondaire">Essayer en ligne</a>
           </div>
           <p class="hero-download__systemes">
             <a href="#installation" data-os-target="macos">macOS</a> ·
             <a href="#installation" data-os-target="linux">Linux</a> ·
-            <a href="/entreprises">Installer dans une organisation</a>
+            <a href="/administrations">Administrations</a> ·
+            <a href="/entreprises">Entreprises</a>
           </p>
           {# Bandeau AMCF remonté du bas de page le 2026-08-28 (QCM Antoine) :
                il remplace la ligne de confiance, sans « gratuit et open source »
@@ -143,7 +143,7 @@ eleventyComputed:
       <h2>Installer sur votre ordinateur</h2>
 
       {# Relais mobile : rendu visible par download.js sur mobile #}
-      <div class="relais-mobile" data-relais-mobile hidden>
+      <div class="relais-mobile" id="relais-mobile" data-relais-mobile hidden>
         <h3 class="texte-corps">Vous êtes sur mobile&#8239;?</h3>
         <p class="texte-petit texte-2">
           AZERTY Global s’installe depuis un ordinateur. Envoyez-vous le lien de cette page,
@@ -216,9 +216,9 @@ eleventyComputed:
             <h3>Kit entreprise — MSIX signé</h3>
             <p class="canal__contexte">Microsoft Store bloqué, poste géré ou déploiement en parc informatique.</p>
             <ul class="canal__faits">
-              <li>Installation directe pour Windows 10 et 11</li>
+              <li>Installation directe pour Windows 10 et 11 (x64 et ARM64)</li>
               <li>Signé par l’Association pour la Modernisation du Clavier Français</li>
-              <li>Kit ZIP&nbsp;: MSIX signé, fiche de déploiement pour la DSI, supports</li>
+              <li>Kit ZIP ({{ telechargements.tailleLisible(telechargements.kit('entreprise').octets) }})&nbsp;: MSIX signé, modèles GPO <strong>ADMX/ADML</strong> (8&nbsp;stratégies), fiche DSI et supports</li>
             </ul>
             <a href="{{ telechargements.kit('entreprise').url }}"
               id="btn-download-msix"
@@ -308,16 +308,19 @@ eleventyComputed:
           <summary>Mode d’emploi et vérification&nbsp;— kit entreprise</summary>
           <div class="notice__contenu prose">
             <p><strong>1. Téléchargez et décompressez le kit.</strong> {{ telechargements.kit('entreprise').fichier }}
-            contient <strong>{{ telechargements.kit('msixbundle').fichier }}</strong>, une fiche DSI et les supports
-            imprimables.</p>
+            ({{ telechargements.tailleLisible(telechargements.kit('entreprise').octets) }}) contient
+            <strong>{{ telechargements.kit('msixbundle').fichier }}</strong>
+            ({{ telechargements.tailleLisible(telechargements.kit('msixbundle').octets) }}), son empreinte
+            <code>.sha256</code>, les modèles <strong>ADMX/ADML</strong> (8&nbsp;stratégies GPO/Intune),
+            une fiche DSI et les supports imprimables.</p>
             <p><strong>2. Ouvrez {{ telechargements.kit('msixbundle').fichier }}, extrait du kit.</strong>
             Windows affiche l’installateur d’application. Vérifiez que l’éditeur indiqué est
             <strong>Association pour la Modernisation du Clavier Français</strong>, puis cliquez sur
             «&nbsp;Installer&nbsp;».</p>
-            <p>Pour une vérification renforcée, comparez l’empreinte SHA-256 du fichier
-            {{ telechargements.kit('msixbundle').fichier }} (PowerShell&nbsp;:
-            <code>Get-FileHash .\{{ telechargements.kit('msixbundle').fichier }}</code>)&nbsp;:
-            <code>{{ telechargements.kit('msixbundle').sha256 }}</code></p>
+            <p>Pour une vérification renforcée, comparez les empreintes SHA-256 (PowerShell&nbsp;:
+            <code>Get-FileHash .\{{ telechargements.kit('msixbundle').fichier }}</code>)&nbsp;:<br>
+            MSIX&nbsp;: <code>{{ telechargements.kit('msixbundle').sha256 }}</code><br>
+            Kit ZIP&nbsp;: <code>{{ telechargements.kit('entreprise').sha256 }}</code></p>
             <p><strong>3. Comprendre la permission affichée.</strong> Si Windows mentionne
             «&nbsp;<span lang="en">Uses all system resources</span>&nbsp;», c’est le libellé standard des applications desktop
             complètes&nbsp;: il couvre le clavier, l’icône de la barre des tâches et les raccourcis
@@ -351,6 +354,7 @@ eleventyComputed:
             Paramètres → Heure et langue → Saisie → Paramètres de clavier avancés →
             «&nbsp;Remplacer la méthode d’entrée par défaut&nbsp;».</p>
             <p><strong>Vérifier&nbsp;:</strong> appuyez sur la touche marquée <kbd>;</kbd>&nbsp;— elle doit écrire un point. <a href="/guide">Vérification en une frappe dans le guide</a>.</p>
+            <p><strong>Empreinte SHA-256</strong> ({{ telechargements.kit('windows').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('windows').octets) }})&nbsp;: <code>{{ telechargements.kit('windows').sha256 }}</code></p>
           </div>
         </details>
 
@@ -427,6 +431,7 @@ eleventyComputed:
                 <kbd>Ctrl</kbd> + <kbd>Espace</kbd> (ou <kbd>Cmd</kbd> + <kbd>Espace</kbd> selon vos
                 réglages).</p>
                 <p><strong>Vérifier&nbsp;:</strong> appuyez sur la touche marquée <kbd>;</kbd>&nbsp;— elle doit écrire un point. <a href="/guide">Vérification en une frappe dans le guide</a>.</p>
+                <p><strong>Empreinte SHA-256</strong> ({{ telechargements.kit('macos').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('macos').octets) }})&nbsp;: <code>{{ telechargements.kit('macos').sha256 }}</code></p>
               </div>
             </details>
             <details class="notice">
@@ -447,7 +452,12 @@ eleventyComputed:
         <div class="canaux">
           <article class="canal">
             <h3>Installateur Linux</h3>
-            <p class="canal__contexte">Ubuntu, Debian, Fedora, Arch… Script d’installation inclus.</p>
+            <p class="canal__contexte">Ubuntu, Debian, Fedora, Arch et dérivés — Wayland et X11.</p>
+            <ul class="canal__faits">
+              <li>Disposition native <strong>XKB</strong> + <code>~/.XCompose</code> (toutes les touches mortes incluses)</li>
+              <li>Compatible GNOME, KDE Plasma et environnements standards</li>
+              <li>Archive {{ telechargements.tailleLisible(telechargements.kit('linux').octets) }}, script d’installation auditable inclus</li>
+            </ul>
             <a href="{{ telechargements.kit('linux').url }}"
               id="btn-download-linux"
               data-mesure="telechargement" data-mesure-os="linux" data-mesure-canal="r2"
@@ -456,7 +466,7 @@ eleventyComputed:
             <p class="canal__note">Ce fichier installe encore la disposition 2026. La 2026.1 arrive avec l’application 1.3.0.</p>
             {% endif %}
             <details class="notice">
-              <summary>Instructions d’installation</summary>
+              <summary>Instructions d’installation et vérification</summary>
               <div class="notice__contenu prose">
                 <p><strong>1. Dézippez et ouvrez un terminal</strong> dans le dossier extrait.</p>
                 <p><strong>2. Lancez le script&nbsp;:</strong></p>
@@ -468,6 +478,7 @@ eleventyComputed:
                 KDE / Plasma&nbsp;: Configuration système → Clavier → Dispositions → Ajouter →
                 French (AZERTY Global).</p>
                 <p><strong>Vérifier&nbsp;:</strong> appuyez sur la touche marquée <kbd>;</kbd>&nbsp;— elle doit écrire un point. <a href="/guide">Vérification en une frappe dans le guide</a>.</p>
+                <p><strong>Empreinte SHA-256</strong> ({{ telechargements.kit('linux').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('linux').octets) }})&nbsp;: <code>{{ telechargements.kit('linux').sha256 }}</code></p>
               </div>
             </details>
             <details class="notice">
@@ -486,8 +497,7 @@ eleventyComputed:
 
       {# Aide commune aux trois systèmes (QCM Antoine 2026-08-28) : le bloc a
            quitté l'onglet Windows ; Désinstallation et SmartScreen, contenus
-           Windows, restent dans l'onglet. /contact est un chantier bloquant du
-           registre (lien mort en préversion). #}
+           Windows, restent dans l'onglet. #}
       <h3 class="aide-transverse">Besoin d’aide&#8239;?</h3>
       <p class="aide-transverse__liens">
         <a href="/guide">Guide de prise en main</a> ·
@@ -663,7 +673,7 @@ eleventyComputed:
         </a>
         <a href="/testeur" class="etape-suivante">
           <strong>Essayer dans le navigateur</strong>
-          <p>Trois exercices sur votre clavier, sans rien installer</p>
+          <p>7 défis à la carte avec comparaison en direct, sans rien installer</p>
         </a>
         <a href="/faq" class="etape-suivante">
           <strong>Aide et FAQ</strong>

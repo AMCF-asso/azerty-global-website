@@ -276,7 +276,7 @@ jsonLd:
           (grec, cyrillique, alphabet phonétique) qui ne concernent qu'une
           fraction des lecteurs, et elles occupaient la moitié du mémo
           (arbitrage d'Antoine, 2026-08-30). -#}
-      <details class="notice memo-mortes">
+      <details class="notice memo-mortes" id="touches-mortes">
         <summary>Les {{ clavier.memo.touchesMortes | length }} nouvelles touches mortes&nbsp;: accents rares, alphabets et symboles</summary>
         <div class="notice__contenu">
           <div class="prose">
@@ -450,12 +450,14 @@ jsonLd:
           <div class="notice__contenu prose">
             <p>
               Pour un poste géré, un Microsoft Store bloqué ou un déploiement en parc. Le kit ZIP
-              contient le paquet MSIX signé par l’Association pour la Modernisation du Clavier
-              Français, une fiche de déploiement et les supports imprimables.
+              (v{{ telechargements.kit('entreprise').version }}) contient le paquet MSIX signé par
+              l’Association pour la Modernisation du Clavier Français, les modèles GPO
+              <strong>ADMX/ADML</strong> (8&nbsp;stratégies), une fiche DSI et les supports imprimables.
             </p>
             <p>
               Ouvrez le fichier téléchargé, vérifiez que l’éditeur affiché est bien l’association,
-              puis installez. La page de téléchargement donne l’empreinte SHA-256 à comparer.
+              puis installez. La page de téléchargement donne l’empreinte SHA-256 à comparer, et la
+              page <a href="/administrations">administrations</a> détaille le déploiement sur parc verrouillé.
             </p>
             <p><a href="/download?cid=website_guide#installation">Télécharger le kit et vérifier l’empreinte</a></p>
           </div>
@@ -505,7 +507,8 @@ jsonLd:
           <summary>Installer sur Linux</summary>
           <div class="notice__contenu prose">
             <p>
-              Dézippez l’archive, puis lancez le script d’installation
+              Dézippez l’archive (disposition native <strong>XKB</strong> + <code>~/.XCompose</code>,
+              compatible Wayland et X11), puis lancez le script d’installation
               (<code>chmod +x install.sh</code> puis <code>sudo ./install.sh</code>). Déconnectez-vous
               et reconnectez-vous.
             </p>
@@ -540,7 +543,7 @@ jsonLd:
       <div class="etapes-suivantes">
         <a href="/testeur" class="etape-suivante">
           <strong>Essayer sans installer</strong>
-          <p>Le testeur, dans votre navigateur</p>
+          <p>7 défis à la carte et comparaison en direct dans votre navigateur</p>
         </a>
         {#- Pré-bascule : /astuces n'existe pas encore (P4). La carte se rétablit
             au lot de bascule (registre refonte-site-chantiers-navigation).

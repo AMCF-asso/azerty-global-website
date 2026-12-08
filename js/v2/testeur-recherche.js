@@ -69,6 +69,7 @@
   var resultats = [];
   var choisi = -1;
   var temps = 1;
+  var essaiMorte = null;
   var etatAucun = false;
   var dernierePosition = '';
   var derniereRequete = '';   /* la requête dont la liste est affichée */
@@ -94,9 +95,11 @@
      chargement ; un échec laisse la porte ouverte à une nouvelle tentative. */
   function charger() {
     if (!promesse) {
+      var racine = document.querySelector('#testeur');
+      var version = racine && racine.dataset.version ? '?v=' + encodeURIComponent(racine.dataset.version) : '';
       promesse = Promise.all([
-        lireJson('/tester/character-index.json'),
-        lireJson('/tester/language-search.json')
+        lireJson('/tester/character-index.json' + version),
+        lireJson('/tester/language-search.json' + version)
       ]).then(function (jeux) {
         index = preparer(jeux[0].characters, jeux[1].groupes || []);
         return true;
@@ -326,14 +329,37 @@
     zoneChamp.appendChild(champ);
 
     var ligne = el('p', 'tr__geste');
+    var essai = el('div', 'tr__essai');
+    essai.tabIndex = 0;
+    essai.hidden = true;
+    essai.setAttribute('role', 'group');
+    essai.setAttribute('aria-label', 'Zone d’essai du caractère sélectionné');
+    var essaiLabel = el('span', 'tr__essai-label', 'Essayez ici :');
+    var essaiCible = el('span', 'tr__essai-cible');
+    var essaiEtat = el('span', 'tr__essai-etat', 'Cliquez ou appuyez sur Tab puis tapez');
+    essai.appendChild(essaiLabel);
+    essai.appendChild(essaiCible);
+    essai.appendChild(essaiEtat);
+    essai.addEventListener('focus', function () {
+      if (essai.dataset.etat !== 'reussi') {
+        essaiEtat.textContent = 'Tapez le geste (ou cliquez le clavier)…';
+      }
+    });
+    essai.addEventListener('blur', function () {
+      essaiMorte = null;
+      if (essai.dataset.etat !== 'reussi') {
+        essaiEtat.textContent = 'Cliquez ou appuyez sur Tab puis tapez';
+      }
+    });
+
     var liste = el('div', 'tr__liste');
     liste.id = 'tr-liste';
     liste.setAttribute('role', 'listbox');
     liste.setAttribute('aria-labelledby', 'tc-titre-recherche');
     liste.hidden = true;
-    /* Une liste qui défile devient un arrêt de Tab où les flèches ne font
-       rien : elle se pilote depuis le champ. */
-    liste.tabIndex = -1;
+    /* Zone défilante focalisable au clavier (WCAG 2.2 AA scrollable-region-focusable) :
+       les flèches y pilotent aussi le choix si l'utilisateur s'y déplace par Tab. */
+    liste.tabIndex = 0;
     var exemples = el('p', 'tr__exemples');
     exemples.appendChild(el('span', 'tr__exemples-titre', EXEMPLES_TITRE));
     EXEMPLES.forEach(function (texte) {
@@ -356,8 +382,12 @@
     erreur.setAttribute('role', 'alert');
     erreur.hidden = true;
 
-    [zoneChamp, ligne, droite, erreur].forEach(function (n) { montage.appendChild(n); });
-    ui = { champ: champ, zoneChamp: zoneChamp, ligne: ligne, liste: liste, exemples: exemples, aucun: aucun, droite: droite, erreur: erreur };
+    [zoneChamp, ligne, essai, droite, erreur].forEach(function (n) { montage.appendChild(n); });
+    ui = {
+      champ: champ, zoneChamp: zoneChamp, ligne: ligne,
+      essai: essai, essaiCible: essaiCible, essaiEtat: essaiEtat,
+      liste: liste, exemples: exemples, aucun: aucun, droite: droite, erreur: erreur
+    };
 
     /* `search` : la croix et Échap d'un champ de recherche vident le champ. */
     var surSaisie = function () {
@@ -367,13 +397,15 @@
     };
     champ.addEventListener('input', surSaisie);
     champ.addEventListener('search', surSaisie);
-    champ.addEventListener('keydown', function (evenement) {
+    var surFleches = function (evenement) {
       if (evenement.key !== 'ArrowDown' && evenement.key !== 'ArrowUp') return;
       if (!resultats.length) return;
       evenement.preventDefault();
       var pas = evenement.key === 'ArrowDown' ? 1 : -1;
       choisir(Math.max(0, Math.min(resultats.length - 1, choisi + pas)));
-    });
+    };
+    champ.addEventListener('keydown', surFleches);
+    liste.addEventListener('keydown', surFleches);
     /* Le focus reste dans le champ : ni clic ni survol ne le prennent. */
     liste.addEventListener('mousedown', function (evenement) { evenement.preventDefault(); });
     liste.addEventListener('click', function (evenement) {
@@ -436,8 +468,13 @@
 
   function effacerChoix() {
     choisi = -1;
+    essaiMorte = null;
     ui.champ.removeAttribute('aria-activedescendant');
     ui.ligne.textContent = '';
+    if (ui.essai) {
+      ui.essai.hidden = true;
+      ui.essai.removeAttribute('data-etat');
+    }
     Testeur.eteindre();
   }
 
@@ -469,6 +506,15 @@
       }
     });
     ecrireGeste(r);
+    essaiMorte = null;
+    if (ui.essai) {
+      ui.essai.hidden = r.e.mort;
+      ui.essai.removeAttribute('data-etat');
+      ui.essaiCible.textContent = r.vide ? r.dit : r.texte;
+      ui.essaiEtat.textContent = document.activeElement === ui.essai
+        ? 'Tapez le geste (ou cliquez le clavier)…'
+        : 'Cliquez ou appuyez sur Tab puis tapez';
+    }
     Testeur.allumer(r.g.brut);
     if (annonce) Testeur.annoncer(dire(r));
   }
@@ -519,7 +565,51 @@
     ui.erreur.hidden = !oui;
     ui.zoneChamp.hidden = oui;
     ui.ligne.hidden = oui;
+    if (ui.essai && oui) ui.essai.hidden = true;
     ui.droite.hidden = oui;
+  }
+
+  function testerEssai(info) {
+    if (!ui || !moteur || info.type !== 'keydown') return;
+    var r = resultats[choisi];
+    if (!r || r.e.mort) return;
+    var dansEssai = document.activeElement === ui.essai;
+    if (!dansEssai && !info.virtuel) return;
+    var ev = info.evenement;
+    if (ev.key === 'Escape') {
+      essaiMorte = null;
+      ui.essai.removeAttribute('data-etat');
+      ui.essaiEtat.textContent = 'Annulé — tapez le geste…';
+      Testeur.allumer(r.g.brut, 1);
+      return;
+    }
+    if (ev.key === 'Tab' || ev.metaKey || (ev.ctrlKey && !(info.niveau & 4))) return;
+    if (!info.caractere) return;
+    ev.preventDefault();
+
+    if (info.morte) {
+      essaiMorte = info.caractere;
+      ui.essai.dataset.etat = 'en-cours';
+      ui.essaiEtat.textContent = 'Touche morte posée — tapez la suite…';
+      if (r.g.brut && r.g.brut.sequence && r.g.brut.sequence.dk === essaiMorte) {
+        Testeur.allumer(r.g.brut, 2);
+      }
+      return;
+    }
+    var ecrit = info.caractere;
+    if (essaiMorte) {
+      ecrit = moteur.composer(essaiMorte, ecrit);
+      essaiMorte = null;
+    }
+    if (ecrit === r.e.c || moteur.equivalent(r.e.c, ecrit, false)) {
+      ui.essai.dataset.etat = 'reussi';
+      ui.essaiEtat.textContent = '✓ Réussi !';
+      Testeur.annoncer(r.dit + ' réussi !');
+    } else {
+      ui.essai.dataset.etat = 'faute';
+      ui.essaiEtat.textContent = moteur.nommerCaractere(ecrit) + ' — réessayez';
+      if (r.g.brut) Testeur.allumer(r.g.brut, 1);
+    }
   }
 
   Testeur.enregistrerVue('recherche', {
@@ -528,7 +618,10 @@
       moteur = (info && info.moteur) || Testeur.moteur;
       if (!ui) construire();
       montage.dataset.pret = 'true';
-      ui.champ.focus({ preventScroll: true });
+      var racine = document.querySelector('#testeur');
+      var surMobile = (racine && racine.dataset.tactile === 'true')
+        || (window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+      if (!surMobile) ui.champ.focus({ preventScroll: true });
       charger().then(function (ok) {
         if (!actif) return;
         montrerErreur(!ok);
@@ -539,6 +632,7 @@
     },
     sortir: function () {
       actif = false;
+      essaiMorte = null;
       clearTimeout(minuterie);
       Testeur.eteindre();
       montage.removeAttribute('data-pret');
@@ -546,6 +640,6 @@
     /* Une recherche se tape dans un champ : la touche enfoncée n'est pas
        allumée sur le clavier. */
     appuyees: false,
-    frappe: function () {}
+    frappe: testerEssai
   });
 })();

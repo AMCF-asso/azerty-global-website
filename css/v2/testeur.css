@@ -83,7 +83,8 @@
 /* The shared generated synthesis rules have higher specificity. Reset them only
    inside this prototype; data-slot is the sole authority for visible legends. */
 #testeur .clavier__cadre { border:0; padding:0; gap:var(--tc-ecart); grid-template-rows:repeat(5,var(--tc-touche)); }
-#testeur .clavier__touche { margin:0; }
+#testeur .clavier__touche { margin:0; cursor:pointer; }
+#testeur .clavier__touche:hover { border-color:var(--action); }
 /* Une touche simple est carrée : la largeur du clavier se déduit de la hauteur
    d'une rangée (15 touches, 14 écarts, le papier et ses filets). Dans une fenêtre
    basse le clavier rétrécit donc et reste centré, au lieu de s'aplatir (QCM du
@@ -135,6 +136,8 @@
 #testeur .clavier__touche:not([data-lettre]) .clavier__glyphe[data-slot="maj"] { left:var(--e-1); width:17px; text-align:center; }
 #testeur .clavier__touche:not([data-lettre]) .clavier__glyphe[data-slot="altgr"],
 #testeur .clavier__touche:not([data-lettre]) .clavier__glyphe[data-slot="majaltgr"] { right:var(--e-1); width:17px; text-align:center; }
+#testeur .clavier__touche[data-position="A03"] .clavier__glyphe[data-slot="altgr"],
+#testeur .clavier__touche[data-position="A03"] .clavier__glyphe[data-slot="majaltgr"] { right:var(--e-2); width:auto; white-space:nowrap; font-size:11px; text-align:right; }
 #testeur .clavier__glyphe[data-actif] { color:var(--action); font-weight:600; text-decoration:none; }
 #testeur .clavier__touche--entree { clip-path:none; border:0; background:transparent; overflow:visible; padding-left:calc(16.667% + var(--e-2)); }
 #testeur .clavier__touche--entree::before,
@@ -145,13 +148,17 @@
 #testeur .clavier__touche--entree::after { background:color-mix(in srgb,var(--bordure) 42%,var(--surface)); }
 @media (max-width:767px) { .tc__etroit { display:block; } }
 .tc__etroit h2 { margin:0 0 var(--e-3); }
-.tc__etroit-action { margin:var(--e-5) 0 0; }
+.tc__etroit-action { display:flex; flex-wrap:wrap; gap:var(--e-3); margin:var(--e-5) 0 0; }
 
 /* C: focus on the current question, then on typing. */
 #testeur .clavier__touche[data-lettre] .clavier__glyphe[data-slot="altgr"],
 #testeur .clavier__touche[data-lettre] .clavier__glyphe[data-slot="majaltgr"] { right:2px; width:18.7px; font-size:var(--tc-glyphe-lettre); }
 #testeur .clavier__glyphe[data-morte] { border:0; text-decoration:none; }
 #testeur .clavier__glyphe[data-morte][data-actif] { color:var(--erreur); }
+/* WCAG 2.2 AA : une touche enfoncée a un fond sombre (`--encre`), tous ses
+   glyphes — y compris une touche morte active — passent en `--papier` (> 16:1). */
+#testeur .clavier__touche[data-appuyee] .clavier__glyphe,
+#testeur .clavier__touche[data-appuyee] .clavier__glyphe[data-morte][data-actif] { color:var(--papier); }
 /* Sans JavaScript, le composant est inerte : le clavier se dessine mais aucun
    bouton ne repond. On ne montre le plateau qu'une fois le script en place, et
    `<noscript>` porte la sortie honnete. `data-js` est pose sur `<html>` par
@@ -178,32 +185,112 @@
 
 @media (max-width:767px) { :where(html[data-js]) #testeur .tc__etroit { display:block; } }
 
-/* Sortie étroite (sous 768 px, tactile) : le parcours est masqué, l'en-tête
-   du bureau reste. Il porte l'unique h1 de la page : avec deux h1 dont un
-   seul s'affichait, un téléphone (Googlebot mobile compris) lisait « À essayer
-   sur ordinateur » comme sujet de la page (SEO-02, audit du 2026-10-09).
-   `.tc__etroit` suit le bureau dans le HTML : il se lit après l'h1. */
+/* Sortie étroite (sous 768 px, tactile) : les exercices de frappe et le clavier
+   dessiné restent masqués, mais l'en-tête (`h1`), la notice `.tc__etroit` et la
+   recherche de caractère (`[data-montage="recherche"]`) restent utilisables
+   immédiatement (ex. scan QR sur stand). */
 @media (max-width:767px) {
-  #testeur .tc__bureau { display:block; }
+  #testeur { display:flex; flex-direction:column; }
+  #testeur .tc__bureau, #testeur .tc__haut { display:contents; }
+  #testeur .tc__entete { order:1; }
+  #testeur .tc__etroit { order:2; }
+  #testeur .tc__zone { order:3; padding:0; }
   #testeur .tc__bureau > :not(.tc__haut),
-  #testeur .tc__haut > :not(.tc__entete),
-  #testeur .tc__entete > :not(.tc__resultat-intro) { display:none; }
+  #testeur .tc__haut > :not(.tc__entete):not(.tc__zone),
+  #testeur .tc__entete > :not(.tc__resultat-intro),
+  #testeur .tc__zone > :not([data-montage="recherche"]) { display:none; }
   #testeur .tc__haut { min-height:0; }
 }
-#testeur[data-tactile] .tc__bureau { display:block; }
+#testeur[data-tactile] { display:flex; flex-direction:column; }
+#testeur[data-tactile] .tc__bureau, #testeur[data-tactile] .tc__haut { display:contents; }
+#testeur[data-tactile] .tc__entete { order:1; }
+#testeur[data-tactile] .tc__etroit { order:2; }
+#testeur[data-tactile] .tc__zone { order:3; padding:0; }
 #testeur[data-tactile] .tc__bureau > :not(.tc__haut),
-#testeur[data-tactile] .tc__haut > :not(.tc__entete),
-#testeur[data-tactile] .tc__entete > :not(.tc__resultat-intro) { display:none; }
+#testeur[data-tactile] .tc__haut > :not(.tc__entete):not(.tc__zone),
+#testeur[data-tactile] .tc__entete > :not(.tc__resultat-intro),
+#testeur[data-tactile] .tc__zone > :not([data-montage="recherche"]) { display:none; }
 #testeur[data-tactile] .tc__haut { min-height:0; }
 @media (hover:none) and (pointer:coarse) {
-  #testeur .tc__bureau { display:block; }
+  #testeur { display:flex; flex-direction:column; }
+  #testeur .tc__bureau, #testeur .tc__haut { display:contents; }
+  #testeur .tc__entete { order:1; }
+  #testeur .tc__etroit { order:2; }
+  #testeur .tc__zone { order:3; padding:0; }
   #testeur .tc__bureau > :not(.tc__haut),
-  #testeur .tc__haut > :not(.tc__entete),
-  #testeur .tc__entete > :not(.tc__resultat-intro) { display:none; }
+  #testeur .tc__haut > :not(.tc__entete):not(.tc__zone),
+  #testeur .tc__entete > :not(.tc__resultat-intro),
+  #testeur .tc__zone > :not([data-montage="recherche"]) { display:none; }
   #testeur .tc__haut { min-height:0; }
 }
 
 @media (min-width:1080px) and (max-width:1279px) { .tc .clavier__cadre { gap:var(--e-1); } }
+
+/* Mode démo stand (`?stand=1`) : barre compacte d'accès direct et remise à zéro. */
+.tc__stand { display:flex; flex-wrap:wrap; align-items:center; gap:var(--e-2); margin-bottom:var(--e-2); padding:var(--e-2) var(--e-3); border:1px solid var(--bordure); border-radius:6px; background:var(--surface); font-size:var(--t-petit); }
+.tc__stand-titre { font-weight:600; color:var(--texte-2); margin-right:var(--e-1); }
+.tc__stand-btn { min-height:2rem; padding:0 var(--e-3); border:1px solid var(--bordure); border-radius:var(--rayon-controle); background:var(--papier); color:var(--encre); font:inherit; font-weight:600; cursor:pointer; }
+.tc__stand-btn--primaire { border-color:var(--action); background:var(--action); color:var(--bouton-primaire-texte); }
+.tc__stand-btn:hover { border-color:var(--action); color:var(--action); }
+.tc__stand-btn--primaire:hover { background:var(--action-survol, var(--action)); color:var(--bouton-primaire-texte); }
+.tc__stand-btn[aria-pressed="true"] { border-color:var(--action); background:var(--action); color:var(--bouton-primaire-texte); }
+.tc__stand-btn:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+
+/* Ruban des 7 micro-défis à la carte (Testeur v3). */
+.tc__defis { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:var(--e-2); }
+.tc__defi { min-height:2rem; padding:0 10px; border:1px solid var(--bordure); border-bottom-width:2px; border-radius:5px; background:var(--surface); color:var(--encre); font-family:var(--police-sans); font-size:var(--t-petit); font-weight:600; line-height:1.2; cursor:pointer; }
+.tc__defi:hover { border-color:var(--action); color:var(--action); }
+.tc__defi[aria-current="step"] { border-color:var(--action); background:color-mix(in srgb, var(--action) 14%, var(--surface)); color:var(--action); }
+.tc__defi[data-fait]::before { content:"✓ "; color:var(--succes); font-weight:700; }
+.tc__defi:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+
+/* Bouton bilan mis en avant dès qu'un défi est réussi. */
+.tc__barre-gauche .tc__lien--bilan { border-color:var(--action); background:var(--action); color:var(--bouton-primaire-texte); }
+.tc__barre-gauche .tc__lien--bilan:hover { border-color:var(--action); background:var(--action); color:var(--bouton-primaire-texte); opacity:0.92; }
+
+/* Miroir temps réel contre l'AZERTY traditionnel de Windows + compteur vécu. */
+.tc__miroir { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--e-2) var(--e-4); min-height:2.1rem; margin-top:var(--e-2); padding:var(--e-1) var(--e-3); border:1px solid var(--bordure); border-radius:var(--rayon-controle); background:var(--papier); font-size:var(--t-petit); line-height:1.4; }
+.tc__miroir-bloc { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--e-2); min-width:0; }
+.tc__miroir-label { color:var(--texte-2); font-weight:600; white-space:nowrap; }
+.tc__miroir-texte { font-family:var(--police-mono); color:var(--texte-2); word-break:break-word; }
+.tc__miroir-texte [data-diff="meme"] { color:var(--texte-2); }
+.tc__miroir-texte [data-diff="ecart"] { display:inline-block; padding:0 3px; border-radius:3px; background:color-mix(in srgb, var(--erreur) 14%, var(--surface)); color:var(--erreur); font-weight:700; text-decoration:line-through; }
+.tc__miroir-texte [data-diff="vide"] { display:inline-block; padding:0 3px; border-radius:3px; background:color-mix(in srgb, var(--erreur) 14%, var(--surface)); color:var(--erreur); font-weight:700; }
+.tc__habitudes { font-weight:600; color:var(--succes); white-space:nowrap; }
+
+/* Bilan v3 : habitudes mesurées, défis restants cliquables, QR stand et question optionnelle. */
+.tc__bilan-habitudes { margin:0 0 var(--e-4); padding:var(--e-2) var(--e-3); border-left:3px solid var(--succes); background:var(--surface); font-size:var(--t-corps); font-weight:600; color:var(--encre); }
+.tc__bilan-essayer { padding:0; border:0; background:none; color:var(--action); font:inherit; font-weight:600; text-align:left; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+.tc__bilan-essayer:hover { text-decoration-thickness:2px; }
+.tc__bilan-methode { padding-top:var(--e-3); border-top:1px solid var(--bordure); }
+.tc__bilan-methode .tc__choix { margin-top:var(--e-2); }
+.tc__bilan-methode .tc__choix button { border:1px solid var(--bordure); border-radius:var(--rayon-controle); background:var(--papier); color:var(--encre); cursor:pointer; }
+.tc__bilan-methode .tc__choix button:hover { border-color:var(--action); color:var(--action); }
+.tc__bilan-methode .tc__methode-reponse { margin-top:var(--e-2); font-size:var(--t-petit); color:var(--encre); }
+.tc__qr { display:flex; align-items:center; gap:var(--e-4); margin-top:var(--e-4); padding:var(--e-3); border:1px solid var(--bordure); border-radius:6px; background:var(--surface); max-width:26rem; }
+.tc__qr img { flex:none; width:116px; height:116px; border:1px solid var(--bordure); border-radius:4px; background:#ffffff; }
+.tc__qr p { margin:var(--e-1) 0 0; font-size:var(--t-petit); color:var(--texte-2); }
+
+/* Démonstration tactile 4 gestes sur mobile / tablette (remplace le mur passif). */
+.tc__tactile-demo { padding:var(--e-4); border:1px solid var(--bordure); border-radius:8px; background:var(--surface); margin-bottom:var(--e-5); }
+.tc__tactile-entete { display:flex; align-items:baseline; justify-content:space-between; gap:var(--e-3); margin-bottom:var(--e-3); }
+.tc__tactile-entete h2 { margin:0; font-size:var(--t-h3); }
+.tc__tactile-compteur { font-size:var(--t-petit); font-weight:600; color:var(--succes); white-space:nowrap; }
+.tc__tactile-onglets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--e-2); margin-bottom:var(--e-3); }
+.tc__tactile-onglet { min-height:2.75rem; border:1px solid var(--bordure); border-bottom-width:3px; border-radius:6px; background:var(--papier); color:var(--encre); font-family:var(--police-sans); font-size:var(--t-corps); font-weight:600; cursor:pointer; }
+.tc__tactile-onglet[aria-pressed="true"] { border-color:var(--action); background:color-mix(in srgb, var(--action) 14%, var(--surface)); color:var(--action); }
+.tc__tactile-onglet[data-fait]::after { content:" ✓"; color:var(--succes); }
+.tc__tactile-consigne { margin:0 0 var(--e-3); font-size:var(--t-corps); color:var(--encre); }
+.tc__tactile-touches { display:flex; flex-wrap:wrap; gap:var(--e-3); margin-bottom:var(--e-3); }
+.tc__tactile-touche { flex:1 1 8rem; min-height:3rem; padding:var(--e-2) var(--e-4); border:2px solid var(--bordure); border-bottom-width:4px; border-radius:8px; background:var(--papier); color:var(--encre); font-family:var(--police-sans); font-size:var(--t-corps); font-weight:600; cursor:pointer; }
+.tc__tactile-touche[data-etat="attendu"] { border-color:var(--action); background:color-mix(in srgb, var(--action) 12%, var(--surface)); }
+.tc__tactile-touche[data-etat="fait"] { border-color:var(--succes); background:color-mix(in srgb, var(--succes) 14%, var(--surface)); color:var(--succes); }
+.tc__tactile-resultat { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--e-2); min-height:2.75rem; padding:var(--e-2) var(--e-3); border-radius:6px; background:var(--papier); border:1px solid var(--bordure); font-size:var(--t-corps); }
+.tc__tactile-resultat[data-reussi="true"] { border-color:var(--succes); background:color-mix(in srgb, var(--succes) 10%, var(--surface)); }
+.tc__tactile-sortie { font-weight:700; color:var(--encre); }
+.tc__tactile-windows { font-size:var(--t-petit); color:var(--erreur); font-weight:600; }
+.tc__etroit-relais h3 { margin:0 0 var(--e-2); font-size:var(--t-h4); }
+.tc__etroit-relais p { margin:0; color:var(--texte-2); }
 
 /* ── Refonte du 2026-11-11 (lot 1) : le clavier est le produit, la page s'efface
    autour de lui. Une seule colonne large, pas de cartes imbriquées, pas de
@@ -251,14 +338,17 @@
   --tc-entete-site:117px;                     /* en-tête du site, mesuré à 1280-1536 px, jamais modifié ici */
   --tc-marge-haut:var(--e-4);                 /* au-dessus du titre */
   --tc-titre:calc(var(--t-h1) * 1.12 + var(--e-2));  /* le h1 et sa marge ; 0 quand il est masqué */
+  --tc-stand:0px;                             /* barre stand (?stand=1), 0 hors stand */
   --tc-barre:calc(var(--cible-min) + 1px);
+  --tc-defis:2.5rem;                          /* ruban des 7 micro-défis + marge basse */
   --tc-zone-haut:var(--e-1);
   --tc-indice-t:var(--t-h2);                  /* corps de la consigne */
   --tc-indice-bas:var(--e-2);
   --tc-saisie-t:var(--t-h1);                  /* corps de la phrase à taper */
   --tc-saisie-v:var(--e-2);                   /* son remplissage vertical */
+  --tc-miroir:2.75rem;                        /* bande miroir Windows + marge haute */
   --tc-retour-haut:var(--e-2);
-  --tc-retour-h:7rem;
+  --tc-retour-h:3.25rem;
   --tc-zone-bas:var(--e-2);
   --tc-clavier-pad:var(--e-4);                /* le papier autour des touches */
   --tc-touche:var(--e-8);                     /* hauteur d'une rangée */
@@ -266,9 +356,10 @@
   --tc-glyphe:calc(var(--t-corps) * 1.18);    /* légendes des touches */
   --tc-glyphe-lettre:18px;                    /* AltGr et Maj + AltGr sur les lettres */
   --tc-decal:var(--e-2);                      /* légendes : retrait haut et bas */
-  --tc-haut:calc(var(--tc-titre) + var(--tc-barre) + var(--tc-zone-haut)
+  --tc-haut:calc(var(--tc-titre) + var(--tc-stand) + var(--tc-barre) + var(--tc-defis) + var(--tc-zone-haut)
     + var(--tc-indice-t) * 1.25 + var(--tc-indice-bas)
     + var(--tc-saisie-t) * 1.2 + 2 * var(--tc-saisie-v) + 2px
+    + var(--tc-miroir)
     + var(--tc-retour-haut) + var(--tc-retour-h) + var(--tc-zone-bas));
   /* Tout ce qui précède le bas du clavier, pour la hauteur des touches des
      fenêtres basses : site, haut de page, papier et filets du clavier, écarts,
@@ -276,9 +367,11 @@
   --tc-pris:calc(var(--tc-entete-site) + var(--tc-marge-haut) + var(--tc-haut)
     + 2 * (var(--tc-clavier-pad) + 1px) + 4 * var(--tc-ecart) + var(--e-2));
 }
+#testeur[data-stand="true"] { --tc-stand:3.125rem; }
 .tc__haut { display:flex; flex-direction:column; min-height:var(--tc-haut); }
-/* Sous 1280 px la question passe sur trois lignes (mesuré à 1100 px : 139 px). */
-@media (max-width:1279px) { .tc { --tc-retour-h:9rem; } }
+.tc__barre { min-height:var(--tc-barre); }
+/* Sous 1280 px la bande de retour reste compacte. */
+@media (max-width:1279px) { .tc { --tc-retour-h:3.5rem; } }
 
 /* La zone au-dessus du clavier. La consigne se lit comme une légende de
    clavier : grande, juste au-dessus de lui. Hauteur réservée : vide après une
@@ -377,7 +470,7 @@
    zone de `--tc-haut` : 246 px à 1366 × 641, contre 350 px à 1440 × 900. */
 @media (min-width:1280px) and (max-height:880px) {
   .tc {
-    --tc-touche:clamp(2.5rem, calc((100vh - var(--tc-pris)) / 5), var(--e-8));
+    --tc-touche:clamp(2.25rem, calc((100vh - var(--tc-pris)) / 5), var(--e-8));
     --tc-glyphe:clamp(14px, calc(var(--tc-touche) * .34), calc(var(--t-corps) * 1.18));
     --tc-glyphe-lettre:clamp(13px, calc(var(--tc-touche) * .2825), 18px);
     --tc-decal:clamp(var(--e-1), calc(var(--tc-touche) * .125), var(--e-2));
@@ -396,23 +489,39 @@
 @media (min-width:1280px) and (max-height:805px) {
   .tc {
     --tc-marge-haut:var(--e-2);
+    --tc-defis:2.25rem;
+    --tc-miroir:2.375rem;
     --tc-indice-bas:var(--e-1);
     --tc-retour-haut:var(--e-1);
     --tc-zone-bas:var(--e-1);
-    --tc-retour-h:6.5rem;
+    --tc-retour-h:2.75rem;
     --tc-clavier-pad:var(--e-3);
   }
+  .tc__defis { margin-bottom:6px; }
+  .tc__defi { min-height:1.875rem; }
+  .tc__miroir { min-height:1.875rem; margin-top:6px; padding-block:2px; }
   /* La question d'usage (231 px) tient dans la zone réservée sans pousser le clavier. */
   .tc__usage-note, .tc__usages { margin-bottom:var(--e-2); }
 }
 @media (min-width:1280px) and (max-height:720px) {
   .tc {
+    --tc-marge-haut:var(--e-1);
+    --tc-barre:2.375rem;
+    --tc-defis:2.125rem;
+    --tc-miroir:2.125rem;
     --tc-indice-t:var(--t-h3);
     --tc-saisie-t:var(--t-h2);
     --tc-saisie-v:var(--e-1);
-    --tc-retour-h:6.25rem;
+    --tc-retour-h:2.125rem;
     --tc-clavier-pad:var(--e-2);
   }
+  .tc__barre-gauche .tc__lien,
+  .tc__outils .tc__lien { min-height:2rem; padding:0 var(--e-3); font-size:15px; }
+  .tc__defis { gap:4px; margin-bottom:6px; }
+  .tc__defi { min-height:1.75rem; padding:0 7px; font-size:13px; }
+  .tc__miroir { min-height:1.75rem; margin-top:4px; padding:2px var(--e-3); }
+  .tc__note, .tc__alerte { font-size:var(--t-petit); line-height:1.35; }
+  .tc__bravo { padding:3px var(--e-3); font-size:var(--t-petit); line-height:1.35; }
   /* La question d'usage : le titre et sa note sur une ligne (190 px au lieu de 231). */
   .tc__usage { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:var(--e-4); }
   .tc__usage h2 { margin:0 0 var(--e-1); }
@@ -471,9 +580,9 @@
    2026-11-12). Leur fond est teinté de bleu pour les distinguer des deux outils,
    sans le bleu plein réservé à la vue en cours. */
 .tc__barre-gauche .tc__lien,
-#testeur[data-question] .tc__methode-passer { min-height:2.25rem; padding:0 var(--e-4); border:1px solid color-mix(in srgb, var(--action) 55%, var(--bordure)); border-bottom-width:3px; border-radius:6px; background:color-mix(in srgb, var(--action) 20%, var(--surface)); color:var(--encre); font-size:var(--t-corps); font-weight:600; line-height:1.2; text-decoration:none; transition:transform 80ms cubic-bezier(0.23,1,0.32,1); }
+#testeur[data-question] .tc__methode-passer { min-height:2.25rem; padding:0 var(--e-4); border:1px solid var(--bordure); border-bottom-width:3px; border-radius:6px; background:var(--surface); color:var(--texte-2); font-size:var(--t-corps); font-weight:600; line-height:1.2; text-decoration:none; transition:transform 80ms cubic-bezier(0.23,1,0.32,1); }
 .tc__barre-gauche .tc__lien:hover,
-#testeur[data-question] .tc__methode-passer:hover { border-color:var(--action); background:color-mix(in srgb, var(--action) 32%, var(--surface)); }
+#testeur[data-question] .tc__methode-passer:hover { border-color:var(--action); background:var(--surface); color:var(--action); }
 .tc__barre-gauche .tc__lien:active,
 #testeur[data-question] .tc__methode-passer:active { transform:translateY(2px); border-bottom-width:1px; margin-bottom:2px; }
 @media (prefers-reduced-motion:reduce) {
@@ -513,10 +622,9 @@
   #testeur[data-question] .tc__bravo .message__titre { font-size:var(--t-corps); }
 }
 
-/* La bande de retour ne porte plus la question (elle a toute la zone) : un
-   bravo et, à côté, la phrase de réponse, deux lignes au plus. Sa hauteur
-   réservée baisse d'autant, à toutes les fenêtres, et le clavier remonte. */
-.tc { --tc-retour-h:4.25rem; --tc-clavier-l:calc(15 * var(--tc-touche) + 14 * var(--tc-ecart) + 2 * var(--tc-clavier-pad) + 2px); }
+/* Largeur du clavier alignée sur la hauteur de rangée (les paliers bas ci-dessus
+   gardent leur propre --tc-retour-h sans être écrasés ici). */
+.tc { --tc-clavier-l:calc(15 * var(--tc-touche) + 14 * var(--tc-ecart) + 2 * var(--tc-clavier-pad) + 2px); }
 /* Le bravo tient sur une ligne, à sa largeur ; la phrase de réponse le suit sur
    la même ligne, en texte courant (plus de filet à gauche). */
 .tc__bande { align-items:center; gap:var(--e-4); }
@@ -672,4 +780,56 @@
    68 px : 70,7 px avec 8 px de marge intérieure, 66,7 px avec 6. */
 @media (min-width:1280px) and (min-height:721px) {
   #testeur:not([data-question]) .tc__bande .tc__bravo { padding-block:calc(var(--e-2) - 2px); }
+}
+
+/* Fenêtres intermédiaires (768 px à 1279 px, ex. demi-écran 820 × 700) :
+   placées après les jetons `.tc` pour que `--tc-touche` et les hauteurs
+   compactes s'appliquent vraiment sans collision de glyphes ni débordement. */
+@media (min-width:768px) and (max-width:1279px) {
+  .tc {
+    --tc-touche:clamp(2.35rem, calc((100vw - 5rem - 14 * 4px - 34px) / 15), 3.4rem);
+    --tc-ecart:var(--e-1);
+    --tc-clavier-pad:var(--e-2);
+    --tc-glyphe:clamp(13px, 1.8vw, 17px);
+    --tc-glyphe-lettre:clamp(12px, 1.35vw, 14px);
+    --tc-decal:3px;
+  }
+  #testeur .clavier__cadre { aspect-ratio:auto; height:calc(5 * var(--tc-touche) + 4 * var(--tc-ecart)); }
+  #testeur .clavier__glyphe[data-slot] { width:auto; }
+  #testeur .clavier__touche[data-lettre] .clavier__glyphe[data-slot="base"] { left:34%; top:46%; }
+  #testeur .clavier__touche[data-lettre] .clavier__glyphe[data-slot="altgr"],
+  #testeur .clavier__touche[data-lettre] .clavier__glyphe[data-slot="majaltgr"] { right:3px; width:auto; }
+  #testeur .clavier__touche:not([data-lettre]) .clavier__glyphe[data-slot="base"],
+  #testeur .clavier__touche:not([data-lettre]) .clavier__glyphe[data-slot="maj"] { left:3px; width:auto; }
+  #testeur .clavier__touche:not([data-lettre]) .clavier__glyphe[data-slot="altgr"],
+  #testeur .clavier__touche:not([data-lettre]) .clavier__glyphe[data-slot="majaltgr"] { right:3px; width:auto; }
+  #testeur .clavier__libelle { font-size:12px; }
+}
+@media (min-width:768px) and (max-width:980px) {
+  .tc__etape [data-etape-titre] { display:none; }
+  .tc__barre-gauche { column-gap:var(--e-2); }
+  .tc__barre-gauche .tc__lien,
+  .tc__outils .tc__lien { padding:0 var(--e-3); font-size:14px; }
+}
+@media (min-width:768px) and (max-width:1279px) and (max-height:760px) {
+  .tc {
+    --tc-marge-haut:var(--e-1);
+    --tc-barre:2.375rem;
+    --tc-defis:2rem;
+    --tc-miroir:2rem;
+    --tc-retour-haut:var(--e-1);
+    --tc-retour-h:2.125rem;
+    --tc-zone-bas:var(--e-1);
+    --tc-indice-t:var(--t-h3);
+    --tc-indice-bas:var(--e-1);
+    --tc-saisie-t:var(--t-h2);
+    --tc-saisie-v:var(--e-1);
+    --tc-touche:clamp(2.2rem, min(calc((100vw - 5rem - 14 * 4px - 34px) / 15), calc((100vh - var(--tc-pris)) / 5)), 3.1rem);
+  }
+  .tc__barre-gauche .tc__lien,
+  .tc__outils .tc__lien { min-height:2rem; }
+  .tc__defis { gap:4px; margin-bottom:var(--e-1); }
+  .tc__defi { min-height:1.75rem; padding:0 6px; font-size:12px; }
+  .tc__miroir { min-height:1.75rem; margin-top:var(--e-1); padding:2px var(--e-2); }
+  .tc__note, .tc__alerte { font-size:var(--t-petit); line-height:1.35; }
 }
