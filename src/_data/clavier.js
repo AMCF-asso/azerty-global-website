@@ -216,7 +216,7 @@ const EXEMPLES_MORTES = {
   dk_breve: 'ă ğ ŭ',
   dk_inverted_breve: 'ȃ ȇ ȋ',
   dk_stroke: 'ø ł ≠',
-  dk_horizontal_stroke: 'đ ħ ŧ',
+  dk_sup_sub: '¹ ² ³',
   dk_macron: 'ā ē ō',
   dk_extended_latin: 'ɛ ɔ ŋ ɲ',
   dk_cedilla: 'ç ş ţ',
@@ -828,7 +828,15 @@ function tablesMortes(disposition, langue) {
       table
     };
   }
-  const sansExemple = Object.keys(tables).filter((cle) => !tables[cle].exemples.length);
+  const rootDks = new Set();
+  for (const row of disposition.rows || []) {
+    for (const k of row.keys || []) {
+      for (const v of Object.values(k)) {
+        if (typeof v === 'string' && v.startsWith('dk_')) rootDks.add(v);
+      }
+    }
+  }
+  const sansExemple = Object.keys(tables).filter((cle) => rootDks.has(cle) && !tables[cle].exemples.length);
   if (sansExemple.length) {
     throw new Error(
       'Infobulle : touches mortes sans exemple — ' + sansExemple.join(', ') +

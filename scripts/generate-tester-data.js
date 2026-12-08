@@ -344,6 +344,16 @@ function buildDeadkeys(finalData) {
   return deadkeys;
 }
 
+function buildDeadkeyChains(finalData) {
+  const chains = {};
+  for (const [name, data] of Object.entries(finalData.dead_keys || {})) {
+    if (data.chains && Object.keys(data.chains).length > 0) {
+      chains[name] = data.chains;
+    }
+  }
+  return chains;
+}
+
 function addMethod(map, char, method) {
   if (!isSingleCharacter(char)) return;
   const key = JSON.stringify(method);
@@ -486,8 +496,10 @@ function buildCharacterIndex(finalData, existingIndex) {
 
   for (const [dkName, table] of Object.entries(deadkeys)) {
     const activation = activationMethods.get(dkName) || [];
-    const colonName = `dk:${dkName.slice(3)}`;
-    allMethods.set(colonName, activation);
+    if (activation.length > 0) {
+      const colonName = `dk:${dkName.slice(3)}`;
+      allMethods.set(colonName, activation);
+    }
 
     for (const [trigger, result] of Object.entries(table)) {
       if (!isSingleCharacter(result)) continue;
@@ -551,7 +563,8 @@ function main() {
     capslock: existingTester.capslock !== false,
     altgr: existingTester.altgr !== false,
     keymap: buildKeymap(finalData, existingTester),
-    deadkeys: buildDeadkeys(finalData)
+    deadkeys: buildDeadkeys(finalData),
+    deadkeyChains: buildDeadkeyChains(finalData)
   };
 
   const characterIndex = buildCharacterIndex(finalData, existingIndex);
