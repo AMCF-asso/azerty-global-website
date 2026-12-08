@@ -408,23 +408,33 @@ test('11 bis ·une touche morte seule se voit : message, touche allumée ; l’a
   await expect(message).toBeHidden();
   await expect(page.locator('[data-attendue]')).toHaveCount(0);
 
-  /* Accent aigu puis @, qu’il ne combine pas : l’accent, puis @. */
+  /* Accent aigu puis €, qu’il ne combine pas : l’accent, puis €. */
   await presser(zone, { code: 'Quote', key: 'Dead' });
-  await presser(zone, { code: 'Backquote', key: '@' });
-  await expect(zone).toHaveValue('´@');
+  await presser(zone, { code: 'KeyE', key: '€', altgr: true });
+  await expect(zone).toHaveValue('´€');
   await expect(message).toBeHidden();
-  expect(await ligneGeste(page).textContent()).toContain('@');
+  expect(await ligneGeste(page).textContent()).toContain('€');
 
-  /* Accent aigu puis é (touche 2), non combiné : « ´é », et pas de ligne « é : é. ». */
+  /* Accent aigu puis è (touche 7), non combiné : « ´è », et pas de ligne « è : è. ». */
   await presser(zone, { code: 'Quote', key: 'Dead' });
-  await presser(zone, { code: 'Digit2', key: 'é' });
-  await expect(zone).toHaveValue('´@´é');
-  expect(await ligneGeste(page).textContent()).not.toContain('é');
+  await presser(zone, { code: 'Digit7', key: 'è' });
+  await expect(zone).toHaveValue('´€´è');
+  expect(await ligneGeste(page).textContent()).not.toContain('è');
 
   /* Accent aigu puis Espace : l’accent seul. */
   await presser(zone, { code: 'Quote', key: 'Dead' });
   await presser(zone, { code: 'Space', key: ' ' });
-  await expect(zone).toHaveValue('´@´é´');
+  await expect(zone).toHaveValue('´€´è´');
+});
+
+test('11 ter · chaînage de touches mortes : ^ puis ´ puis a donne ấ', async ({ page }) => {
+  await ouvrir(page);
+  const zone = zoneTexte(page);
+  await presser(zone, { code: 'BracketLeft', key: 'Dead' });
+  await presser(zone, { code: 'Quote', key: 'Dead' });
+  await expect(zone).toHaveValue('');
+  await presser(zone, { code: 'KeyQ', key: 'a' });
+  await expect(zone).toHaveValue('ấ');
 });
 
 test('12 · une frappe sans caractère à ce niveau n’écrit rien et le dit ; @ a sa ligne, é seul non', async ({ page }) => {

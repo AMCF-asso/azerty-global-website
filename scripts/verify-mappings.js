@@ -49,7 +49,7 @@ const DEAD_KEY_SYMBOLS = {
   dk_ogonek: '˛',
   dk_double_acute: '˝',
   dk_stroke: '/',
-  dk_horizontal_stroke: '−',
+  dk_sup_sub: 'ᵉ',
   dk_hook: '\u0309',
   dk_horn: '\u031B',
   dk_comma: ',',

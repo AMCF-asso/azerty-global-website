@@ -224,6 +224,7 @@ class AZERTYKeyboard {
 
     this.layout = null;
     this.deadkeys = null;
+    this.deadkeyChains = {};
 
     // Modifier states
     this.state = {
@@ -263,6 +264,7 @@ class AZERTYKeyboard {
       const data = await response.json();
       this.layout = data.keymap;
       this.deadkeys = data.deadkeys;
+      this.deadkeyChains = data.deadkeyChains || {};
       this.updateAllKeys();
       if (this.onLayoutLoaded) {
         this.onLayoutLoaded(data);
@@ -278,9 +280,10 @@ class AZERTYKeyboard {
   /**
    * Set layout directly from object
    */
-  setLayout(keymap, deadkeys) {
+  setLayout(keymap, deadkeys, deadkeyChains = {}) {
     this.layout = keymap;
     this.deadkeys = deadkeys;
+    this.deadkeyChains = deadkeyChains || {};
     this.updateAllKeys();
   }
 
@@ -909,8 +912,13 @@ class AZERTYKeyboard {
     if (this.state.activeDeadKey) {
       const deadKey = this.deadkeys[this.state.activeDeadKey];
 
-      // If pressing a dead key while one is active, look up the dead key's symbol
+      // If pressing a dead key while one is active, check chains first, then dead key symbol
       if (isDeadKey(char)) {
+        const chainedDk = this.deadkeyChains?.[this.state.activeDeadKey]?.[char];
+        if (chainedDk && this.deadkeys?.[chainedDk]) {
+          this.activateDeadKey(chainedDk);
+          return;
+        }
         // Get the symbol for the pressed dead key and look it up in the active dead key table
         const pressedSymbol = getDeadKeySymbol(char, this.deadkeys);
         const result = deadKey[pressedSymbol];

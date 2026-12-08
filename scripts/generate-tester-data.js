@@ -344,6 +344,16 @@ function buildDeadkeys(finalData) {
   return deadkeys;
 }
 
+function buildDeadkeyChains(finalData) {
+  const chains = {};
+  for (const [name, data] of Object.entries(finalData.dead_keys || {})) {
+    if (data.chains && Object.keys(data.chains).length > 0) {
+      chains[name] = data.chains;
+    }
+  }
+  return chains;
+}
+
 function addMethod(map, char, method) {
   if (!isSingleCharacter(char)) return;
   const key = JSON.stringify(method);
@@ -383,6 +393,11 @@ function buildDirectAndActivationMethods(finalData) {
           if (symbol) {
             if (!symbolActivationMethods.has(symbol)) symbolActivationMethods.set(symbol, []);
             symbolActivationMethods.get(symbol).push({ type: 'direct', key: code, layer });
+          }
+          const standalone = finalData.dead_keys?.[value]?.table?.[' '];
+          if (standalone && standalone !== symbol) {
+            if (!symbolActivationMethods.has(standalone)) symbolActivationMethods.set(standalone, []);
+            symbolActivationMethods.get(standalone).push({ type: 'direct', key: code, layer });
           }
         } else {
           addMethod(directMethods, value, { type: 'direct', key: code, layer });
@@ -486,6 +501,7 @@ function buildCharacterIndex(finalData, existingIndex) {
 
   for (const [dkName, table] of Object.entries(deadkeys)) {
     const activation = activationMethods.get(dkName) || [];
+    if (activation.length === 0) continue;
     const colonName = `dk:${dkName.slice(3)}`;
     allMethods.set(colonName, activation);
 
@@ -495,6 +511,7 @@ function buildCharacterIndex(finalData, existingIndex) {
         ...((directMethods.get(trigger) && [...directMethods.get(trigger).values()]) || []),
         ...(symbolActivationMethods.get(trigger) || [])
       ];
+      if (triggerMethods.length === 0) continue;
       if (!allMethods.has(result)) allMethods.set(result, []);
       for (const method of triggerMethods) {
         allMethods.get(result).push({
@@ -551,7 +568,8 @@ function main() {
     capslock: existingTester.capslock !== false,
     altgr: existingTester.altgr !== false,
     keymap: buildKeymap(finalData, existingTester),
-    deadkeys: buildDeadkeys(finalData)
+    deadkeys: buildDeadkeys(finalData),
+    deadkeyChains: buildDeadkeyChains(finalData)
   };
 
   const characterIndex = buildCharacterIndex(finalData, existingIndex);

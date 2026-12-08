@@ -24,11 +24,25 @@ const RANG_NIVEAU = {
 
 /** Niveau du manifeste -> valeur de la vue (caractere, nom de touche morte, ou null). */
 function valeurNiveau(niveaux, n) {
-  const v = niveaux.has(String(n)) ? niveaux.get(String(n)) : undefined;
+  let v = niveaux.has(String(n)) ? niveaux.get(String(n)) : undefined;
+  if (v === undefined) {
+    if (n === 5 || n === 6) {
+      const b = niveaux.get('1');
+      if (typeof b === 'string' && b.toUpperCase() !== b.toLowerCase()) {
+        v = n === 5 ? b.toUpperCase() : b;
+      }
+    } else if (n === 7 || n === 8) {
+      const a = niveaux.get('3');
+      if (typeof a === 'string' && a.toUpperCase() !== a.toLowerCase()) {
+        v = n === 7 ? a.toUpperCase() : a;
+      }
+    }
+  }
   if (v === undefined) return null;
   if (v instanceof Map) {
-    if (!v.has('deadKey')) throw new Error(`niveau ${n} : objet sans deadKey`);
-    return nomSite(v.get('deadKey'));
+    if (v.get('kind') === 'deadKey' && v.has('id')) return nomSite(v.get('id'));
+    if (v.has('deadKey')) return nomSite(v.get('deadKey'));
+    throw new Error(`niveau ${n} : objet sans deadKey`);
   }
   return v;
 }
@@ -93,6 +107,13 @@ function construireVue(manifeste) {
     bloc.set('example', extra.get('example'));
     if (extra.has('design_notes')) bloc.set('design_notes', extra.get('design_notes'));
     bloc.set('table', d.get('compositions'));
+    if (d.has('deadKeyChains')) {
+      const chains = new Map();
+      for (const [secondId, target] of d.get('deadKeyChains')) {
+        chains.set(nomSite(secondId), nomSite(target.get('id')));
+      }
+      bloc.set('chains', chains);
+    }
     mortes.set(nomSite(id), bloc);
   }
   vue.set('dead_keys', mortes);

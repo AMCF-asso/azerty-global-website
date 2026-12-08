@@ -268,8 +268,12 @@
     Testeur.eteindre();
 
     if (info.morte) {
-      /* Rien n'est écrit ; une seconde touche morte remplace la première (comme
-         dans le parcours). */
+      var chainee = morte && moteur.table.deadkeyChains && moteur.table.deadkeyChains[morte] && moteur.table.deadkeyChains[morte][caractere];
+      if (chainee && moteur.table.deadkeys[chainee]) {
+        poserMorte(chainee, info);
+        return;
+      }
+      /* Rien n'est écrit ; une seconde touche morte non chaînée remplace la première. */
       poserMorte(caractere, info);
       return;
     }

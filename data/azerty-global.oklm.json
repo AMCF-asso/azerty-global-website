@@ -1,62 +1,57 @@
 {
-  "schemaVersion": "0.1",
+  "schemaVersion": "0.3",
   "layoutId": "azerty-global",
-  "name": "AZERTY Global",
-  "version": "2026.1",
+  "name": "AZERTY Global 2026.2-RC",
+  "nameLocalized": {
+    "fr": "AZERTY Global 2026.2",
+    "en": "AZERTY Global 2026.2"
+  },
+  "version": "2026.2",
+  "status": "stable",
+  "supersedes": {
+    "layoutId": "azerty-global",
+    "version": "2026.1.0",
+    "sha256": "fc2e05c6000000000000000000000000000000000000000000000000001bf62a"
+  },
   "license": "EUPL-1.2",
   "authors": [
-    "Antoine OLIVIER",
-    "AMCF"
+    {
+      "name": "Antoine Olivier",
+      "orcid": "0009-0009-9710-3682"
+    }
   ],
-  "description": "Complete OKLM description of the AZERTY Global layout (49 graphic keys, 8 ISO levels, 30 dead keys), generated from the azerty.global web tester data and verified field-by-field against it. Frame keys (function row, navigation, numpad) are out of the draft 0.1 core.",
   "locales": [
+    "fr-FR",
     "fr",
-    "fr-FR"
+    "en"
   ],
+  "scripts": [
+    "Latn",
+    "Grek",
+    "Cyrl"
+  ],
+  "writingDirection": "ltr",
   "geometry": [
     "iso-full",
-    "iso-tkl",
-    "iso-75"
+    "ansi-full"
   ],
-  "levelSelectors": {
-    "2": [
-      "Level2Shift"
-    ],
-    "3": [
-      "Level3Shift"
-    ],
-    "4": [
-      "Level2Shift",
-      "Level3Shift"
-    ],
-    "5": [
-      "CapsLock"
-    ],
-    "6": [
-      "CapsLock",
-      "Level2Shift"
-    ],
-    "7": [
-      "CapsLock",
-      "Level3Shift"
-    ],
-    "8": [
-      "CapsLock",
-      "Level2Shift",
-      "Level3Shift"
-    ]
-  },
+  "capsLockPolicy": "alphabetic",
+  "normalization": "none",
+  "featuresRequired": [
+    "deadKeyChaining",
+    "nonBmpOutputs"
+  ],
   "keys": [
     {
       "id": "E00",
       "hid": "0x35",
       "xkb": "TLDE",
-      "code": "Backquote",
       "levels": {
         "1": "@",
         "2": "#",
         "3": {
-          "deadKey": "misc-symbols"
+          "kind": "deadKey",
+          "id": "misc-symbols"
         }
       }
     },
@@ -64,15 +59,16 @@
       "id": "E01",
       "hid": "0x1E",
       "xkb": "AE01",
-      "code": "Digit1",
       "levels": {
         "1": "&",
         "2": "1",
         "3": {
-          "deadKey": "hook"
+          "kind": "deadKey",
+          "id": "hook"
         },
         "4": {
-          "deadKey": "horn"
+          "kind": "deadKey",
+          "id": "horn"
         }
       }
     },
@@ -80,32 +76,35 @@
       "id": "E02",
       "hid": "0x1F",
       "xkb": "AE02",
-      "code": "Digit2",
       "levels": {
         "1": "é",
         "2": "2",
         "3": {
-          "deadKey": "double-acute"
+          "kind": "deadKey",
+          "id": "double-acute"
         },
         "4": {
-          "deadKey": "double-grave"
+          "kind": "deadKey",
+          "id": "double-grave"
         },
-        "5": "É"
+        "5": "É",
+        "6": "2"
       }
     },
     {
       "id": "E03",
       "hid": "0x20",
       "xkb": "AE03",
-      "code": "Digit3",
       "levels": {
         "1": "\"",
         "2": "3",
         "3": {
-          "deadKey": "dot-below"
+          "kind": "deadKey",
+          "id": "dot-below"
         },
         "4": {
-          "deadKey": "dot-above"
+          "kind": "deadKey",
+          "id": "dot-above"
         }
       }
     },
@@ -113,7 +112,6 @@
       "id": "E04",
       "hid": "0x21",
       "xkb": "AE04",
-      "code": "Digit4",
       "levels": {
         "1": "'",
         "2": "4",
@@ -125,15 +123,16 @@
       "id": "E05",
       "hid": "0x22",
       "xkb": "AE05",
-      "code": "Digit5",
       "levels": {
         "1": "(",
         "2": "5",
         "3": {
-          "deadKey": "breve"
+          "kind": "deadKey",
+          "id": "breve"
         },
         "4": {
-          "deadKey": "inverted-breve"
+          "kind": "deadKey",
+          "id": "inverted-breve"
         }
       }
     },
@@ -141,12 +140,12 @@
       "id": "E06",
       "hid": "0x23",
       "xkb": "AE06",
-      "code": "Digit6",
       "levels": {
         "1": "-",
         "2": "6",
         "3": {
-          "deadKey": "extended-latin"
+          "kind": "deadKey",
+          "id": "extended-latin"
         },
         "4": "‑"
       }
@@ -155,29 +154,27 @@
       "id": "E07",
       "hid": "0x24",
       "xkb": "AE07",
-      "code": "Digit7",
       "levels": {
         "1": "è",
         "2": "7",
         "3": {
-          "deadKey": "stroke"
+          "kind": "deadKey",
+          "id": "stroke"
         },
-        "4": {
-          "deadKey": "horizontal-stroke"
-        },
-        "5": "È"
+        "5": "È",
+        "6": "7"
       }
     },
     {
       "id": "E08",
       "hid": "0x25",
       "xkb": "AE08",
-      "code": "Digit8",
       "levels": {
         "1": "_",
         "2": "8",
         "3": {
-          "deadKey": "macron"
+          "kind": "deadKey",
+          "id": "macron"
         }
       }
     },
@@ -185,45 +182,48 @@
       "id": "E09",
       "hid": "0x26",
       "xkb": "AE09",
-      "code": "Digit9",
       "levels": {
         "1": "ç",
         "2": "9",
         "3": {
-          "deadKey": "cedilla"
+          "kind": "deadKey",
+          "id": "cedilla"
         },
         "4": {
-          "deadKey": "comma"
+          "kind": "deadKey",
+          "id": "comma"
         },
-        "5": "Ç"
+        "5": "Ç",
+        "6": "9"
       }
     },
     {
       "id": "E10",
       "hid": "0x27",
       "xkb": "AE10",
-      "code": "Digit0",
       "levels": {
         "1": "à",
         "2": "0",
         "3": "@",
         "4": {
-          "deadKey": "phonetic"
+          "kind": "deadKey",
+          "id": "phonetic"
         },
-        "5": "À"
+        "5": "À",
+        "6": "0"
       }
     },
     {
       "id": "E11",
       "hid": "0x2D",
       "xkb": "AE11",
-      "code": "Minus",
       "levels": {
         "1": ")",
         "2": "%",
         "3": "°",
         "4": {
-          "deadKey": "ring-above"
+          "kind": "deadKey",
+          "id": "ring-above"
         }
       }
     },
@@ -231,12 +231,12 @@
       "id": "E12",
       "hid": "0x2E",
       "xkb": "AE12",
-      "code": "Equal",
       "levels": {
         "1": "=",
         "2": "+",
         "3": {
-          "deadKey": "scientific"
+          "kind": "deadKey",
+          "id": "scientific"
         }
       }
     },
@@ -244,155 +244,122 @@
       "id": "D01",
       "hid": "0x14",
       "xkb": "AD01",
-      "code": "KeyQ",
       "levels": {
         "1": "a",
         "2": "A",
         "3": "æ",
-        "4": "Æ",
-        "5": "A",
-        "6": "a",
-        "7": "Æ",
-        "8": "æ"
+        "4": "Æ"
       }
     },
     {
       "id": "D02",
       "hid": "0x1A",
       "xkb": "AD02",
-      "code": "KeyW",
       "levels": {
         "1": "z",
-        "2": "Z",
-        "5": "Z",
-        "6": "z"
+        "2": "Z"
       }
     },
     {
       "id": "D03",
       "hid": "0x08",
       "xkb": "AD03",
-      "code": "KeyE",
       "levels": {
         "1": "e",
         "2": "E",
-        "3": "€",
-        "5": "E",
-        "6": "e"
+        "3": "€"
       }
     },
     {
       "id": "D04",
       "hid": "0x15",
       "xkb": "AD04",
-      "code": "KeyR",
       "levels": {
         "1": "r",
-        "2": "R",
-        "5": "R",
-        "6": "r"
+        "2": "R"
       }
     },
     {
       "id": "D05",
       "hid": "0x17",
       "xkb": "AD05",
-      "code": "KeyT",
       "levels": {
         "1": "t",
         "2": "T",
         "3": "–",
-        "4": "—",
-        "5": "T",
-        "6": "t"
+        "4": "—"
       }
     },
     {
       "id": "D06",
       "hid": "0x1C",
       "xkb": "AD06",
-      "code": "KeyY",
       "levels": {
         "1": "y",
-        "2": "Y",
-        "5": "Y",
-        "6": "y"
+        "2": "Y"
       }
     },
     {
       "id": "D07",
       "hid": "0x18",
       "xkb": "AD07",
-      "code": "KeyU",
       "levels": {
         "1": "u",
         "2": "U",
         "3": "ù",
-        "4": "Ù",
-        "5": "U",
-        "6": "u",
-        "7": "Ù",
-        "8": "ù"
+        "4": "Ù"
       }
     },
     {
       "id": "D08",
       "hid": "0x0C",
       "xkb": "AD08",
-      "code": "KeyI",
       "levels": {
         "1": "i",
         "2": "I",
-        "3": "^",
-        "5": "I",
-        "6": "i"
+        "3": "^"
       }
     },
     {
       "id": "D09",
       "hid": "0x12",
       "xkb": "AD09",
-      "code": "KeyO",
       "levels": {
         "1": "o",
         "2": "O",
         "3": "œ",
-        "4": "Œ",
-        "5": "O",
-        "6": "o",
-        "7": "Œ",
-        "8": "œ"
+        "4": "Œ"
       }
     },
     {
       "id": "D10",
       "hid": "0x13",
       "xkb": "AD10",
-      "code": "KeyP",
       "levels": {
         "1": "p",
-        "2": "P",
-        "5": "P",
-        "6": "p"
+        "2": "P"
       }
     },
     {
       "id": "D11",
       "hid": "0x2F",
       "xkb": "AD11",
-      "code": "BracketLeft",
       "levels": {
         "1": {
-          "deadKey": "circumflex"
+          "kind": "deadKey",
+          "id": "circumflex"
         },
         "2": {
-          "deadKey": "diaeresis"
+          "kind": "deadKey",
+          "id": "diaeresis"
         },
         "3": {
-          "deadKey": "caron"
+          "kind": "deadKey",
+          "id": "caron"
         },
         "4": {
-          "deadKey": "ogonek"
+          "kind": "deadKey",
+          "id": "ogonek"
         }
       }
     },
@@ -400,13 +367,13 @@
       "id": "D12",
       "hid": "0x30",
       "xkb": "AD12",
-      "code": "BracketRight",
       "levels": {
         "1": "$",
         "2": "£",
         "3": "¥",
         "4": {
-          "deadKey": "currencies"
+          "kind": "deadKey",
+          "id": "currencies"
         }
       }
     },
@@ -414,161 +381,139 @@
       "id": "C01",
       "hid": "0x04",
       "xkb": "AC01",
-      "code": "KeyA",
       "levels": {
         "1": "q",
-        "2": "Q",
-        "5": "Q",
-        "6": "q"
+        "2": "Q"
       }
     },
     {
       "id": "C02",
       "hid": "0x16",
       "xkb": "AC02",
-      "code": "KeyS",
       "levels": {
         "1": "s",
-        "2": "S",
-        "5": "S",
-        "6": "s"
+        "2": "S"
       }
     },
     {
       "id": "C03",
       "hid": "0x07",
       "xkb": "AC03",
-      "code": "KeyD",
       "levels": {
         "1": "d",
         "2": "D",
-        "3": "{",
-        "5": "D",
-        "6": "d"
+        "3": "{"
       }
     },
     {
       "id": "C04",
       "hid": "0x09",
       "xkb": "AC04",
-      "code": "KeyF",
       "levels": {
         "1": "f",
         "2": "F",
-        "3": "}",
-        "5": "F",
-        "6": "f"
+        "3": "}"
       }
     },
     {
       "id": "C05",
       "hid": "0x0A",
       "xkb": "AC05",
-      "code": "KeyG",
       "levels": {
         "1": "g",
         "2": "G",
-        "3": "\\",
-        "5": "G",
-        "6": "g"
+        "3": "\\"
       }
     },
     {
       "id": "C06",
       "hid": "0x0B",
       "xkb": "AC06",
-      "code": "KeyH",
       "levels": {
         "1": "h",
         "2": "H",
-        "3": "|",
-        "5": "H",
-        "6": "h"
+        "3": "|"
       }
     },
     {
       "id": "C07",
       "hid": "0x0D",
       "xkb": "AC07",
-      "code": "KeyJ",
       "levels": {
         "1": "j",
         "2": "J",
-        "3": "[",
-        "5": "J",
-        "6": "j"
+        "3": "["
       }
     },
     {
       "id": "C08",
       "hid": "0x0E",
       "xkb": "AC08",
-      "code": "KeyK",
       "levels": {
         "1": "k",
         "2": "K",
-        "3": "]",
-        "5": "K",
-        "6": "k"
+        "3": "]"
       }
     },
     {
       "id": "C09",
       "hid": "0x0F",
       "xkb": "AC09",
-      "code": "KeyL",
       "levels": {
         "1": "l",
         "2": "L",
-        "3": "`",
-        "5": "L",
-        "6": "l"
+        "3": "`"
       }
     },
     {
       "id": "C10",
       "hid": "0x33",
       "xkb": "AC10",
-      "code": "Semicolon",
       "levels": {
         "1": "m",
-        "2": "M",
-        "5": "M",
-        "6": "m"
+        "2": "M"
       }
     },
     {
       "id": "C11",
       "hid": "0x34",
       "xkb": "AC11",
-      "code": "Quote",
       "levels": {
         "1": {
-          "deadKey": "acute"
+          "kind": "deadKey",
+          "id": "acute"
         },
         "2": {
-          "deadKey": "grave"
+          "kind": "deadKey",
+          "id": "grave"
         },
         "3": {
-          "deadKey": "tilde"
+          "kind": "deadKey",
+          "id": "tilde"
+        },
+        "4": {
+          "kind": "deadKey",
+          "id": "sup-sub"
         }
       }
     },
     {
       "id": "C12",
-      "hid": "0x31",
+      "hid": "0x32",
       "xkb": "BKSL",
-      "code": "Backslash",
       "levels": {
         "1": "*",
         "2": {
-          "deadKey": "greek"
+          "kind": "deadKey",
+          "id": "greek"
         },
         "3": {
-          "deadKey": "cyrillic"
+          "kind": "deadKey",
+          "id": "cyrillic"
         },
         "4": {
-          "deadKey": "cyrillic-ext"
+          "kind": "deadKey",
+          "id": "cyrillic-ext"
         }
       }
     },
@@ -576,7 +521,6 @@
       "id": "B00",
       "hid": "0x64",
       "xkb": "LSGT",
-      "code": "IntlBackslash",
       "levels": {
         "1": "<",
         "2": ">",
@@ -588,88 +532,67 @@
       "id": "B01",
       "hid": "0x1D",
       "xkb": "AB01",
-      "code": "KeyZ",
       "levels": {
         "1": "w",
         "2": "W",
         "3": "«",
-        "4": "“",
-        "5": "W",
-        "6": "w"
+        "4": "“"
       }
     },
     {
       "id": "B02",
       "hid": "0x1B",
       "xkb": "AB02",
-      "code": "KeyX",
       "levels": {
         "1": "x",
         "2": "X",
         "3": "»",
-        "4": "”",
-        "5": "X",
-        "6": "x"
+        "4": "”"
       }
     },
     {
       "id": "B03",
       "hid": "0x06",
       "xkb": "AB03",
-      "code": "KeyC",
       "levels": {
         "1": "c",
-        "2": "C",
-        "5": "C",
-        "6": "c"
+        "2": "C"
       }
     },
     {
       "id": "B04",
       "hid": "0x19",
       "xkb": "AB04",
-      "code": "KeyV",
       "levels": {
         "1": "v",
-        "2": "V",
-        "5": "V",
-        "6": "v"
+        "2": "V"
       }
     },
     {
       "id": "B05",
       "hid": "0x05",
       "xkb": "AB05",
-      "code": "KeyB",
       "levels": {
         "1": "b",
         "2": "B",
         "3": "ß",
-        "4": "ẞ",
-        "5": "B",
-        "6": "b",
-        "7": "ẞ",
-        "8": "ß"
+        "4": "ẞ"
       }
     },
     {
       "id": "B06",
       "hid": "0x11",
       "xkb": "AB06",
-      "code": "KeyN",
       "levels": {
         "1": "n",
         "2": "N",
-        "3": "~",
-        "5": "N",
-        "6": "n"
+        "3": "~"
       }
     },
     {
       "id": "B07",
       "hid": "0x10",
       "xkb": "AB07",
-      "code": "KeyM",
       "levels": {
         "1": ",",
         "2": "?",
@@ -681,7 +604,6 @@
       "id": "B08",
       "hid": "0x36",
       "xkb": "AB08",
-      "code": "Comma",
       "levels": {
         "1": ".",
         "2": ";",
@@ -693,7 +615,6 @@
       "id": "B09",
       "hid": "0x37",
       "xkb": "AB09",
-      "code": "Period",
       "levels": {
         "1": ":",
         "2": "/",
@@ -704,11 +625,11 @@
       "id": "B10",
       "hid": "0x38",
       "xkb": "AB10",
-      "code": "Slash",
       "levels": {
         "1": "!",
         "2": {
-          "deadKey": "punctuation"
+          "kind": "deadKey",
+          "id": "punctuation"
         },
         "3": "¡"
       }
@@ -717,7 +638,6 @@
       "id": "A03",
       "hid": "0x2C",
       "xkb": "SPCE",
-      "code": "Space",
       "levels": {
         "1": " ",
         "2": " ",
@@ -729,8 +649,11 @@
   "deadKeys": [
     {
       "id": "circumflex",
-      "name": "Circumflex accent",
+      "name": "Accent circonflexe",
+      "standalone": "^",
+      "display": "ˆ",
       "compositions": {
+        " ": "^",
         "a": "â",
         "A": "Â",
         "c": "ĉ",
@@ -745,8 +668,8 @@
         "I": "Î",
         "j": "ĵ",
         "J": "Ĵ",
-        "k": "ƙ",
-        "K": "Ƙ",
+        "k": "ō",
+        "K": "Ō",
         "o": "ô",
         "O": "Ô",
         "s": "ŝ",
@@ -763,24 +686,24 @@
         "è": "È",
         "ç": "Ç",
         "à": "À",
-        "d": "ę",
-        "D": "Ę",
+        "d": "ɗ",
+        "D": "Ɗ",
         "f": "č",
         "F": "Č",
         "l": "ł",
         "L": "Ł",
-        "m": "ż",
-        "M": "Ż",
+        "m": "ą",
+        "M": "Ą",
         "n": "ñ",
         "N": "Ñ",
-        "p": "ã",
-        "P": "Ã",
-        "q": "ą",
-        "Q": "Ą",
+        "p": "õ",
+        "P": "Õ",
+        "q": "ã",
+        "Q": "Ã",
         "r": "ă",
         "R": "Ă",
-        "t": "ș",
-        "T": "Ș",
+        "t": "ț",
+        "T": "Ț",
         "x": "š",
         "X": "Š",
         "0": "⁰",
@@ -799,13 +722,54 @@
         "(": "⁽",
         ")": "⁾",
         "^": "̂",
-        " ": "^"
+        "b": "ɓ",
+        "B": "Ɓ",
+        "v": "ž",
+        "V": "Ž",
+        "É": "É",
+        "È": "È",
+        "Ç": "Ç",
+        "À": "À",
+        "ù": "Ù",
+        "œ": "Œ",
+        "æ": "Æ",
+        ",": "ə",
+        "?": "Ə",
+        "@": "ė",
+        "#": "Ė",
+        ":": "ų",
+        "!": "į"
+      },
+      "deadKeyChains": {
+        "acute": {
+          "kind": "deadKey",
+          "id": "viet-circ-acute"
+        },
+        "grave": {
+          "kind": "deadKey",
+          "id": "viet-circ-grave"
+        },
+        "hook": {
+          "kind": "deadKey",
+          "id": "viet-circ-hook"
+        },
+        "tilde": {
+          "kind": "deadKey",
+          "id": "viet-circ-tilde"
+        },
+        "dot-below": {
+          "kind": "deadKey",
+          "id": "viet-circ-dot-below"
+        }
       }
     },
     {
       "id": "diaeresis",
-      "name": "Diaeresis/Umlaut",
+      "name": "Tréma",
+      "standalone": "¨",
+      "display": "¨",
       "compositions": {
+        " ": "¨",
         "a": "ä",
         "A": "Ä",
         "e": "ë",
@@ -826,17 +790,124 @@
         "y": "ÿ",
         "Y": "Ÿ",
         "¨": "̈",
-        " ": "¨"
+        "2": "É",
+        "7": "È",
+        "9": "Ç",
+        "0": "À",
+        "é": "É",
+        "É": "É",
+        "è": "È",
+        "È": "È",
+        "ç": "Ç",
+        "Ç": "Ç",
+        "à": "À",
+        "À": "À"
+      },
+      "deadKeyChains": {
+        "macron": {
+          "kind": "deadKey",
+          "id": "pinyin-umlaut-macron"
+        },
+        "acute": {
+          "kind": "deadKey",
+          "id": "pinyin-umlaut-acute"
+        },
+        "caron": {
+          "kind": "deadKey",
+          "id": "pinyin-umlaut-caron"
+        },
+        "grave": {
+          "kind": "deadKey",
+          "id": "pinyin-umlaut-grave"
+        }
+      }
+    },
+    {
+      "id": "caron",
+      "name": "Caron",
+      "standalone": "ˇ",
+      "display": "ˇ",
+      "compositions": {
+        " ": "ˇ",
+        "a": "ǎ",
+        "A": "Ǎ",
+        "c": "č",
+        "C": "Č",
+        "d": "ď",
+        "D": "Ď",
+        "e": "ě",
+        "E": "Ě",
+        "g": "ǧ",
+        "G": "Ǧ",
+        "h": "ȟ",
+        "H": "Ȟ",
+        "i": "ǐ",
+        "I": "Ǐ",
+        "j": "ǰ",
+        "k": "ǩ",
+        "K": "Ǩ",
+        "l": "ľ",
+        "L": "Ľ",
+        "n": "ň",
+        "N": "Ň",
+        "o": "ǒ",
+        "O": "Ǒ",
+        "r": "ř",
+        "R": "Ř",
+        "s": "š",
+        "S": "Š",
+        "t": "ť",
+        "T": "Ť",
+        "u": "ǔ",
+        "U": "Ǔ",
+        "z": "ž",
+        "Z": "Ž",
+        "ˇ": "̌"
+      },
+      "deadKeyChains": {
+        "diaeresis": {
+          "kind": "deadKey",
+          "id": "pinyin-umlaut-caron"
+        }
+      }
+    },
+    {
+      "id": "ogonek",
+      "name": "Ogonek",
+      "standalone": "˛",
+      "display": "˛",
+      "compositions": {
+        " ": "˛",
+        "a": "ą",
+        "A": "Ą",
+        "e": "ę",
+        "E": "Ę",
+        "i": "į",
+        "I": "Į",
+        "o": "ǫ",
+        "O": "Ǫ",
+        "u": "ų",
+        "U": "Ų",
+        "˛": "̨"
+      },
+      "deadKeyChains": {
+        "macron": {
+          "kind": "deadKey",
+          "id": "chain-ogonek-macron"
+        }
       }
     },
     {
       "id": "acute",
-      "name": "Acute accent",
+      "name": "Accent aigu",
+      "standalone": "´",
+      "display": "´",
       "compositions": {
+        " ": "´",
         "a": "á",
         "A": "Á",
-        "b": "ɓ",
-        "B": "Ɓ",
+        "b": "ŋ",
+        "B": "Ŋ",
         "c": "ć",
         "C": "Ć",
         "e": "é",
@@ -871,20 +942,20 @@
         "Z": "Ź",
         "æ": "ǽ",
         "Æ": "Ǽ",
-        "d": "ş",
-        "D": "Ş",
-        "f": "ğ",
-        "F": "Ğ",
-        "j": "ə",
-        "J": "Ə",
+        "d": "ɛ",
+        "D": "Ɛ",
+        "f": "ę",
+        "F": "Ę",
+        "j": "ɲ",
+        "J": "Ɲ",
         "q": "ø",
         "Q": "Ø",
-        "t": "ı",
-        "T": "İ",
-        "v": "ù",
-        "V": "Ù",
-        "x": "å",
-        "X": "Å",
+        "t": "ɔ",
+        "T": "Ɔ",
+        "v": "ż",
+        "V": "Ż",
+        "x": "ș",
+        "X": "Ș",
         "0": "₀",
         "1": "₁",
         "2": "₂",
@@ -902,13 +973,55 @@
         ")": "₎",
         "'": "ʼ",
         "´": "́",
-        " ": "´"
+        "é": "É",
+        "É": "É",
+        "h": "ƴ",
+        "H": "Ƴ",
+        ",": "ş",
+        "?": "Ş",
+        ".": "ı",
+        ":": "ğ",
+        "/": "Ğ",
+        "$": "å",
+        "£": "Å",
+        ";": "İ",
+        "@": "ů",
+        "#": "Ů"
+      },
+      "deadKeyChains": {
+        "circumflex": {
+          "kind": "deadKey",
+          "id": "bestof-acute-circ"
+        },
+        "breve": {
+          "kind": "deadKey",
+          "id": "viet-breve-acute"
+        },
+        "horn": {
+          "kind": "deadKey",
+          "id": "viet-horn-acute"
+        },
+        "diaeresis": {
+          "kind": "deadKey",
+          "id": "pinyin-umlaut-acute"
+        },
+        "tilde": {
+          "kind": "deadKey",
+          "id": "chain-tilde-acute"
+        },
+        "ring-above": {
+          "kind": "deadKey",
+          "id": "chain-ring-acute"
+        }
       }
     },
     {
       "id": "grave",
-      "name": "Grave accent",
+      "name": "Accent grave",
+      "standalone": "`",
+      "display": "`",
       "compositions": {
+        " ": "`",
         "a": "à",
         "A": "À",
         "e": "è",
@@ -926,13 +1039,37 @@
         "y": "ỳ",
         "Y": "Ỳ",
         "`": "̀",
-        " ": "`"
+        "è": "È",
+        "È": "È",
+        "à": "À",
+        "À": "À"
+      },
+      "deadKeyChains": {
+        "circumflex": {
+          "kind": "deadKey",
+          "id": "viet-circ-grave"
+        },
+        "breve": {
+          "kind": "deadKey",
+          "id": "viet-breve-grave"
+        },
+        "horn": {
+          "kind": "deadKey",
+          "id": "viet-horn-grave"
+        },
+        "diaeresis": {
+          "kind": "deadKey",
+          "id": "pinyin-umlaut-grave"
+        }
       }
     },
     {
       "id": "tilde",
       "name": "Tilde",
+      "standalone": "~",
+      "display": "~",
       "compositions": {
+        " ": "~",
         "a": "ã",
         "A": "Ã",
         "e": "ẽ",
@@ -950,16 +1087,323 @@
         "y": "ỹ",
         "Y": "Ỹ",
         "-": "≃",
-        "_": "≃",
         "=": "≈",
-        "~": "̃",
-        " ": "~"
+        "~": "̃"
+      },
+      "deadKeyChains": {
+        "circumflex": {
+          "kind": "deadKey",
+          "id": "viet-circ-tilde"
+        },
+        "breve": {
+          "kind": "deadKey",
+          "id": "viet-breve-tilde"
+        },
+        "horn": {
+          "kind": "deadKey",
+          "id": "viet-horn-tilde"
+        },
+        "acute": {
+          "kind": "deadKey",
+          "id": "chain-tilde-acute"
+        },
+        "macron": {
+          "kind": "deadKey",
+          "id": "chain-tilde-macron"
+        }
+      }
+    },
+    {
+      "id": "sup-sub",
+      "name": "Exposants et indices",
+      "standalone": "ᵉ",
+      "display": "ᵉ",
+      "compositions": {
+        " ": "ᵉ",
+        "A": "ᵃ",
+        "E": "ᵉ",
+        "R": "ʳ",
+        "O": "ᵒ",
+        "N": "ⁿ",
+        "Q": "𐞥",
+        "2": "²",
+        "3": "³",
+        "a": "ₐ",
+        "e": "ₑ",
+        "i": "ᵢ",
+        "n": "ₙ",
+        "x": "ₓ",
+        "é": "₂",
+        "B": "ᵇ",
+        "C": "ᶜ",
+        "D": "ᵈ",
+        "F": "ᶠ",
+        "G": "ᵍ",
+        "H": "ʰ",
+        "I": "ⁱ",
+        "J": "ʲ",
+        "K": "ᵏ",
+        "L": "ˡ",
+        "M": "ᵐ",
+        "P": "ᵖ",
+        "S": "ˢ",
+        "T": "ᵗ",
+        "U": "ᵘ",
+        "V": "ᵛ",
+        "W": "ʷ",
+        "X": "ˣ",
+        "Y": "ʸ",
+        "Z": "ᶻ",
+        "0": "⁰",
+        "1": "¹",
+        "4": "⁴",
+        "5": "⁵",
+        "6": "⁶",
+        "7": "⁷",
+        "8": "⁸",
+        "9": "⁹",
+        "h": "ₕ",
+        "j": "ⱼ",
+        "k": "ₖ",
+        "l": "ₗ",
+        "m": "ₘ",
+        "o": "ₒ",
+        "p": "ₚ",
+        "r": "ᵣ",
+        "s": "ₛ",
+        "t": "ₜ",
+        "u": "ᵤ",
+        "v": "ᵥ",
+        "à": "₀",
+        "&": "₁",
+        "\"": "₃",
+        "'": "₄",
+        "(": "₅",
+        "-": "₆",
+        "è": "₇",
+        "_": "₈",
+        "ç": "₉",
+        "+": "ᵞ",
+        "=": "ᵝ",
+        "b": "ᵦ",
+        "g": "ᵧ",
+        "f": "ᵩ",
+        "c": "ᵪ",
+        "q": "ᵨ",
+        ",": "ᵀ",
+        ";": "ᴴ",
+        "!": "ᵟ",
+        "$": "ᵠ",
+        "£": "ᵡ",
+        "*": "ᶿ",
+        "?": "ᵊ"
+      }
+    },
+    {
+      "id": "hook",
+      "name": "Crochet",
+      "standalone": "ˀ",
+      "display": "ˀ",
+      "compositions": {
+        " ": "ˀ",
+        "a": "ả",
+        "A": "Ả",
+        "e": "ẻ",
+        "E": "Ẻ",
+        "i": "ỉ",
+        "I": "Ỉ",
+        "o": "ỏ",
+        "O": "Ỏ",
+        "u": "ủ",
+        "U": "Ủ",
+        "y": "ỷ",
+        "Y": "Ỷ",
+        "b": "ɓ",
+        "B": "Ɓ",
+        "c": "ƈ",
+        "C": "Ƈ",
+        "d": "ɗ",
+        "D": "Ɗ",
+        "f": "ƒ",
+        "F": "Ƒ",
+        "g": "ɠ",
+        "G": "Ɠ",
+        "k": "ƙ",
+        "K": "Ƙ",
+        "p": "ƥ",
+        "P": "Ƥ",
+        "t": "ƭ",
+        "T": "Ƭ",
+        "V": "Ʋ",
+        "v": "ʋ",
+        "w": "ⱳ",
+        "W": "Ⱳ",
+        "h": "ɦ",
+        "H": "Ɦ",
+        "r": "ɽ",
+        "R": "Ɽ",
+        "ˀ": "̉"
+      },
+      "deadKeyChains": {
+        "circumflex": {
+          "kind": "deadKey",
+          "id": "viet-circ-hook"
+        },
+        "breve": {
+          "kind": "deadKey",
+          "id": "viet-breve-hook"
+        },
+        "horn": {
+          "kind": "deadKey",
+          "id": "viet-horn-hook"
+        }
+      }
+    },
+    {
+      "id": "horn",
+      "name": "Corne",
+      "standalone": "˞",
+      "display": "˞",
+      "compositions": {
+        " ": "˞",
+        "o": "ơ",
+        "O": "Ơ",
+        "u": "ư",
+        "U": "Ư",
+        "˞": "̛"
+      },
+      "deadKeyChains": {
+        "acute": {
+          "kind": "deadKey",
+          "id": "viet-horn-acute"
+        },
+        "grave": {
+          "kind": "deadKey",
+          "id": "viet-horn-grave"
+        },
+        "hook": {
+          "kind": "deadKey",
+          "id": "viet-horn-hook"
+        },
+        "tilde": {
+          "kind": "deadKey",
+          "id": "viet-horn-tilde"
+        },
+        "dot-below": {
+          "kind": "deadKey",
+          "id": "viet-horn-dot-below"
+        }
+      }
+    },
+    {
+      "id": "double-acute",
+      "name": "Double aigu",
+      "standalone": "˝",
+      "display": "˝",
+      "compositions": {
+        " ": "˝",
+        "o": "ő",
+        "O": "Ő",
+        "u": "ű",
+        "U": "Ű",
+        "˝": "̋"
+      }
+    },
+    {
+      "id": "double-grave",
+      "name": "Double grave",
+      "standalone": "˵",
+      "display": "˵",
+      "compositions": {
+        " ": "˵",
+        "a": "ȁ",
+        "A": "Ȁ",
+        "e": "ȅ",
+        "E": "Ȅ",
+        "i": "ȉ",
+        "I": "Ȉ",
+        "o": "ȍ",
+        "O": "Ȍ",
+        "r": "ȑ",
+        "R": "Ȑ",
+        "u": "ȕ",
+        "U": "Ȕ",
+        "˵": "̏"
+      }
+    },
+    {
+      "id": "dot-below",
+      "name": "Point souscrit",
+      "standalone": "ˬ",
+      "display": "ˬ",
+      "compositions": {
+        " ": "ˬ",
+        "a": "ạ",
+        "A": "Ạ",
+        "b": "ḅ",
+        "B": "Ḅ",
+        "d": "ḍ",
+        "D": "Ḍ",
+        "e": "ẹ",
+        "E": "Ẹ",
+        "h": "ḥ",
+        "H": "Ḥ",
+        "i": "ị",
+        "I": "Ị",
+        "k": "ḳ",
+        "K": "Ḳ",
+        "l": "ḷ",
+        "L": "Ḷ",
+        "m": "ṃ",
+        "M": "Ṃ",
+        "n": "ṇ",
+        "N": "Ṇ",
+        "o": "ọ",
+        "O": "Ọ",
+        "r": "ṛ",
+        "R": "Ṛ",
+        "s": "ṣ",
+        "S": "Ṣ",
+        "t": "ṭ",
+        "T": "Ṭ",
+        "u": "ụ",
+        "U": "Ụ",
+        "v": "ṿ",
+        "V": "Ṿ",
+        "w": "ẉ",
+        "W": "Ẉ",
+        "y": "ỵ",
+        "Y": "Ỵ",
+        "z": "ẓ",
+        "Z": "Ẓ",
+        "ˬ": "̣"
+      },
+      "deadKeyChains": {
+        "circumflex": {
+          "kind": "deadKey",
+          "id": "viet-circ-dot-below"
+        },
+        "breve": {
+          "kind": "deadKey",
+          "id": "viet-breve-dot-below"
+        },
+        "horn": {
+          "kind": "deadKey",
+          "id": "viet-horn-dot-below"
+        },
+        "macron": {
+          "kind": "deadKey",
+          "id": "chain-dot-below-macron"
+        }
       }
     },
     {
       "id": "dot-above",
-      "name": "Dot above",
+      "name": "Point suscrit",
+      "standalone": "˙",
+      "display": "˙",
       "compositions": {
+        " ": "˙",
         "a": "ȧ",
         "A": "Ȧ",
         "b": "ḃ",
@@ -1000,201 +1444,16 @@
         "Y": "Ẏ",
         "z": "ż",
         "Z": "Ż",
-        "˙": "̇",
-        " ": "˙"
-      }
-    },
-    {
-      "id": "dot-below",
-      "name": "Dot below",
-      "compositions": {
-        "a": "ạ",
-        "A": "Ạ",
-        "b": "ḅ",
-        "B": "Ḅ",
-        "d": "ḍ",
-        "D": "Ḍ",
-        "e": "ẹ",
-        "E": "Ẹ",
-        "h": "ḥ",
-        "H": "Ḥ",
-        "i": "ị",
-        "I": "Ị",
-        "k": "ḳ",
-        "K": "Ḳ",
-        "l": "ḷ",
-        "L": "Ḷ",
-        "m": "ṃ",
-        "M": "Ṃ",
-        "n": "ṇ",
-        "N": "Ṇ",
-        "o": "ọ",
-        "O": "Ọ",
-        "r": "ṛ",
-        "R": "Ṛ",
-        "s": "ṣ",
-        "S": "Ṣ",
-        "t": "ṭ",
-        "T": "Ṭ",
-        "u": "ụ",
-        "U": "Ụ",
-        "v": "ṿ",
-        "V": "Ṿ",
-        "w": "ẉ",
-        "W": "Ẉ",
-        "y": "ỵ",
-        "Y": "Ỵ",
-        "z": "ẓ",
-        "Z": "Ẓ",
-        "̣": "̣",
-        " ": "̣"
-      }
-    },
-    {
-      "id": "double-acute",
-      "name": "Double acute",
-      "compositions": {
-        "o": "ő",
-        "O": "Ő",
-        "u": "ű",
-        "U": "Ű",
-        "˝": "̋",
-        " ": "˝"
-      }
-    },
-    {
-      "id": "double-grave",
-      "name": "Double grave",
-      "compositions": {
-        "a": "ȁ",
-        "A": "Ȁ",
-        "e": "ȅ",
-        "E": "Ȅ",
-        "i": "ȉ",
-        "I": "Ȉ",
-        "o": "ȍ",
-        "O": "Ȍ",
-        "r": "ȑ",
-        "R": "Ȑ",
-        "u": "ȕ",
-        "U": "Ȕ",
-        "̏": "̏",
-        " ": "̏"
-      }
-    },
-    {
-      "id": "horn",
-      "name": "Horn",
-      "compositions": {
-        "o": "ơ",
-        "O": "Ơ",
-        "u": "ư",
-        "U": "Ư",
-        "̛": "̛",
-        " ": "̛"
-      }
-    },
-    {
-      "id": "hook",
-      "name": "Hook above / African hooktop letters",
-      "compositions": {
-        "a": "ả",
-        "A": "Ả",
-        "e": "ẻ",
-        "E": "Ẻ",
-        "i": "ỉ",
-        "I": "Ỉ",
-        "o": "ỏ",
-        "O": "Ỏ",
-        "u": "ủ",
-        "U": "Ủ",
-        "y": "ỷ",
-        "Y": "Ỷ",
-        "b": "ɓ",
-        "B": "Ɓ",
-        "c": "ƈ",
-        "C": "Ƈ",
-        "d": "ɗ",
-        "D": "Ɗ",
-        "f": "ƒ",
-        "F": "Ƒ",
-        "g": "ɠ",
-        "G": "Ɠ",
-        "k": "ƙ",
-        "K": "Ƙ",
-        "p": "ƥ",
-        "P": "Ƥ",
-        "t": "ƭ",
-        "T": "Ƭ",
-        "V": "Ʋ",
-        "v": "ʋ",
-        "̉": "̉",
-        " ": "̉"
-      }
-    },
-    {
-      "id": "caron",
-      "name": "Caron/Háček",
-      "compositions": {
-        "a": "ǎ",
-        "A": "Ǎ",
-        "c": "č",
-        "C": "Č",
-        "d": "ď",
-        "D": "Ď",
-        "e": "ě",
-        "E": "Ě",
-        "g": "ǧ",
-        "G": "Ǧ",
-        "h": "ȟ",
-        "H": "Ȟ",
-        "i": "ǐ",
-        "I": "Ǐ",
-        "j": "ǰ",
-        "k": "ǩ",
-        "K": "Ǩ",
-        "l": "ľ",
-        "L": "Ľ",
-        "n": "ň",
-        "N": "Ň",
-        "o": "ǒ",
-        "O": "Ǒ",
-        "r": "ř",
-        "R": "Ř",
-        "s": "š",
-        "S": "Š",
-        "t": "ť",
-        "T": "Ť",
-        "u": "ǔ",
-        "U": "Ǔ",
-        "z": "ž",
-        "Z": "Ž",
-        "ˇ": "̌",
-        " ": "ˇ"
-      }
-    },
-    {
-      "id": "ogonek",
-      "name": "Ogonek",
-      "compositions": {
-        "a": "ą",
-        "A": "Ą",
-        "e": "ę",
-        "E": "Ę",
-        "i": "į",
-        "I": "Į",
-        "o": "ǫ",
-        "O": "Ǫ",
-        "u": "ų",
-        "U": "Ų",
-        "˛": "̨",
-        " ": "˛"
+        "˙": "̇"
       }
     },
     {
       "id": "breve",
-      "name": "Breve",
+      "name": "Brève",
+      "standalone": "˘",
+      "display": "˘",
       "compositions": {
+        " ": "˘",
         "a": "ă",
         "A": "Ă",
         "e": "ĕ",
@@ -1208,13 +1467,39 @@
         "u": "ŭ",
         "U": "Ŭ",
         "˘": "̆",
-        " ": "˘"
+        "h": "ḫ",
+        "H": "Ḫ"
+      },
+      "deadKeyChains": {
+        "acute": {
+          "kind": "deadKey",
+          "id": "viet-breve-acute"
+        },
+        "grave": {
+          "kind": "deadKey",
+          "id": "viet-breve-grave"
+        },
+        "hook": {
+          "kind": "deadKey",
+          "id": "viet-breve-hook"
+        },
+        "tilde": {
+          "kind": "deadKey",
+          "id": "viet-breve-tilde"
+        },
+        "dot-below": {
+          "kind": "deadKey",
+          "id": "viet-breve-dot-below"
+        }
       }
     },
     {
       "id": "inverted-breve",
-      "name": "Inverted breve",
+      "name": "Brève inversée",
+      "standalone": "˷",
+      "display": "˷",
       "compositions": {
+        " ": "˷",
         "a": "ȃ",
         "A": "Ȃ",
         "e": "ȇ",
@@ -1227,110 +1512,16 @@
         "R": "Ȓ",
         "u": "ȗ",
         "U": "Ȗ",
-        "̑": "̑",
-        " ": "̑"
-      }
-    },
-    {
-      "id": "stroke",
-      "name": "Stroke/Slash (diagonal)",
-      "compositions": {
-        "a": "ⱥ",
-        "A": "Ⱥ",
-        "c": "ȼ",
-        "C": "Ȼ",
-        "e": "ɇ",
-        "E": "Ɇ",
-        "l": "ł",
-        "L": "Ł",
-        "o": "ø",
-        "O": "Ø",
-        "t": "ⱦ",
-        "T": "Ⱦ",
-        "=": "≠",
-        "/": "̷",
-        " ": "/"
-      }
-    },
-    {
-      "id": "horizontal-stroke",
-      "name": "Horizontal stroke",
-      "compositions": {
-        "b": "ƀ",
-        "B": "Ƀ",
-        "d": "đ",
-        "D": "Đ",
-        "g": "ǥ",
-        "G": "Ǥ",
-        "h": "ħ",
-        "H": "Ħ",
-        "i": "ɨ",
-        "I": "Ɨ",
-        "j": "ɉ",
-        "J": "Ɉ",
-        "r": "ɍ",
-        "R": "Ɍ",
-        "t": "ŧ",
-        "T": "Ŧ",
-        "u": "ʉ",
-        "U": "Ʉ",
-        "y": "ɏ",
-        "Y": "Ɏ",
-        "z": "ƶ",
-        "Z": "Ƶ",
-        "-": "̶",
-        " ": "-"
-      }
-    },
-    {
-      "id": "macron",
-      "name": "Macron",
-      "compositions": {
-        "a": "ā",
-        "A": "Ā",
-        "e": "ē",
-        "E": "Ē",
-        "g": "ḡ",
-        "G": "Ḡ",
-        "i": "ī",
-        "I": "Ī",
-        "o": "ō",
-        "O": "Ō",
-        "u": "ū",
-        "U": "Ū",
-        "y": "ȳ",
-        "Y": "Ȳ",
-        "æ": "ǣ",
-        "Æ": "Ǣ",
-        "b": "ḇ",
-        "B": "Ḇ",
-        "d": "ḏ",
-        "D": "Ḏ",
-        "h": "ẖ",
-        "k": "ḵ",
-        "K": "Ḵ",
-        "l": "ḻ",
-        "L": "Ḻ",
-        "n": "ṉ",
-        "N": "Ṉ",
-        "r": "ṟ",
-        "R": "Ṟ",
-        "t": "ṯ",
-        "T": "Ṯ",
-        "z": "ẕ",
-        "Z": "Ẕ",
-        "_": "̱",
-        "8": "̅",
-        "`": "᷆",
-        "´": "᷇",
-        "¯": "̄",
-        " ": "¯"
+        "˷": "̑"
       }
     },
     {
       "id": "extended-latin",
-      "name": "Special Latin letters",
+      "name": "Latin étendu",
+      "standalone": "ɛ",
+      "display": "ɛ",
       "compositions": {
+        " ": "ɛ",
         "a": "ɑ",
         "A": "Ɑ",
         "d": "ð",
@@ -1372,23 +1563,149 @@
         "3": "Ə",
         "'": "ʼ",
         "?": "ʔ",
-        "^": "̭",
-        "¨": "̤",
-        "~": "̰",
-        "ˇ": "̬",
-        "˘": "̮",
-        "˚": "̥",
-        " ": " ",
         "q": "ɂ",
         "Q": "Ɂ",
         "k": "ĸ",
-        "K": "ĸ"
+        "K": "ĸ",
+        "b": "ꞵ",
+        "B": "Ꞵ",
+        ",": "ʕ",
+        "|": "ǀ",
+        "\\": "ǁ",
+        "#": "ǂ",
+        "!": "ǃ",
+        "(": "̭",
+        "-": "̰",
+        "è": "̤",
+        "_": "̬",
+        "ç": "̮",
+        "à": "̥",
+        "c": "ǯ",
+        "C": "Ǯ",
+        "w": "ƿ",
+        "W": "Ƿ",
+        "h": "ȝ",
+        "H": "Ȝ"
+      }
+    },
+    {
+      "id": "stroke",
+      "name": "Barre",
+      "standalone": "/",
+      "display": "/",
+      "compositions": {
+        " ": "/",
+        "a": "ⱥ",
+        "A": "Ⱥ",
+        "c": "ȼ",
+        "C": "Ȼ",
+        "e": "ɇ",
+        "E": "Ɇ",
+        "l": "ł",
+        "L": "Ł",
+        "o": "ø",
+        "O": "Ø",
+        "t": "ŧ",
+        "T": "Ŧ",
+        "=": "≠",
+        "/": "̷",
+        "b": "ƀ",
+        "B": "Ƀ",
+        "d": "đ",
+        "D": "Đ",
+        "g": "ǥ",
+        "G": "Ǥ",
+        "h": "ħ",
+        "H": "Ħ",
+        "i": "ɨ",
+        "I": "Ɨ",
+        "j": "ɉ",
+        "J": "Ɉ",
+        "r": "ɍ",
+        "R": "Ɍ",
+        "u": "ʉ",
+        "U": "Ʉ",
+        "y": "ɏ",
+        "Y": "Ɏ",
+        "z": "ƶ",
+        "Z": "Ƶ",
+        "-": "̶",
+        "f": "ⱦ",
+        "F": "Ⱦ"
+      }
+    },
+    {
+      "id": "macron",
+      "name": "Macron",
+      "standalone": "¯",
+      "display": "¯",
+      "compositions": {
+        " ": "¯",
+        "a": "ā",
+        "A": "Ā",
+        "e": "ē",
+        "E": "Ē",
+        "g": "ḡ",
+        "G": "Ḡ",
+        "i": "ī",
+        "I": "Ī",
+        "o": "ō",
+        "O": "Ō",
+        "u": "ū",
+        "U": "Ū",
+        "y": "ȳ",
+        "Y": "Ȳ",
+        "æ": "ǣ",
+        "Æ": "Ǣ",
+        "b": "ḇ",
+        "B": "Ḇ",
+        "d": "ḏ",
+        "D": "Ḏ",
+        "h": "ẖ",
+        "k": "ḵ",
+        "K": "Ḵ",
+        "l": "ḻ",
+        "L": "Ḻ",
+        "n": "ṉ",
+        "N": "Ṉ",
+        "r": "ṟ",
+        "R": "Ṟ",
+        "t": "ṯ",
+        "T": "Ṯ",
+        "z": "ẕ",
+        "Z": "Ẕ",
+        "_": "̱",
+        "8": "̅",
+        "¯": "̄",
+        "-": "᷆",
+        "=": "᷇"
+      },
+      "deadKeyChains": {
+        "diaeresis": {
+          "kind": "deadKey",
+          "id": "pinyin-umlaut-macron"
+        },
+        "dot-below": {
+          "kind": "deadKey",
+          "id": "chain-dot-below-macron"
+        },
+        "ogonek": {
+          "kind": "deadKey",
+          "id": "chain-ogonek-macron"
+        },
+        "tilde": {
+          "kind": "deadKey",
+          "id": "chain-tilde-macron"
+        }
       }
     },
     {
       "id": "cedilla",
-      "name": "Cedilla",
+      "name": "Cédille",
+      "standalone": "¸",
+      "display": "¸",
       "compositions": {
+        " ": "¸",
         "c": "ç",
         "C": "Ç",
         "d": "ḑ",
@@ -1412,25 +1729,31 @@
         "t": "ţ",
         "T": "Ţ",
         "¸": "̧",
-        " ": "¸"
+        "ç": "Ç",
+        "Ç": "Ç"
       }
     },
     {
       "id": "comma",
-      "name": "Comma below",
+      "name": "Virgule souscrite",
+      "standalone": "ˏ",
+      "display": "ˏ",
       "compositions": {
+        " ": "ˏ",
         "s": "ș",
         "S": "Ș",
         "t": "ț",
         "T": "Ț",
-        "̦": "̦",
-        " ": "̦"
+        "ˏ": "̦"
       }
     },
     {
       "id": "phonetic",
-      "name": "Phonetic symbols (IPA)",
+      "name": "Phonétique API",
+      "standalone": "ʁ",
+      "display": "ʁ",
       "compositions": {
+        " ": "ʁ",
         "a": "ɐ",
         "d": "ɹ",
         "e": "ɜ",
@@ -1445,7 +1768,7 @@
         "L": "ɬ",
         "m": "ɱ",
         "n": "ɳ",
-        "N": "ɳ",
+        "N": "ɴ",
         "o": "ɵ",
         "O": "ɞ",
         "r": "ɾ",
@@ -1453,12 +1776,11 @@
         "t": "ʈ",
         "u": "ɯ",
         "v": "ʋ",
-        "w": "ʍ",
+        "w": "ʷ",
         "y": "ɥ",
         "Y": "ʏ",
         "z": "ɮ",
         "?": "ˤ",
-        "¿": "ʕ",
         "4": "ʀ",
         ":": "ː",
         ";": "ˑ",
@@ -1466,36 +1788,409 @@
         ",": "ˌ",
         "-": "ʰ",
         "è": "ʲ",
-        "&": "ʷ",
         "ç": "ˡ",
         "(": "ˠ",
         "=": "̚",
         "_": "ⁿ",
-        "|": "̩",
-        "˘": "̯",
-        " ": "ʁ",
         "D": "ʣ",
-        "T": "ʦ"
+        "T": "ʦ",
+        "0": "ʘ",
+        "V": "ⱱ",
+        "H": "Ɦ",
+        "W": "ʍ",
+        "c": "ɕ",
+        "s": "ʂ",
+        "A": "ɒ",
+        "!": "̩",
+        ".": "̯",
+        "/": "ʕ",
+        "S": "ʐ",
+        "C": "ʑ",
+        "+": "͡",
+        "*": "͜",
+        "q": "ɟ",
+        "Q": "ʝ",
+        "U": "ɤ",
+        "M": "ɶ",
+        "p": "ɻ",
+        "P": "ɺ",
+        "G": "ɢ",
+        "b": "ʙ",
+        "k": "ɰ",
+        "K": "ʟ",
+        "F": "ʄ",
+        "x": "ʛ",
+        "B": "ʡ",
+        "X": "ʢ",
+        "Z": "ɧ",
+        "5": "˩",
+        "6": "˨",
+        "7": "˧",
+        "8": "˦",
+        "9": "˥",
+        "$": "ꜜ",
+        "£": "ꜛ"
       }
     },
     {
       "id": "ring-above",
-      "name": "Ring above",
+      "name": "Rond en chef",
+      "standalone": "˚",
+      "display": "˚",
       "compositions": {
+        " ": "˚",
         "a": "å",
         "A": "Å",
         "u": "ů",
         "U": "Ů",
         "w": "ẘ",
         "y": "ẙ",
-        "˚": "̊",
-        " ": "˚"
+        "˚": "̊"
+      },
+      "deadKeyChains": {
+        "acute": {
+          "kind": "deadKey",
+          "id": "chain-ring-acute"
+        }
+      }
+    },
+    {
+      "id": "scientific",
+      "name": "Scientifique",
+      "standalone": "±",
+      "display": "±",
+      "compositions": {
+        " ": "±",
+        "a": "∠",
+        "A": "∀",
+        "c": "⊂",
+        "C": "ℂ",
+        "d": "∂",
+        "D": "∆",
+        "e": "∈",
+        "E": "∃",
+        "g": "⇐",
+        "G": "⟸",
+        "h": "⇓",
+        "H": "ℍ",
+        "i": "∫",
+        "I": "∮",
+        "j": "⇒",
+        "J": "↦",
+        "k": "⇔",
+        "K": "⇕",
+        "l": "ℓ",
+        "L": "ℵ",
+        "m": "≡",
+        "M": "≢",
+        "n": "∇",
+        "N": "ℕ",
+        "p": "∏",
+        "P": "ℙ",
+        "Q": "ℚ",
+        "R": "ℝ",
+        "s": "∑",
+        "S": "∬",
+        "t": "∥",
+        "T": "⊥",
+        "u": "∪",
+        "U": "∩",
+        "v": "√",
+        "V": "∛",
+        "x": "×",
+        "X": "∋",
+        "y": "⇑",
+        "Y": "⊤",
+        "Z": "ℤ",
+        "=": "≠",
+        "+": "±",
+        "-": "−",
+        "*": "∴",
+        ":": "≔",
+        "/": "÷",
+        ".": "⋅",
+        "$": "⊗",
+        "£": "⊕",
+        "_": "∝",
+        "8": "∞",
+        "0": "∅",
+        "~": "≈",
+        "%": "‰",
+        "|": "ℏ",
+        "@": "¬",
+        "&": "∧",
+        "\"": "∨",
+        ",": "≤",
+        ";": "≥",
+        "(": "⟨",
+        ")": "⟩",
+        "é": "∉",
+        "è": "∖",
+        "'": "′",
+        "ç": "⊆",
+        "9": "⊇",
+        "1": "∤",
+        "#": "≜",
+        "5": "⟹",
+        "7": "⟺",
+        "?": "⋯",
+        "b": "⊃",
+        "f": "⊢",
+        "r": "⇌",
+        "o": "∘",
+        "2": "∄",
+        "6": "∓",
+        "w": "≅",
+        "W": "≉",
+        "B": "⊄",
+        "3": "⊈",
+        "4": "∦",
+        "F": "⊨",
+        "O": "⌀",
+        "q": "∎",
+        "z": "⊻",
+        "<": "≪",
+        ">": "≫",
+        "!": "∵",
+        "[": "⌈",
+        "]": "⌉",
+        "{": "⌊",
+        "}": "⌋",
+        "«": "⟦",
+        "»": "⟧"
+      }
+    },
+    {
+      "id": "currencies",
+      "name": "Devises",
+      "standalone": "¤",
+      "display": "¤",
+      "compositions": {
+        " ": "¤",
+        "b": "₿",
+        "B": "฿",
+        "c": "¢",
+        "C": "₡",
+        "d": "₫",
+        "f": "ƒ",
+        "F": "₣",
+        "g": "₾",
+        "G": "₲",
+        "i": "₹",
+        "I": "₹",
+        "k": "⃀",
+        "K": "₭",
+        "l": "₺",
+        "L": "₺",
+        "M": "₮",
+        "n": "₦",
+        "N": "₦",
+        "p": "₱",
+        "r": "₽",
+        "R": "៛",
+        "s": "₪",
+        "S": "⃁",
+        "t": "₸",
+        "T": "৳",
+        "u": "₴",
+        "U": "₴",
+        "w": "₩",
+        "W": "₩",
+        "ç": "₵",
+        "e": "€",
+        "y": "¥",
+        "Y": "¥",
+        "m": "₼",
+        "D": "֏",
+        "a": "؋"
+      }
+    },
+    {
+      "id": "misc-symbols",
+      "name": "Symboles divers",
+      "standalone": "→",
+      "display": "→",
+      "compositions": {
+        " ": "→",
+        "c": "©",
+        "C": "®",
+        "d": "→",
+        "D": "▶",
+        "e": "★",
+        "E": "☆",
+        "f": "↔",
+        "F": "↕",
+        "h": "♂",
+        "H": "♀",
+        "i": "ℹ",
+        "I": "☞",
+        "j": "™",
+        "J": "℠",
+        "l": "♥",
+        "L": "♡",
+        "n": "♪",
+        "N": "♫",
+        "P": "⌃",
+        "q": "←",
+        "Q": "◀",
+        "s": "↓",
+        "S": "▼",
+        "w": "↗",
+        "W": "↘",
+        "z": "↑",
+        "Z": "▲",
+        "&": "¼",
+        "1": "¼",
+        "é": "½",
+        "2": "½",
+        "\"": "¾",
+        "3": "¾",
+        "'": "⅓",
+        "4": "⅓",
+        "(": "⅔",
+        "5": "⅔",
+        "-": "☼",
+        "6": "☼",
+        "ç": "☔",
+        "9": "☔",
+        "@": "⌘",
+        "#": "№",
+        "|": "¦",
+        "<": "⌫",
+        "!": "⚠",
+        "v": "✓",
+        "x": "✗",
+        "t": "♣",
+        "k": "♦",
+        "m": "♠",
+        "r": "↵",
+        "/": "⁄",
+        "b": "☐",
+        "B": "☑",
+        "+": "✝",
+        "u": "□",
+        "U": "■",
+        "p": "℗",
+        "R": "↳",
+        "g": "♭",
+        "G": "♯",
+        "y": "♮",
+        "K": "♢",
+        "T": "♧",
+        "M": "♤",
+        "X": "☒",
+        "o": "○",
+        "O": "●",
+        "a": "⌥",
+        "A": "⇧",
+        "V": "⇪",
+        "=": "⌦",
+        ")": "⇥",
+        "%": "⎋"
+      }
+    },
+    {
+      "id": "punctuation",
+      "name": "Ponctuation",
+      "standalone": "§",
+      "display": "§",
+      "compositions": {
+        " ": "§",
+        "a": "ª",
+        "A": "ª",
+        "o": "ᵒ",
+        "O": "º",
+        "<": "‹",
+        ">": "›",
+        "w": "„",
+        "W": "„",
+        "x": "‟",
+        "X": "‟",
+        "c": "‘",
+        "C": "‘",
+        "v": "’",
+        "V": "’",
+        "b": "‚",
+        "B": "‚",
+        "n": "‛",
+        "N": "‛",
+        "!": "‽",
+        "?": "⸮",
+        "\"": "″",
+        "é": "′",
+        "'": "ʼ",
+        "(": "ʻ",
+        "-": "‐",
+        "_": "␣",
+        "*": "⁂",
+        ".": "…",
+        "|": "‖",
+        ")": "‿",
+        "^": "‸",
+        ":": "•",
+        "/": "‣",
+        "q": "¶",
+        "Q": "¶",
+        "r": "ʳ",
+        "R": "ʳ",
+        "t": "†",
+        "T": "‡",
+        "s": "ꞌ",
+        "S": "Ꞌ",
+        "4": "ʼ",
+        "5": "ʻ",
+        "u": " ",
+        "U": " ",
+        "f": " ",
+        "F": " ",
+        "d": " ",
+        "D": " ",
+        "m": " ",
+        "M": " ",
+        "à": " ",
+        "0": " ",
+        "z": "​",
+        "Z": "​",
+        "6": "‐",
+        "k": "­",
+        "K": "­",
+        "e": "ᵉ",
+        "E": "ᵉ",
+        "g": "※",
+        "G": "※",
+        "i": "ʾ",
+        "I": "ʿ",
+        "2": "ʹ",
+        "3": "ʺ",
+        ",": "‹",
+        ";": "›",
+        "h": "―",
+        "è": "‒",
+        "7": "‒",
+        "j": "⁠",
+        "J": "⁠",
+        "p": "◦",
+        "P": "◦",
+        "l": "⁃",
+        "L": "⁃",
+        "%": "‱",
+        "y": "‌",
+        "Y": "‍",
+        "@": "‎",
+        "#": "‏",
+        "H": "⸺",
+        "1": "⸘",
+        "8": "‴",
+        "9": "⁀"
       }
     },
     {
       "id": "greek",
-      "name": "Greek letters",
+      "name": "Alphabet grec",
+      "standalone": "µ",
+      "display": "µ",
       "compositions": {
+        " ": "µ",
         "a": "α",
         "A": "Α",
         "b": "β",
@@ -1560,21 +2255,27 @@
         "7": "Ώ",
         "_": "ϊ",
         "8": "Ϊ",
-        "ç": "ϋ",
-        "9": "Ϋ",
-        ")": "ΰ",
-        "à": "ΐ",
+        "ç": "ς",
+        ")": "ΐ",
+        "à": "ϋ",
         "<": "ς",
-        ";": ";",
         ".": "·",
         "µ": "µ",
-        " ": "µ"
+        "0": "Ϋ",
+        "%": "ΰ",
+        "v": "ϕ",
+        "V": "ϵ",
+        "j": "ϑ",
+        "J": "ϖ"
       }
     },
     {
       "id": "cyrillic",
-      "name": "Cyrillic letters",
+      "name": "Alphabet cyrillique",
+      "standalone": "Я",
+      "display": "Я",
       "compositions": {
+        " ": "Я",
         "a": "а",
         "A": "А",
         "b": "б",
@@ -1671,16 +2372,18 @@
         "[": "ќ",
         "´": "ћ",
         "`": "Ћ",
-        "µ": "Ђ",
         "^": "џ",
         "¨": "Џ",
-        " ": " "
+        "|": "Ђ"
       }
     },
     {
       "id": "cyrillic-ext",
-      "name": "Extended Cyrillic letters (Kazakh, Mongolian, Tatar, Bashkir, Tajik…)",
+      "name": "Cyrillique étendu",
+      "standalone": "ө",
+      "display": "ө",
       "compositions": {
+        " ": "ө",
         "u": "ү",
         "U": "Ү",
         "o": "ө",
@@ -1739,312 +2442,595 @@
         "R": "Ӷ",
         "p": "ԥ",
         "P": "Ԥ",
-        "b": "ѣ",
-        "B": "Ѣ",
-        "f": "ѳ",
-        "F": "Ѳ",
-        "à": "ѡ",
-        "0": "Ѡ",
-        "v": "ѵ",
-        "V": "Ѵ",
-        "<": "ѷ",
-        ">": "Ѷ",
-        "-": "ѫ",
-        "6": "Ѫ",
-        "&": "ԕ",
-        "1": "Ԕ",
-        "'": "ԗ",
-        "4": "Ԗ",
-        "=": "ԙ",
-        "+": "Ԙ",
-        "$": "ҧ",
-        "£": "Ҧ",
         ",": "ӊ",
         "?": "Ӊ",
-        " ": " "
+        "f": "ӑ",
+        "F": "Ӑ",
+        "v": "ӗ",
+        "V": "Ӗ",
+        "b": "ӳ",
+        "B": "Ӳ",
+        "@": "ӓ",
+        "#": "Ӓ",
+        "&": "ӧ",
+        "1": "Ӧ",
+        "'": "ӱ",
+        "4": "Ӱ",
+        "-": "ӂ",
+        "6": "Ӂ",
+        "à": "ӣ",
+        "0": "Ӣ",
+        ")": "ӯ",
+        "%": "Ӯ",
+        "=": "ӥ",
+        "+": "Ӥ",
+        "$": "ӝ",
+        "£": "Ӝ",
+        ".": "ӟ",
+        ";": "Ӟ",
+        ":": "ӵ",
+        "/": "Ӵ",
+        "<": "ӹ",
+        ">": "Ӹ"
       }
     },
     {
-      "id": "misc-symbols",
-      "name": "Miscellaneous symbols",
+      "id": "viet-circ-acute",
+      "name": "Vietnamien rapide (60/60) — circonflexe puis aigu",
+      "standalone": " ",
+      "display": "ấ",
       "compositions": {
-        "a": "✈",
-        "A": "✈",
-        "c": "©",
-        "C": "®",
-        "d": "→",
-        "D": "▶",
-        "e": "★",
-        "E": "★",
-        "f": "↔",
-        "F": "↔",
-        "h": "♂",
-        "H": "♀",
-        "i": "ℹ",
-        "I": "☞",
-        "j": "™",
-        "J": "℠",
-        "k": "☠",
-        "K": "☠",
-        "l": "♥",
-        "L": "♥",
-        "m": "✉",
-        "M": "✉",
-        "n": "♪",
-        "N": "♫",
-        "p": "☮",
-        "P": "℗",
-        "q": "←",
-        "Q": "◀",
-        "r": "♻",
-        "R": "♻",
-        "s": "↓",
-        "S": "▼",
-        "t": "☎",
-        "T": "☎",
-        "v": "✅",
-        "V": "✅",
-        "w": "↗",
-        "W": "↗",
-        "x": "❌",
-        "X": "❌",
-        "y": "⚡",
-        "Y": "⚡",
-        "z": "↑",
-        "Z": "▲",
+        " ": " ",
+        "a": "ấ",
+        "A": "Ấ",
+        "q": "ầ",
+        "Q": "Ầ",
+        "w": "ẩ",
+        "W": "Ẩ",
+        "z": "ẫ",
+        "Z": "Ẫ",
+        "s": "ậ",
+        "S": "Ậ",
+        "e": "ế",
+        "E": "Ế",
+        "d": "ề",
+        "D": "Ề",
+        "c": "ể",
+        "C": "Ể",
+        "r": "ễ",
+        "R": "Ễ",
+        "f": "ệ",
+        "F": "Ệ",
+        "t": "ắ",
+        "T": "Ắ",
+        "g": "ằ",
+        "G": "Ằ",
+        "b": "ẳ",
+        "B": "Ẳ",
+        "v": "ẵ",
+        "V": "Ẵ",
+        "x": "ặ",
+        "X": "Ặ",
+        "u": "ứ",
+        "U": "Ứ",
+        "j": "ừ",
+        "J": "Ừ",
+        "n": "ử",
+        "N": "Ử",
+        "y": "ữ",
+        "Y": "Ữ",
+        "h": "ự",
+        "H": "Ự",
+        "o": "ố",
+        "O": "Ố",
+        "l": "ồ",
+        "L": "Ồ",
+        ":": "ổ",
+        "/": "Ổ",
+        "i": "ỗ",
+        "I": "Ỗ",
+        "k": "ộ",
+        "K": "Ộ",
+        "p": "ớ",
+        "P": "Ớ",
+        "m": "ờ",
+        "M": "Ờ",
+        ",": "ở",
+        "?": "Ở",
+        ";": "ỡ",
+        ".": "Ỡ",
+        "$": "ợ",
+        "£": "Ợ"
+      },
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ấ"
+        }
+      }
+    },
+    {
+      "id": "pinyin-umlaut-macron",
+      "name": "Pinyin/Livonien tréma + macron",
+      "standalone": " ",
+      "display": "ǖ",
+      "compositions": {
+        " ": " ",
+        "u": "ǖ",
+        "U": "Ǖ",
+        "a": "ǟ",
+        "A": "Ǟ",
+        "o": "ȫ",
+        "O": "Ȫ"
+      },
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ǖ"
+        }
+      }
+    },
+    {
+      "id": "bestof-acute-circ",
+      "name": "Best-Of symboles FR sans AltGr — aigu puis circonflexe",
+      "standalone": " ",
+      "display": "★",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "★"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ấ",
+        "A": "Ấ",
+        "e": "ế",
+        "E": "Ế",
+        "o": "ố",
+        "O": "Ố",
+        "-": "—",
+        "_": "‑",
+        "(": "“",
+        ")": "”",
+        "%": "‰",
+        "T": "†",
+        "B": "•",
         "&": "¼",
-        "1": "¼",
         "é": "½",
-        "2": "½",
         "\"": "¾",
-        "3": "¾",
-        "'": "⅓",
-        "4": "⅓",
-        "(": "⅔",
-        "5": "⅔",
-        "-": "☼",
-        "6": "☼",
-        "è": "☽",
-        "7": "☽",
-        "_": "☁",
-        "8": "☁",
-        "ç": "☔",
-        "9": "☔",
-        "à": "❄",
-        "0": "❄",
-        "@": "№",
-        "#": "№",
-        ")": "☺",
-        "%": "☹",
-        "|": "¦",
-        "<": "↘",
-        ">": "↘",
-        "!": "⚠",
-        " ": "→"
-      }
-    },
-    {
-      "id": "scientific",
-      "name": "Scientific & Mathematical symbols",
-      "compositions": {
-        "a": "∠",
-        "A": "∀",
-        "c": "⊂",
-        "C": "ℂ",
-        "d": "∂",
-        "D": "∆",
-        "e": "∈",
-        "E": "∃",
-        "g": "⇐",
-        "G": "⇐",
-        "h": "⇓",
-        "H": "⇓",
-        "i": "∫",
-        "I": "∫",
-        "j": "⇒",
-        "J": "⇒",
-        "k": "⇔",
-        "K": "⇔",
-        "l": "ℓ",
-        "L": "ℓ",
-        "m": "≡",
-        "M": "≡",
-        "n": "∇",
-        "N": "ℕ",
-        "p": "∏",
-        "P": "∏",
-        "Q": "ℚ",
-        "R": "ℝ",
-        "s": "∑",
-        "S": "∑",
-        "t": "∥",
-        "T": "⊥",
-        "u": "∪",
-        "U": "∩",
-        "v": "√",
-        "V": "∛",
+        "c": "©",
+        "r": "®",
+        "t": "™",
+        "v": "✓",
+        "V": "✗",
+        "l": "♥",
+        "L": "♡",
+        "p": "●",
+        "P": "○",
+        "u": "■",
+        "U": "□",
+        "f": "★",
+        "F": "☆",
+        "k": "♦",
+        "K": "♢",
+        "I": "☞",
+        "z": "↑",
+        "q": "←",
+        "s": "↓",
+        "d": "→",
+        "Z": "↕",
+        "Q": "⇐",
+        "S": "⇔",
+        "D": "⇒",
+        "w": "↔",
+        "W": "↘",
         "x": "×",
-        "X": "×",
-        "y": "⇑",
-        "Y": "⇑",
-        "Z": "ℤ",
+        "X": "÷",
+        "=": "±",
+        "+": "≈",
+        "n": "≠",
+        "N": "−",
+        "i": "∞",
+        "R": "√",
         "<": "≤",
         ">": "≥",
-        "=": "≠",
-        "+": "±",
-        "-": "−",
-        "*": "×",
-        "€": "∉",
-        "[": "⊆",
-        "]": "⊇",
-        ":": "≔",
-        "/": "÷",
-        "°": "∘",
-        ".": "∙",
-        "$": "⊗",
-        "£": "⊕",
-        "^": "∧",
-        "¨": "∨",
-        "_": "∝",
-        "8": "∞",
-        "à": "∅",
-        "0": "∅",
-        "~": "≈",
-        "%": "‰",
-        "|": "ℏ",
-        "@": "¬",
-        " ": "±"
-      }
-    },
-    {
-      "id": "currencies",
-      "name": "Currency symbols",
-      "compositions": {
-        "a": "₳",
-        "A": "₳",
+        "$": "¤",
+        "£": "¢",
+        "y": "¥",
         "b": "₿",
-        "B": "฿",
-        "c": "¢",
-        "C": "₡",
-        "d": "₫",
-        "D": "₯",
-        "e": "₠",
-        "E": "₠",
-        "f": "ƒ",
-        "F": "₣",
-        "g": "₾",
-        "G": "₲",
-        "i": "₹",
-        "I": "₹",
-        "k": "⃀",
-        "K": "₭",
-        "l": "₺",
-        "L": "₺",
-        "m": "₥",
-        "M": "₼",
-        "n": "₦",
-        "N": "₦",
-        "p": "₱",
-        "P": "₧",
-        "r": "₽",
-        "R": "៛",
-        "s": "₪",
-        "S": "₪",
-        "t": "₸",
-        "T": "₮",
-        "u": "₴",
-        "U": "₴",
-        "w": "₩",
-        "W": "₩",
-        "z": "₢",
-        "Z": "₢",
-        "ç": "₵",
-        "£": "₤",
-        " ": "¤"
+        "m": "μ",
+        "M": "Ω"
       }
     },
     {
-      "id": "punctuation",
-      "name": "Punctuation variants",
+      "id": "viet-circ-grave",
+      "name": "Vietnamien circonflexe + grave",
+      "standalone": " ",
+      "display": "ầ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ầ"
+        }
+      },
       "compositions": {
-        "a": "ª",
-        "A": "ª",
-        "o": "º",
-        "O": "º",
-        "<": "‹",
-        ">": "›",
-        "w": "„",
-        "W": "„",
-        "x": "‟",
-        "X": "‟",
-        "c": "‘",
-        "C": "‘",
-        "v": "’",
-        "V": "’",
-        "b": "‚",
-        "B": "‚",
-        "n": "‛",
-        "N": "‛",
-        "!": "‽",
-        "?": "⸮",
-        "\"": "″",
-        "é": "′",
-        "'": "ʼ",
-        "(": "ʻ",
-        "-": "‐",
-        "_": "␣",
-        "*": "⁂",
-        ".": "…",
-        "|": "‖",
-        ")": "‿",
-        "6": "­",
-        "^": "‸",
-        ":": "•",
-        "/": "‣",
-        "q": "¶",
-        "Q": "¶",
-        "r": "※",
-        "R": "※",
-        "t": "†",
-        "T": "‡",
-        " ": "§",
-        "s": "ꞌ",
-        "S": "Ꞌ",
-        "4": "ʾ",
-        "5": "ʿ",
-        "u": " ",
-        "U": " ",
-        "f": " ",
-        "F": " ",
-        "d": " ",
-        "D": " ",
-        "m": " ",
-        "M": " ",
-        "à": " ",
-        "0": " ",
-        "z": "​",
-        "Z": "​"
-      }
-    }
-  ],
-  "conformance": [
-    {
-      "reference": "ISO/IEC 9995-1:2026",
-      "scope": "Key reference grid used for canonical key identifiers.",
-      "notes": "Key reference grid unchanged since the 2009 edition; the 2026 text was not read when this claim was updated (2026-09-03). ISO/IEC 9995-1:2026 (4th edition, 2026-01-16) cancels and replaces ISO/IEC 9995-1:2009."
-    }
-  ],
-  "exports": [
-    {
-      "target": "ldml-keyboard-3",
-      "id": "ldml",
-      "options": {
-        "conformsTo": 45
+        " ": " ",
+        "a": "ầ",
+        "A": "Ầ",
+        "e": "ề",
+        "E": "Ề",
+        "o": "ồ",
+        "O": "Ồ"
       }
     },
     {
-      "target": "web-tester",
-      "id": "web"
+      "id": "viet-circ-hook",
+      "name": "Vietnamien circonflexe + crochet",
+      "standalone": " ",
+      "display": "ẩ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ẩ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ẩ",
+        "A": "Ẩ",
+        "e": "ể",
+        "E": "Ể",
+        "o": "ổ",
+        "O": "Ổ"
+      }
+    },
+    {
+      "id": "viet-circ-tilde",
+      "name": "Vietnamien circonflexe + tilde",
+      "standalone": " ",
+      "display": "ẫ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ẫ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ẫ",
+        "A": "Ẫ",
+        "e": "ễ",
+        "E": "Ễ",
+        "o": "ỗ",
+        "O": "Ỗ"
+      }
+    },
+    {
+      "id": "viet-circ-dot-below",
+      "name": "Vietnamien/Venda circonflexe + point souscrit",
+      "standalone": " ",
+      "display": "ậ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ậ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ậ",
+        "A": "Ậ",
+        "e": "ệ",
+        "E": "Ệ",
+        "o": "ộ",
+        "O": "Ộ",
+        "d": "ḓ",
+        "D": "Ḓ",
+        "l": "ḽ",
+        "L": "Ḽ",
+        "n": "ṋ",
+        "N": "Ṋ",
+        "t": "ṱ",
+        "T": "Ṱ"
+      }
+    },
+    {
+      "id": "viet-breve-acute",
+      "name": "Vietnamien brève + aigu",
+      "standalone": " ",
+      "display": "ắ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ắ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ắ",
+        "A": "Ắ"
+      }
+    },
+    {
+      "id": "viet-breve-grave",
+      "name": "Vietnamien brève + grave",
+      "standalone": " ",
+      "display": "ằ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ằ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ằ",
+        "A": "Ằ"
+      }
+    },
+    {
+      "id": "viet-breve-hook",
+      "name": "Vietnamien brève + crochet",
+      "standalone": " ",
+      "display": "ẳ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ẳ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ẳ",
+        "A": "Ẳ"
+      }
+    },
+    {
+      "id": "viet-breve-tilde",
+      "name": "Vietnamien brève + tilde",
+      "standalone": " ",
+      "display": "ẵ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ẵ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ẵ",
+        "A": "Ẵ"
+      }
+    },
+    {
+      "id": "viet-breve-dot-below",
+      "name": "Vietnamien brève + point souscrit",
+      "standalone": " ",
+      "display": "ặ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ặ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ặ",
+        "A": "Ặ"
+      }
+    },
+    {
+      "id": "viet-horn-acute",
+      "name": "Vietnamien corne + aigu",
+      "standalone": " ",
+      "display": "ớ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ớ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "o": "ớ",
+        "O": "Ớ",
+        "u": "ứ",
+        "U": "Ứ"
+      }
+    },
+    {
+      "id": "viet-horn-grave",
+      "name": "Vietnamien corne + grave",
+      "standalone": " ",
+      "display": "ờ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ờ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "o": "ờ",
+        "O": "Ờ",
+        "u": "ừ",
+        "U": "Ừ"
+      }
+    },
+    {
+      "id": "viet-horn-hook",
+      "name": "Vietnamien corne + crochet",
+      "standalone": " ",
+      "display": "ở",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ở"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "o": "ở",
+        "O": "Ở",
+        "u": "ử",
+        "U": "Ử"
+      }
+    },
+    {
+      "id": "viet-horn-tilde",
+      "name": "Vietnamien corne + tilde",
+      "standalone": " ",
+      "display": "ỡ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ỡ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "o": "ỡ",
+        "O": "Ỡ",
+        "u": "ữ",
+        "U": "Ữ"
+      }
+    },
+    {
+      "id": "viet-horn-dot-below",
+      "name": "Vietnamien corne + point souscrit",
+      "standalone": " ",
+      "display": "ợ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ợ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "o": "ợ",
+        "O": "Ợ",
+        "u": "ự",
+        "U": "Ự"
+      }
+    },
+    {
+      "id": "pinyin-umlaut-acute",
+      "name": "Pinyin/Grec tréma + aigu",
+      "standalone": " ",
+      "display": "ǘ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ǘ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "u": "ǘ",
+        "U": "Ǘ",
+        "i": "ḯ",
+        "I": "Ḯ"
+      }
+    },
+    {
+      "id": "pinyin-umlaut-caron",
+      "name": "Pinyin tréma + caron",
+      "standalone": " ",
+      "display": "ǚ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ǚ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "u": "ǚ",
+        "U": "Ǚ"
+      }
+    },
+    {
+      "id": "pinyin-umlaut-grave",
+      "name": "Pinyin tréma + grave",
+      "standalone": " ",
+      "display": "ǜ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ǜ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "u": "ǜ",
+        "U": "Ǜ"
+      }
+    },
+    {
+      "id": "chain-tilde-acute",
+      "name": "Tilde + aigu (tonal nasal)",
+      "standalone": " ",
+      "display": "ṍ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ṍ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "o": "ṍ",
+        "O": "Ṍ",
+        "u": "ṹ",
+        "U": "Ṹ"
+      }
+    },
+    {
+      "id": "chain-dot-below-macron",
+      "name": "Point souscrit + macron (sanskrit IAST)",
+      "standalone": " ",
+      "display": "ṝ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ṝ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "l": "ḹ",
+        "L": "Ḹ",
+        "r": "ṝ",
+        "R": "Ṝ"
+      }
+    },
+    {
+      "id": "chain-ring-acute",
+      "name": "Rond en chef + aigu (danois)",
+      "standalone": " ",
+      "display": "ǻ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ǻ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "a": "ǻ",
+        "A": "Ǻ"
+      }
+    },
+    {
+      "id": "chain-ogonek-macron",
+      "name": "Ogonek + macron (norrois / navajo)",
+      "standalone": " ",
+      "display": "ǭ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ǭ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "o": "ǭ",
+        "O": "Ǭ"
+      }
+    },
+    {
+      "id": "chain-tilde-macron",
+      "name": "Tilde + macron (livonien)",
+      "standalone": " ",
+      "display": "ȭ",
+      "extensions": {
+        "EXT_azgWindows": {
+          "marker": "ȭ"
+        }
+      },
+      "compositions": {
+        " ": " ",
+        "o": "ȭ",
+        "O": "Ȭ"
+      }
     }
   ],
   "metadata": {
@@ -2108,7 +3094,7 @@
     "OKLM_siteView": {
       "_lisezmoi": "Ce que la vue data/AZERTY Global.json porte et que le coeur OKLM 0.1 ne modelise pas : prose editoriale, groupement en rangees, correspondance materielle (scancode, code virtuel) et exemples des touches mortes. Le reste de la vue est genere depuis le coeur du manifeste.",
       "tete": {
-        "release_date": "2026-09-25",
+        "release_date": "2026-12-08",
         "author": "Antoine OLIVIER",
         "website": "https://azerty.global",
         "license": {
@@ -2142,8 +3128,8 @@
           "physical_keys": 49,
           "direct_characters": 131,
           "dead_keys_count": 30,
-          "dead_key_combinations": 1119,
-          "total_unique_characters": 1100,
+          "dead_key_combinations": 1602,
+          "total_unique_characters": 1392,
           "supported_languages": "300+ languages (324 fully typable, measured against CLDR), in Latin, Greek and Cyrillic scripts, modern orthographies"
         },
         "keyboard_type": {
@@ -2995,9 +3981,6 @@
         "stroke": {
           "example": "o → ø"
         },
-        "horizontal-stroke": {
-          "example": "d → đ"
-        },
         "macron": {
           "example": "a → ā"
         },
@@ -3036,6 +4019,84 @@
         },
         "punctuation": {
           "example": "q → ¶"
+        },
+        "sup-sub": {
+          "example": "A → ᵃ, a → ₐ"
+        },
+        "viet-circ-acute": {
+          "example": "a → ấ"
+        },
+        "pinyin-umlaut-macron": {
+          "example": "u → ǖ"
+        },
+        "bestof-acute-circ": {
+          "example": "a → ấ"
+        },
+        "viet-circ-grave": {
+          "example": "a → ầ"
+        },
+        "viet-circ-hook": {
+          "example": "a → ẩ"
+        },
+        "viet-circ-tilde": {
+          "example": "a → ẫ"
+        },
+        "viet-circ-dot-below": {
+          "example": "a → ậ"
+        },
+        "viet-breve-acute": {
+          "example": "a → ắ"
+        },
+        "viet-breve-grave": {
+          "example": "a → ằ"
+        },
+        "viet-breve-hook": {
+          "example": "a → ẳ"
+        },
+        "viet-breve-tilde": {
+          "example": "a → ẵ"
+        },
+        "viet-breve-dot-below": {
+          "example": "a → ặ"
+        },
+        "viet-horn-acute": {
+          "example": "o → ớ"
+        },
+        "viet-horn-grave": {
+          "example": "o → ờ"
+        },
+        "viet-horn-hook": {
+          "example": "o → ở"
+        },
+        "viet-horn-tilde": {
+          "example": "o → ỡ"
+        },
+        "viet-horn-dot-below": {
+          "example": "o → ợ"
+        },
+        "pinyin-umlaut-acute": {
+          "example": "u → ǘ"
+        },
+        "pinyin-umlaut-caron": {
+          "example": "u → ǚ"
+        },
+        "pinyin-umlaut-grave": {
+          "example": "u → ǜ"
+        },
+        "chain-tilde-acute": {
+          "example": "o → ṍ"
+        },
+        "chain-dot-below-macron": {
+          "example": "l → ḹ"
+        },
+        "chain-ring-acute": {
+          "example": "a → ǻ"
+        },
+        "chain-ogonek-macron": {
+          "example": "o → ǭ"
+        },
+        "chain-tilde-macron": {
+          "example": "o → ȭ"
         }
       }
     }
