@@ -394,6 +394,11 @@ function buildDirectAndActivationMethods(finalData) {
             if (!symbolActivationMethods.has(symbol)) symbolActivationMethods.set(symbol, []);
             symbolActivationMethods.get(symbol).push({ type: 'direct', key: code, layer });
           }
+          const standalone = finalData.dead_keys?.[value]?.table?.[' '];
+          if (standalone && standalone !== symbol) {
+            if (!symbolActivationMethods.has(standalone)) symbolActivationMethods.set(standalone, []);
+            symbolActivationMethods.get(standalone).push({ type: 'direct', key: code, layer });
+          }
         } else {
           addMethod(directMethods, value, { type: 'direct', key: code, layer });
         }
@@ -496,10 +501,9 @@ function buildCharacterIndex(finalData, existingIndex) {
 
   for (const [dkName, table] of Object.entries(deadkeys)) {
     const activation = activationMethods.get(dkName) || [];
-    if (activation.length > 0) {
-      const colonName = `dk:${dkName.slice(3)}`;
-      allMethods.set(colonName, activation);
-    }
+    if (activation.length === 0) continue;
+    const colonName = `dk:${dkName.slice(3)}`;
+    allMethods.set(colonName, activation);
 
     for (const [trigger, result] of Object.entries(table)) {
       if (!isSingleCharacter(result)) continue;
@@ -507,6 +511,7 @@ function buildCharacterIndex(finalData, existingIndex) {
         ...((directMethods.get(trigger) && [...directMethods.get(trigger).values()]) || []),
         ...(symbolActivationMethods.get(trigger) || [])
       ];
+      if (triggerMethods.length === 0) continue;
       if (!allMethods.has(result)) allMethods.set(result, []);
       for (const method of triggerMethods) {
         allMethods.get(result).push({

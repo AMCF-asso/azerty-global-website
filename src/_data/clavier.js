@@ -809,16 +809,28 @@ function tablesMortes(disposition, langue) {
     for (const [lettre, resultat] of Object.entries(table)) {
       if (!inverse.has(resultat)) inverse.set(resultat, lettre);
     }
-    const exemples = (EXEMPLES_MORTES[cle] || '').split(' ').filter(Boolean).map((resultat) => {
-      const lettre = inverse.get(resultat);
-      if (lettre === undefined) {
-        throw new Error(
-          `Infobulle : l’exemple « ${resultat} » de ${cle} ne sort pas de sa table ` +
-            '(data/AZERTY Global.json). Corriger EXEMPLES_MORTES dans src/_data/clavier.js.'
-        );
+    let exemples;
+    if (EXEMPLES_MORTES[cle]) {
+      exemples = EXEMPLES_MORTES[cle].split(' ').filter(Boolean).map((resultat) => {
+        const lettre = inverse.get(resultat);
+        if (lettre === undefined) {
+          throw new Error(
+            `Infobulle : l’exemple « ${resultat} » de ${cle} ne sort pas de sa table ` +
+              '(data/AZERTY Global.json). Corriger EXEMPLES_MORTES dans src/_data/clavier.js.'
+          );
+        }
+        return { lettre, resultat, affichage: affichable(resultat) };
+      });
+    } else {
+      exemples = [];
+      for (const [lettre, resultat] of Object.entries(table)) {
+        if (lettre === ' ') continue;
+        try {
+          exemples.push({ lettre, resultat, affichage: affichable(resultat) });
+          if (exemples.length >= 2) break;
+        } catch (_) {}
       }
-      return { lettre, resultat, affichage: affichable(resultat) };
-    });
+    }
     tables[cle] = {
       nom: libelleDe(cle, langue),
       gravure: GRAVURES_MORTES[cle] || DEAD_KEY_SYMBOLS[cle] || '◌',
