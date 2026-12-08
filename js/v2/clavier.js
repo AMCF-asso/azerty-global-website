@@ -874,7 +874,7 @@
     if (limite && !survol && lignes.length < totalAvant && avaitMortes) {
       var pied = element("p", "clavier-bulle__guide");
       var lien = element("a", null, EN ? "See dead keys in the guide →" : "Voir aussi les touches mortes dans le guide →");
-      lien.href = EN ? "/en/guide#clavier" : "/guide#clavier";
+      lien.href = EN ? "/en/guide#touches-mortes" : "/guide#touches-mortes";
       pied.appendChild(lien);
       bulle.appendChild(pied);
     }
