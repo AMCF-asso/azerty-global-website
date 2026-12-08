@@ -814,6 +814,8 @@
       if ((couche === "base" || couche === "maj") && touche.getAttribute("data-lettre") === "1") return;
       lignes.push({ couche: couche, g: g });
     });
+    var totalAvant = lignes.length;
+    var avaitMortes = lignes.some(function (l) { return l.g.getAttribute("data-morte") === "1"; });
     if (limite) lignes = limiterLignes(lignes, limite);
 
     lignes.forEach(function (entree) {
@@ -869,6 +871,13 @@
       liste.appendChild(ligne);
     });
     bulle.appendChild(liste);
+    if (limite && !survol && lignes.length < totalAvant && avaitMortes) {
+      var pied = element("p", "clavier-bulle__guide");
+      var lien = element("a", null, EN ? "See dead keys in the guide →" : "Voir aussi les touches mortes dans le guide →");
+      lien.href = EN ? "/en/guide#clavier" : "/guide#clavier";
+      pied.appendChild(lien);
+      bulle.appendChild(pied);
+    }
   }
 
   var bulle = null;

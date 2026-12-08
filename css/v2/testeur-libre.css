@@ -10,10 +10,10 @@
    !important}` garde le dernier mot sur `hidden`. */
 
 #testeur [data-montage="libre"] {
-  --tl-haut:calc(var(--tc-haut) - var(--tc-titre) - var(--tc-barre) - var(--tc-zone-haut) - var(--tc-zone-bas));
+  --tl-haut:calc(var(--tc-haut) - var(--tc-titre) - var(--tc-stand) - var(--tc-barre) - var(--tc-zone-haut) - var(--tc-zone-bas));
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
-  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
   align-items:center;
   column-gap:var(--e-5);
   row-gap:var(--tc-indice-bas);
@@ -28,7 +28,7 @@
    (DESIGN.md), 24 px d'écart. */
 .tl__niveaux { grid-column:2; display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:var(--e-1) var(--e-3); font-size:var(--t-petit); }
 .tl__niveaux-label { color:var(--texte-2); font-size:var(--t-petit); line-height:1.5; }
-.tl__bascules { display:flex; gap:var(--e-5); }
+.tl__bascules { display:flex; gap:var(--e-3); }
 .tl__bascule { min-height:2.75rem; padding:var(--e-1) var(--e-4); font:inherit; font-size:var(--t-petit); line-height:1.3; color:var(--encre); background:var(--surface); border:1px solid var(--texte-2); border-radius:var(--rayon-controle); cursor:pointer; }
 .tl__bascule:hover { border-color:var(--action); color:var(--action); }
 .tl__bascule[aria-pressed="true"],
@@ -62,6 +62,14 @@
 /* Vide, le grand caractère ne tient plus la hauteur de ligne : l'indice et le
    message de touche morte restent à la même hauteur, centrés dans la ligne. */
 .tl__car:empty { display:none; }
+.tl__miroir { grid-column:1 / -1; margin:0; padding:var(--e-1) var(--e-3); border:1px solid var(--bordure); border-radius:var(--rayon-controle); background:var(--papier); font-size:var(--t-petit); color:var(--texte-2); line-height:1.35; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.tl__miroir-label { font-weight:600; }
+.tl__miroir-texte { font-family:var(--police-mono); }
+.tl__miroir-texte [data-diff="ecart"], .tl__miroir-texte [data-diff="vide"] { padding:0 3px; border-radius:3px; background:color-mix(in srgb, var(--erreur) 14%, var(--surface)); color:var(--erreur); font-weight:700; }
+
+@media (min-width:1280px) and (max-height:700px) {
+  .tl__bascule { min-height:2.25rem; padding:2px var(--e-3); }
+}
 
 /* Contrastes forcés : le fond plein disparaît, l'état enfoncé reprend les
    couleurs de sélection du système. */

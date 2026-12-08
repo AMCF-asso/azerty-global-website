@@ -56,10 +56,13 @@
   var ligneGeste = null;   /* le paragraphe de la ligne de geste */
   var moteur = null;
   var morte = null;      /* identifiant de la touche morte en attente, ou null */
+  var morteTrad = null;
   var zone = null;         /* la zone de texte, construite à la première entrée */
   var car = null;          /* le caractère de la ligne de geste */
   var geste = null;        /* le geste, après le caractère */
   var absent = null;       /* « Aucun caractère sur la touche… » */
+  var miroir = null;       /* aperçu en direct de ce que Windows aurait écrit */
+  var historiqueTrad = [];
   var boutons = {};
 
   function creer(balise, classe, texte) {
@@ -96,13 +99,22 @@
     libelle.id = 'tl-niveaux-label';
     niveaux.appendChild(libelle);
     var liste = creer('div', 'tl__bascules');
-    [['maj', 'Maj'], ['altgr', 'AltGr'], ['verrmaj', 'Verr. Maj.']].forEach(function (definition) {
+    var nomAltgr = moteur && moteur.mac ? 'Option' : 'AltGr';
+    [['maj', 'Maj'], ['altgr', nomAltgr], ['verrmaj', 'Verr. Maj.']].forEach(function (definition) {
       var bouton = creer('button', 'tl__bascule', definition[1]);
       bouton.type = 'button';
       bouton.setAttribute('aria-pressed', 'false');
       boutons[definition[0]] = bouton;
       liste.appendChild(bouton);
     });
+    if (typeof Testeur.profilComplet === 'function') {
+      var boutonComplet = creer('button', 'tl__bascule tl__bascule--carte', 'Tout');
+      boutonComplet.type = 'button';
+      boutonComplet.dataset.carteComplete = 'true';
+      boutonComplet.setAttribute('aria-label', 'Afficher toute la carte des caractères');
+      boutonComplet.setAttribute('aria-pressed', Testeur.profilComplet() ? 'true' : 'false');
+      liste.appendChild(boutonComplet);
+    }
     niveaux.appendChild(liste);
 
     /* La zone de texte : deux lignes, pleine largeur, nommée par le titre. */
@@ -133,9 +145,16 @@
     pied.appendChild(retour);
     pied.appendChild(effacer);
 
+    var barreMiroir = creer('p', 'tl__miroir');
+    barreMiroir.hidden = true;
+    barreMiroir.appendChild(creer('span', 'tl__miroir-label', 'Sur AZERTY Windows : '));
+    miroir = creer('span', 'tl__miroir-texte');
+    barreMiroir.appendChild(miroir);
+
     montage.appendChild(niveaux);
     montage.appendChild(zone);
     montage.appendChild(pied);
+    montage.appendChild(barreMiroir);
 
     /* Un clic sur un bouton ne lui prend pas le focus : la frappe suivante va à
        la zone, et Espace ne bascule pas le bouton. Au clavier, le focus reste
@@ -146,8 +165,13 @@
     niveaux.addEventListener('click', function (evenement) {
       var bouton = evenement.target.closest('button');
       if (!bouton) return;
-      bouton.setAttribute('aria-pressed', bouton.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-      appliquerBascule();
+      var actif = bouton.getAttribute('aria-pressed') === 'true';
+      bouton.setAttribute('aria-pressed', actif ? 'false' : 'true');
+      if (bouton.dataset.carteComplete) {
+        Testeur.profilComplet(!actif);
+      } else {
+        appliquerBascule();
+      }
       if (evenement.detail > 0) zone.focus({ preventScroll: true });
     });
     effacer.addEventListener('click', vider);
@@ -182,10 +206,30 @@
     if (!info || !info.evenement.repeat) Testeur.annoncer(TEXTE_MORTE);
   }
 
+  function majMiroir() {
+    if (!miroir) return;
+    var parent = miroir.parentNode;
+    var aDesEcarts = historiqueTrad.some(function (x) { return !x.identique; });
+    if (!historiqueTrad.length || !aDesEcarts) {
+      parent.hidden = true;
+      miroir.textContent = '';
+      return;
+    }
+    parent.hidden = false;
+    miroir.replaceChildren();
+    historiqueTrad.slice(-36).forEach(function (item) {
+      var s = document.createElement('span');
+      s.dataset.diff = item.identique ? 'meme' : (item.vide ? 'vide' : 'ecart');
+      s.textContent = item.texte;
+      miroir.appendChild(s);
+    });
+  }
+
   /* Échap ou un clic : la touche morte en attente s'en va, son message aussi. */
   function annulerMorte() {
     if (!morte) return;
     morte = null;
+    morteTrad = null;
     viderGeste();
   }
 
@@ -197,6 +241,9 @@
     try { fait = document.execCommand('delete'); } catch (erreur) { fait = false; }
     if (!fait || zone.value !== '') zone.value = '';
     morte = null;
+    morteTrad = null;
+    historiqueTrad = [];
+    majMiroir();
     viderGeste();
   }
 
@@ -242,7 +289,14 @@
     if (evenement.key === 'Escape') { annulerMorte(); return; }
     if (evenement.metaKey || evenement.isComposing
         || evenement.key === 'Process' || evenement.key === 'Unidentified' || !evenement.code) return;
-    if (NATIVES.test(evenement.key)) return;
+    if (NATIVES.test(evenement.key)) {
+      if (morte) annulerMorte();
+      if (evenement.key === 'Backspace' && historiqueTrad.length) {
+        historiqueTrad.pop();
+        majMiroir();
+      }
+      return;
+    }
     /* AltGr arrive comme Ctrl + Alt : `niveau` le sait déjà (bit 4). Ctrl ou Alt
        seuls sont des raccourcis. */
     if ((evenement.ctrlKey || evenement.altKey) && !(info.niveau & 4)) return;
@@ -268,17 +322,20 @@
     Testeur.eteindre();
 
     if (info.morte) {
-      /* Rien n'est écrit ; une seconde touche morte remplace la première (comme
-         dans le parcours). */
+      /* Rien n'est écrit ; une seconde touche morte remplace la première. */
+      morteTrad = moteur.traduireTraditionnel ? moteur.traduireTraditionnel(info.code, info.niveau) : null;
       poserMorte(caractere, info);
       return;
     }
 
     var ecrit = caractere;
     var compose = false;
+    var tradAvant = null;
     if (morte) {
       var suite = moteur.table.deadkeys[morte] || {};
       morte = null;
+      tradAvant = morteTrad;
+      morteTrad = null;
       if (Object.prototype.hasOwnProperty.call(suite, caractere)) {
         ecrit = suite[caractere];
         compose = true;
@@ -292,6 +349,10 @@
       }
     }
     ecrire(ecrit);
+    if (moteur.comparerTraditionnel) {
+      historiqueTrad.push(moteur.comparerTraditionnel(info.code, info.niveau, ecrit, tradAvant));
+      majMiroir();
+    }
     /* La ligne de geste dit le caractère composé, ou, sans composition, celui
        de la touche. Une répétition écrit et garde la ligne à jour, mais ne la
        ré-annonce pas. */
@@ -303,6 +364,10 @@
     entrer: function (infos) {
       moteur = infos.moteur;
       if (!zone) construire();
+      var boutonComplet = montage.querySelector('[data-carte-complete]');
+      if (boutonComplet && typeof Testeur.profilComplet === 'function') {
+        boutonComplet.setAttribute('aria-pressed', Testeur.profilComplet() ? 'true' : 'false');
+      }
       morte = null;
       montage.dataset.pret = 'true';
       zone.focus({ preventScroll: true });

@@ -12,21 +12,31 @@
    CSP : `style-src 'self'`. Aucun `style=`, aucune balise `<style>`. */
 
 #testeur .tc__vue[data-montage="recherche"]:not([hidden]) {
-  --tr-haut: calc(var(--tc-haut) - var(--tc-titre) - var(--tc-barre) - var(--tc-zone-haut) - var(--tc-zone-bas));
+  --tr-haut: calc(var(--tc-haut) - var(--tc-titre) - var(--tc-stand) - var(--tc-barre) - var(--tc-zone-haut) - var(--tc-zone-bas));
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
   column-gap: var(--e-5);
   height: var(--tr-haut);
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
 }
-.tc__vue[data-montage="recherche"] h2 { grid-column: 1; grid-row: 1; }
+.tc__vue[data-montage="recherche"] h2 { grid-column: 1; grid-row: 1; margin: 0 0 var(--e-2); }
 .tr__champ { grid-column: 1; grid-row: 2; }
 .tr__geste { grid-column: 1; grid-row: 3; align-self: start; }
-.tr__droite { grid-column: 2; grid-row: 1 / span 3; min-height: 0; display: flex; flex-direction: column; }
+.tr__essai { grid-column: 1; grid-row: 4; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); margin-top: var(--e-2); padding: 4px var(--e-3); border: 1px dashed var(--bordure); border-radius: var(--rayon-controle); background: var(--surface); font-size: var(--t-petit); cursor: pointer; }
+.tr__essai:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--action); border-style: solid; }
+.tr__essai[data-etat="en-cours"] { border-color: var(--action); border-style: solid; }
+.tr__essai[data-etat="reussi"] { border-color: var(--succes); border-style: solid; background: color-mix(in srgb, var(--succes) 12%, var(--surface)); }
+.tr__essai[data-etat="faute"] { border-color: var(--erreur); border-style: solid; }
+.tr__essai-label { color: var(--texte-2); font-weight: 600; }
+.tr__essai-cible { font-size: var(--t-h4); font-weight: 700; color: var(--encre); }
+.tr__essai-etat { color: var(--texte-2); }
+.tr__essai[data-etat="reussi"] .tr__essai-etat { color: var(--succes); font-weight: 700; }
+.tr__essai[data-etat="faute"] .tr__essai-etat { color: var(--erreur); font-weight: 600; }
+.tr__droite { grid-column: 2; grid-row: 1 / span 4; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
 .tr__erreur { grid-column: 1 / -1; grid-row: 2; align-self: start; margin: 0; }
-.tr__champ[hidden], .tr__geste[hidden], .tr__droite[hidden], .tr__liste[hidden], .tr__aucun[hidden], .tr__erreur[hidden] { display: none; }
+.tr__champ[hidden], .tr__geste[hidden], .tr__essai[hidden], .tr__droite[hidden], .tr__liste[hidden], .tr__aucun[hidden], .tr__erreur[hidden] { display: none; }
 
 /* Le champ : le `.saisie` du site (44 px, filet --texte-2). */
 .tr__saisie { margin: 0; }
@@ -34,7 +44,7 @@
 /* La ligne de geste : le caractère en grand (la taille de la consigne du
    parcours), le geste en texte courant. Sa place reste réservée quand le champ
    est vide. */
-.tr__geste { margin: var(--e-3) 0 0; min-height: calc(var(--tc-indice-t) * 1.25); font-size: var(--t-corps); line-height: 1.4; color: var(--encre); }
+.tr__geste { margin: var(--e-2) 0 0; min-height: calc(var(--tc-indice-t) * 1.25); font-size: var(--t-corps); line-height: 1.35; color: var(--encre); }
 .tr__car { font-family: var(--police-sans); }
 .tr__car--grand { font-size: var(--tc-indice-t); font-weight: 600; line-height: 1.25; vertical-align: baseline; }
 .tr__car--vide { display: inline-block; width: 1em; height: 1em; box-sizing: border-box; border: 2px dotted currentColor; vertical-align: -0.1em; }
@@ -73,4 +83,49 @@
 
 @media (forced-colors: active) {
   .tr__option[aria-selected="true"], .tr__temps[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+/* Mobile et tactile : recherche en une colonne fluide sous la notice. */
+@media (max-width: 767px) {
+  #testeur .tc__vue[data-montage="recherche"]:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    height: auto;
+    overflow: visible;
+    margin-top: var(--e-6);
+    padding-top: var(--e-5);
+    border-top: 1px solid var(--bordure);
+  }
+  #testeur .tr__geste { margin: 0; min-height: 0; }
+  #testeur .tr__essai { display: none; }
+  #testeur .tr__liste { max-height: 22rem; grid-template-columns: minmax(0, 1fr); }
+}
+#testeur[data-tactile] .tc__vue[data-montage="recherche"]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  height: auto;
+  overflow: visible;
+  margin-top: var(--e-6);
+  padding-top: var(--e-5);
+  border-top: 1px solid var(--bordure);
+}
+#testeur[data-tactile] .tr__geste { margin: 0; min-height: 0; }
+#testeur[data-tactile] .tr__essai { display: none; }
+#testeur[data-tactile] .tr__liste { max-height: 22rem; grid-template-columns: minmax(0, 1fr); }
+@media (hover: none) and (pointer: coarse) {
+  #testeur .tc__vue[data-montage="recherche"]:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    height: auto;
+    overflow: visible;
+    margin-top: var(--e-6);
+    padding-top: var(--e-5);
+    border-top: 1px solid var(--bordure);
+  }
+  #testeur .tr__geste { margin: 0; min-height: 0; }
+  #testeur .tr__essai { display: none; }
+  #testeur .tr__liste { max-height: 22rem; grid-template-columns: minmax(0, 1fr); }
 }

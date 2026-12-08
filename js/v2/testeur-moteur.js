@@ -21,20 +21,29 @@
   'use strict';
 
   /* Les huit niveaux de la table de frappe, dans l'ordre de
-     `tester/keyboard.js` : le rang vaut AltGr×4 + Verr. Maj.×2 + Maj×1. */
-  var couche = ['base', 'maj', 'verrmaj', 'verrmaj', 'altgr', 'majaltgr', 'altgr', 'majaltgr'];
+     `tester/keyboard.js` : le rang vaut AltGr×4 + Verr. Maj.×2 + Maj×1.
+     Rang 3 (Verr. Maj. + Maj) suit la couche `maj` (chiffres, minuscules). */
+  var couche = ['base', 'maj', 'verrmaj', 'maj', 'altgr', 'majaltgr', 'altgr', 'majaltgr'];
   var modificateurs = [
     [], ['Maj'], ['Verr. Maj.'], ['Verr. Maj.', 'Maj'],
     ['AltGr'], ['AltGr', 'Maj'], ['Verr. Maj.', 'AltGr'], ['Verr. Maj.', 'AltGr', 'Maj']
   ];
+  var modificateursMac = [
+    [], ['Maj'], ['Verr. Maj.'], ['Verr. Maj.', 'Maj'],
+    ['Option'], ['Option', 'Maj'], ['Verr. Maj.', 'Option'], ['Verr. Maj.', 'Option', 'Maj']
+  ];
   var noms = { maj: 'Maj', verrmaj: 'Verr. Maj.', altgr: 'AltGr' };
+  var nomsMac = { maj: 'Maj', verrmaj: 'Verr. Maj.', altgr: 'Option' };
 
-  /* Le niveau d'une frappe. `etat` : { altgr, verrmaj, maj, alt, ctrl }, des
-     booléens que la page lit sur l'événement (`getModifierState('AltGraph')`,
-     `getModifierState('CapsLock')`, `shiftKey`, `altKey`, `ctrlKey`).
-     Sous Windows, AltGr arrive comme Ctrl+Alt ; sous macOS, c'est Option. */
+  /* Le niveau d'une frappe. `etat` : { altgr, altRight, verrmaj, maj, alt, ctrl },
+     des booléens que la page lit sur l'événement (`getModifierState('AltGraph')`,
+     `getModifierState('CapsLock')`, `shiftKey`, `altKey`, `ctrlKey`, et suivi
+     de la touche physique `AltRight` pour les claviers QWERTY-US sous Windows
+     et Linux où Alt droit n'envoie ni AltGraph ni Ctrl+Alt).
+     Sous Windows/Linux AZERTY, AltGr arrive comme AltGraph ou Ctrl+Alt ;
+     sous macOS, c'est Option (`altKey`). */
   function niveau(etat, mac) {
-    var altgr = etat.altgr || (mac ? etat.alt : (etat.ctrl && etat.alt));
+    var altgr = etat.altgr || (mac ? etat.alt : (Boolean(etat.altRight) || (etat.ctrl && etat.alt)));
     return (altgr ? 4 : 0)
       + (etat.verrmaj ? 2 : 0)
       + (etat.maj ? 1 : 0);
@@ -103,10 +112,13 @@
     var canonique = options.canonique;
     var traditionnel = options.traditionnel;
     var mac = Boolean(options.mac);
+    var modsPlateforme = mac ? modificateursMac : modificateurs;
+    var nomsPlateforme = mac ? nomsMac : noms;
 
     var parPosition = {};
     var positionTraditionnelle = {};
     var positionParCode = {};
+    var codeParPosition = {};
 
     /* `event.code` → position du dessin : on apparie par la signature des
        quatre niveaux directs, pas par un tableau de correspondance écrit à la
@@ -130,17 +142,81 @@
         [valeurs[0], valeurs[1], valeurs[4], valeurs[5]]
           .map(function (valeur) { return valeur || ''; }).join('|')
       );
-      if (position) positionParCode[code] = position;
+      if (position) {
+        positionParCode[code] = position;
+        if (!codeParPosition[position]) codeParPosition[position] = code;
+      }
     });
+
+    function codeDePosition(position) {
+      return codeParPosition[position] || null;
+    }
+
+    /* Sortie de l'AZERTY traditionnel de Windows pour la même touche physique
+       et le même niveau de modificateurs (0..7). Utilise `data/AZERTY Traditionnel.json`. */
+    var SYMBOLE_MORTE_TRAD = {
+      dk_circumflex: '^',
+      dk_diaeresis: '¨',
+      dk_grave: '`',
+      dk_tilde: '~'
+    };
+    var CHAMPS_TRAD = ['base', 'shift', 'caps', 'caps_shift', 'alt_gr', 'shift_alt_gr', 'alt_gr', 'shift_alt_gr'];
+
+    function traduireTraditionnel(code, rang) {
+      var position = positionParCode[code];
+      var touche = position && positionTraditionnelle[position];
+      if (!touche) return { brut: null, affiche: '', vide: true };
+      var champ = CHAMPS_TRAD[rang] || 'base';
+      var valeur = touche[champ];
+      if (valeur === undefined && (rang === 2 || rang === 3)) {
+        valeur = rang === 2 ? touche.shift : touche.base;
+      }
+      if (valeur === null || valeur === undefined || valeur === '') {
+        return { brut: null, affiche: '∅', vide: true };
+      }
+      if (typeof valeur === 'string' && valeur.indexOf('dk_') === 0) {
+        return { brut: valeur, affiche: SYMBOLE_MORTE_TRAD[valeur] || '^', vide: false, morte: true };
+      }
+      return { brut: valeur, affiche: valeur, vide: false, morte: false };
+    }
+
+    function comparerTraditionnel(code, rang, caractereGlobal, morteTraditionnelle) {
+      var sortie = traduireTraditionnel(code, rang);
+      var texte = sortie.affiche;
+      var vide = sortie.vide;
+      if (morteTraditionnelle) {
+        if (morteTraditionnelle.morte && !sortie.vide && !sortie.morte) {
+          var tableMorte = traditionnel.dead_keys && traditionnel.dead_keys[morteTraditionnelle.brut];
+          var compose = tableMorte && tableMorte.table && tableMorte.table[sortie.brut];
+          texte = compose || (morteTraditionnelle.affiche + sortie.affiche);
+          vide = false;
+        } else if (!morteTraditionnelle.vide) {
+          texte = morteTraditionnelle.affiche + (sortie.vide ? '' : sortie.affiche);
+          vide = false;
+        }
+      }
+      var identique = !vide && texte === caractereGlobal;
+      return { texte: texte, identique: identique, vide: vide };
+    }
 
     /* Le nom prononçable d'une touche est celui gravé sur le clavier physique
        de l'utilisateur, donc celui de l'AZERTY traditionnel — jamais celui
-       d'AZERTY Global, qu'il n'a pas encore installé. */
-    function nomTouche(position) {
+       d'AZERTY Global, qu'il n'a pas encore installé.
+       Décision du 2026-09-29 (alignée sur /guide et le bilan) : en AltGr
+       (rang >= 4), une touche de la rangée des chiffres E01–E10 se nomme par
+       son chiffre (« AltGr + 4 », « AltGr + 6 », « AltGr + 1 ») ; avec
+       Verr. Maj. ou sans modificateur, elle garde sa lettre ou son signe
+       (« Verr. Maj., puis é », « ^, puis ç »). */
+    var RANGEE_CHIFFRES = /^E(0[1-9]|10)$/;
+    function nomTouche(position, rang) {
       var touche = positionTraditionnelle[position];
       var valeur = touche && touche.base;
       if (valeur === ' ') return 'Espace';
       if (valeur && valeur.indexOf('dk_') === 0) return '^';
+      if (touche && typeof rang === 'number' && (rang & 4)
+          && RANGEE_CHIFFRES.test(position) && /^[0-9]$/.test(touche.shift || '')) {
+        return touche.shift;
+      }
       if (touche && valeur && touche.shift === valeur.toLocaleUpperCase('fr')) return touche.shift;
       return valeur || position;
     }
@@ -175,9 +251,10 @@
        verrou, pas une touche qu'on presse avec les autres : on le dit à part
        (revue du 2026-11-10). */
     function texteAbsent(code, rang) {
-      var pressees = modificateurs[rang].filter(function (m) { return m !== 'Verr. Maj.'; });
-      var verrou = modificateurs[rang].length !== pressees.length;
-      return 'Aucun caractère sur la touche ' + nomTouche(positionParCode[code])
+      var mods = modsPlateforme[rang];
+      var pressees = mods.filter(function (m) { return m !== 'Verr. Maj.'; });
+      var verrou = mods.length !== pressees.length;
+      return 'Aucun caractère sur la touche ' + nomTouche(positionParCode[code], rang)
         + (pressees.length ? ' avec ' + pressees.join(' + ') : '')
         + (verrou ? (pressees.length ? ', Verr. Maj. étant actif' : ' avec Verr. Maj. actif') : '') + '.';
     }
@@ -201,9 +278,19 @@
 
     /* Un caractère qui s'obtient par une touche morte puis une lettre (í ò ã ɛ ɔ
        ŋ ɲ ɓ ɗ, mais aussi É par ^ puis é). `voulue` force la touche morte quand
-       l'étape enseigne ce geste-là. Le moins de modificateurs gagne. */
+       l'étape enseigne ce geste-là. Sans préférence, une séquence qui combine la
+       lettre de base du caractère (ex. AltGr + ù puis A pour ã, AltGr + 3 puis
+       C pour č) prime sur un raccourci d'une autre lettre (ex. ^ puis P pour ã) ;
+       à égalité, le moins de modificateurs gagne. */
+    function lettreDeBase(caractere) {
+      if (!caractere || typeof caractere !== 'string' || !caractere.normalize) return null;
+      var base = caractere.normalize('NFD').charAt(0).toLowerCase();
+      return /^[a-z]$/.test(base) ? base : null;
+    }
+
     function chercherSequence(valeurCherchee, voulue) {
       var meilleur = null;
+      var baseAttendue = voulue ? null : lettreDeBase(valeurCherchee);
       Object.keys(table.deadkeys).forEach(function (dk) {
         if (voulue && dk !== voulue) return;
         var suite = table.deadkeys[dk];
@@ -213,13 +300,16 @@
           if (suite[base] !== valeurCherchee) return;
           var lettre = chercherCaractere(base);
           if (!lettre) return;
-          var cout = modificateurs[morte.rang].length + modificateurs[lettre.rang].length;
-          if (!meilleur || cout < meilleur.cout) {
-            meilleur = { dk: dk, morte: morte, base: lettre, cout: cout };
+          var cout = modsPlateforme[morte.rang].length + modsPlateforme[lettre.rang].length;
+          var ecartLettre = baseAttendue && /^[a-z]$/i.test(base) && base.toLowerCase() !== baseAttendue ? 1 : 0;
+          if (!meilleur || ecartLettre < meilleur.ecartLettre
+              || (ecartLettre === meilleur.ecartLettre && cout < meilleur.cout)) {
+            meilleur = { dk: dk, morte: morte, base: lettre, cout: cout, ecartLettre: ecartLettre };
           }
         });
       });
-      return meilleur;
+      if (!meilleur) return null;
+      return { dk: meilleur.dk, morte: meilleur.morte, base: meilleur.base, cout: meilleur.cout };
     }
 
     /* Le geste à montrer : le geste préféré s'il existe, sinon la frappe
@@ -241,9 +331,9 @@
        temps à lui (« Verr. Maj., puis é »), comme dans la consigne du parcours.
        Les autres modificateurs se pressent avec la touche (« AltGr + E »). */
     function temps(touche) {
-      var mods = modificateurs[touche.rang];
+      var mods = modsPlateforme[touche.rang];
       var pressees = mods.filter(function (m) { return m !== 'Verr. Maj.'; });
-      var texte = pressees.concat([nomTouche(touche.position)]).join(' + ');
+      var texte = pressees.concat([nomTouche(touche.position, touche.rang)]).join(' + ');
       return pressees.length !== mods.length ? ['Verr. Maj.', texte] : [texte];
     }
 
@@ -263,11 +353,14 @@
       table: table,
       mac: mac,
       couche: couche,
-      modificateurs: modificateurs,
-      noms: noms,
+      modificateurs: modsPlateforme,
+      noms: nomsPlateforme,
       parPosition: parPosition,
       positionTraditionnelle: positionTraditionnelle,
       positionParCode: positionParCode,
+      codeDePosition: codeDePosition,
+      traduireTraditionnel: traduireTraditionnel,
+      comparerTraditionnel: comparerTraditionnel,
       niveau: function (etat) { return niveau(etat, mac); },
       recoder: function (code) { return recoder(code, mac); },
       nomTouche: nomTouche,

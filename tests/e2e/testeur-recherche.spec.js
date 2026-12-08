@@ -243,7 +243,7 @@ test('Entrée garde le choix ; le résultat choisi reste au-dessus du fondu ; la
   await page.keyboard.press('Enter');
   await page.waitForTimeout(400);
   await expect(options(page).nth(nombre - 3)).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('.tr__liste')).toHaveAttribute('tabindex', '-1');
+  await expect(page.locator('.tr__liste')).toHaveAttribute('tabindex', '0');
 });
 
 test('aucun résultat : le message, annoncé ; champ vidé : touches éteintes', async ({ page }) => {
@@ -290,14 +290,14 @@ test('les deux fichiers de données : pas demandés à l’arrivée, demandés �
   await expect(options(page).first()).toBeVisible();
 
   /* Revenir, ressortir : pas de seconde demande. */
-  await page.getByRole('button', { name: 'Revenir au parcours' }).click();
+  await page.getByRole('button', { name: 'Revenir aux défis' }).click();
   await page.getByRole('button', { name: 'Chercher un caractère' }).click();
   await page.waitForTimeout(200);
   expect(vus).toHaveLength(2);
 });
 
 test('chargement en échec : le message, puis une nouvelle tentative au retour dans la vue', async ({ page, network }) => {
-  await page.route('**/tester/character-index.json', (route) => route.fulfill({ status: 500, body: '' }));
+  await page.route('**/tester/character-index.json*', (route) => route.fulfill({ status: 500, body: '' }));
   await ouvrir(page, '');
   await page.getByRole('button', { name: 'Chercher un caractère' }).click();
   const erreur = page.locator('.tr__erreur');
@@ -309,8 +309,8 @@ test('chargement en échec : le message, puis une nouvelle tentative au retour d
      régression (même précaution que testeur-vues.spec.js). */
   network.consoleErrors.length = 0;
 
-  await page.unroute('**/tester/character-index.json');
-  await page.getByRole('button', { name: 'Revenir au parcours' }).click();
+  await page.unroute('**/tester/character-index.json*');
+  await page.getByRole('button', { name: 'Revenir aux défis' }).click();
   await page.getByRole('button', { name: 'Chercher un caractère' }).click();
   await expect(champ(page)).toBeVisible();
   await expect(erreur).toBeHidden();
@@ -342,7 +342,7 @@ test('sortir éteint les touches ; la requête est gardée au retour, avec le ch
   await ouvrirRecherche(page);
   await champ(page).fill('œ');
   await expect(page.locator('[data-attendue]')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Revenir au parcours' }).click();
+  await page.getByRole('button', { name: 'Revenir aux défis' }).click();
   await expect(montage(page)).not.toHaveAttribute('data-pret', 'true');
   /* Dans le parcours, une seule touche est attendue (la consigne), pas celle de œ. */
   const position = await page.evaluate(() => window.Testeur.moteur.positionParCode.KeyO);
@@ -409,3 +409,16 @@ for (const [largeur, hauteur] of [[1366, 641], [1440, 900]]) {
     expect(m.debordeX, 'pas de défilement horizontal').toBe(false);
   });
 }
+
+test('essai direct : essayer ŋ en deux temps depuis la fiche de recherche réussit', async ({ page }) => {
+  await ouvrirRecherche(page);
+  await champ(page).fill('wolof');
+  await page.locator('.tr__option', { hasText: 'Lettre eng minuscule' }).click();
+  await expect(page.locator('.tr__essai')).toBeVisible();
+  await page.locator('.tr__essai').click();
+  await page.locator('[data-mod="altgr"]').click();
+  await page.locator('[data-position="E06"]').click();
+  await page.locator('[data-position="B06"]').click();
+  await expect(page.locator('.tr__essai')).toHaveAttribute('data-etat', 'reussi');
+  await expect(page.locator('.tr__essai-etat')).toContainText('Réussi');
+});

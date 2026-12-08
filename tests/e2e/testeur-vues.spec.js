@@ -129,7 +129,7 @@ test('Testeur.pret : résolue avec le moteur, et le moteur sait trouver un geste
 });
 
 test('Testeur.pret : sans les données, elle ne se résout pas (et ne rejette pas)', async ({ page, network }) => {
-  await page.route('**/tester/azerty-global.json', (route) => route.fulfill({ status: 500, body: '' }));
+  await page.route('**/tester/azerty-global.json*', (route) => route.fulfill({ status: 500, body: '' }));
   await page.goto('/testeur.html', { waitUntil: 'load' });
   await expect(page.locator('[data-sous-titre]')).toBeVisible();
   const etat = await page.evaluate(async () => {
@@ -170,7 +170,7 @@ test('les deux outils : un lien chacun, le montage s’affiche, le parcours se c
   await expect(page.locator('.tc__exercice')).toBeHidden();
   await expect(page.locator('[data-etape-numero]')).toBeHidden();
   await expect(page.getByRole('button', { name: 'Taper librement' })).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('button', { name: 'Revenir au parcours' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Revenir aux défis' })).toBeVisible();
   await expect(clavier).toBeVisible();
   expect(await clavier.evaluate((element) => element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(900);
 
@@ -182,48 +182,42 @@ test('les deux outils : un lien chacun, le montage s’affiche, le parcours se c
   await expect(page.locator('[data-montage="libre"]')).toBeHidden();
   await expect(page.locator('[data-montage="libre"]')).not.toHaveAttribute('data-pret', 'true');
 
-  await page.getByRole('button', { name: 'Revenir au parcours' }).click();
+  await page.getByRole('button', { name: 'Revenir aux défis' }).click();
   await expect(racine(page)).toHaveAttribute('data-vue', 'parcours');
   await expect(page.locator('.tc__exercice')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Revenir au parcours' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Revenir aux défis' })).toBeHidden();
   await expect(page.locator('[data-montage="recherche"]')).not.toHaveAttribute('data-pret', 'true');
 });
 
 test('changer de vue puis revenir : le parcours reprend là où il était', async ({ page }) => {
   await ouvrir(page);
   const zone = page.locator('#tc-frappe');
-  /* Un É réussi, sa question passée (la phrase suivante ne vient qu'après, 2026-11-12),
-     puis la phrase suivante entamée : Ç. */
+  /* Défi 1 entamé avec É : aucun sondage bloquant, la suite attend la frappe suivante. */
   await envoyer(zone, 'keydown', { code: 'Digit2', key: 'é', verrmaj: true });
   await envoyer(zone, 'keyup', { code: 'Digit2', key: 'é', verrmaj: true });
-  await page.locator('[data-action="passer-question"]').click();
-  await expect(racine(page)).not.toHaveAttribute('data-question', /.*/);
-  await envoyer(zone, 'keydown', { code: 'Digit9', key: 'ç', verrmaj: true });
-  await envoyer(zone, 'keyup', { code: 'Digit9', key: 'ç', verrmaj: true });
-  await expect(zone).toHaveAttribute('aria-label', 'À écrire : ÇA GÈLE À MONTRÉAL, PAS À ABIDJAN !. Saisi : Ç');
+  await expect(zone).toHaveAttribute('aria-label', 'À écrire : É È À Ç — État et Ça. Saisi : É');
 
   await page.getByRole('button', { name: 'Chercher un caractère' }).click();
-  await page.getByRole('button', { name: 'Revenir au parcours' }).click();
-  await expect(zone).toHaveAttribute('aria-label', 'À écrire : ÇA GÈLE À MONTRÉAL, PAS À ABIDJAN !. Saisi : Ç');
-  await expect(page.locator('[data-etape-numero]')).toHaveText('Étape 1 sur 3');
-  /* Le guidage reprend sur la lettre suivante, la zone reprend la frappe. */
+  await page.getByRole('button', { name: 'Revenir aux défis' }).click();
+  await expect(zone).toHaveAttribute('aria-label', 'À écrire : É È À Ç — État et Ça. Saisi : É');
+  await expect(page.locator('[data-etape-numero]')).toHaveText('Défi 1 sur 7');
+  /* Le guidage reprend sur le caractère suivant, la zone reprend la frappe. */
   await expect(zone).toBeFocused();
   await expect(page.locator('[data-attendue]')).toHaveCount(1);
 });
 
-/* Le É n'a plus de pause de réussite (la question sur la méthode attend sa réponse,
-   2026-11-12) : la pause se joue sur la première cible de l'étape 2. */
-test('changer de vue pendant la pause de réussite : la cible suivante est prête au retour', async ({ page }) => {
+/* Pendant la pause de réussite d'un défi, changer de vue puis revenir laisse
+   le parcours propre (pas de minuteur orphelin ni d'état data-reussie coincé). */
+test('changer de vue pendant la pause de réussite : retour propre sans minuteur coincé', async ({ page }) => {
   await page.clock.install();
   await ouvrir(page, '?ecran=parcours&etape=2');
   await page.clock.pauseAt(Date.now() + 2000);
   const zone = page.locator('#tc-frappe');
-  await taper(zone, '.fr .com .org .net');
+  await taper(zone, 'contact@exemple.fr');
   await expect(zone).toHaveAttribute('data-reussie', '');
 
   await page.getByRole('button', { name: 'Taper librement' }).click();
-  await page.getByRole('button', { name: 'Revenir au parcours' }).click();
-  await expect(zone).toHaveAttribute('aria-label', 'À écrire : contact@exemple.com. Saisi : rien');
+  await page.getByRole('button', { name: 'Revenir aux défis' }).click();
   await expect(zone).not.toHaveAttribute('data-reussie', /.*/);
 });
 
@@ -290,7 +284,7 @@ test('Testeur.enregistrerVue : entrer, sortir et frappe, avec le détail de chaq
   expect(journal[journal.length - 1]).toEqual(['sortir']);
 
   /* Le parcours n'a rien compté de tout cela. */
-  await expect(page.locator('#tc-frappe')).toHaveAttribute('aria-label', 'À écrire : É. Saisi : rien');
+  await expect(page.locator('#tc-frappe')).toHaveAttribute('aria-label', 'À écrire : É È À Ç — État et Ça. Saisi : rien');
   expect(await page.evaluate(() => window.AGMesure.journal.length)).toBe(0);
 });
 
@@ -414,7 +408,7 @@ test('Testeur.montage : l’élément de chaque vue, rien pour un nom inconnu', 
   expect(resultat).toEqual({ libre: 'libre', recherche: 'recherche', inconnu: null });
 });
 
-test('tactile : l’objet existe, mais le testeur ne démarre pas et pret reste en attente', async ({ page }) => {
+test('tactile : ouvre la vue recherche pour le mobile, sans démarrer le parcours ni la saisie libre', async ({ page }) => {
   await page.addInitScript(() => {
     const original = window.matchMedia.bind(window);
     window.matchMedia = (requete) => (requete === '(hover: none) and (pointer: coarse)'
@@ -423,9 +417,10 @@ test('tactile : l’objet existe, mais le testeur ne démarre pas et pret reste 
   });
   await page.goto('/testeur.html', { waitUntil: 'load' });
   await expect(racine(page)).toHaveAttribute('data-tactile', 'true');
+  await expect(racine(page)).toHaveAttribute('data-vue', 'recherche');
   expect(await page.evaluate(() => typeof window.Testeur.pret.then)).toBe('function');
-  /* Les coquilles s'enregistrent sans erreur, et n'entrent jamais. */
   await expect(page.locator('[data-montage="libre"]')).not.toHaveAttribute('data-pret', 'true');
+  await expect(page.locator('[data-montage="recherche"]')).toHaveAttribute('data-pret', 'true');
 });
 
 /* Lot 1b (2026-11-11) : le clavier ne bouge jamais. À 1440 × 900, son `top` est
@@ -442,15 +437,9 @@ test('1440 × 900 : le clavier est au même top dans le parcours, en vue libre e
   const ref = await top();
   expect(await bas()).toBeLessThanOrEqual(880);
 
-  /* Après le É : la bande de retour est réservée, rien ne bouge. */
+  /* Après le É : le miroir s'allume sans déplacer le clavier. */
   await envoyer(page.locator('body'), 'keydown', { code: 'Digit2', key: 'é', verrmaj: true });
   await envoyer(page.locator('body'), 'keyup', { code: 'Digit2', key: 'é', verrmaj: true });
-  await expect(page.locator('[data-bravo]')).toBeVisible();
-  await expect(racine(page)).toHaveAttribute('data-question', '');
-  expect(Math.abs((await top()) - ref)).toBeLessThanOrEqual(1);
-  /* La question passée (la barre et ses deux outils reparaissent), rien ne bouge. */
-  await page.locator('[data-action="passer-question"]').click();
-  await expect(racine(page)).not.toHaveAttribute('data-question', /.*/);
   expect(Math.abs((await top()) - ref)).toBeLessThanOrEqual(1);
 
   for (const vue of ['libre', 'recherche', 'parcours', 'libre', 'parcours']) {
@@ -463,7 +452,7 @@ test('1440 × 900 : le clavier est au même top dans le parcours, en vue libre e
   /* Par les liens de la barre, comme un visiteur. */
   await page.getByRole('button', { name: 'Taper librement' }).click();
   expect(Math.abs((await top()) - ref)).toBeLessThanOrEqual(1);
-  await page.getByRole('button', { name: 'Revenir au parcours' }).click();
+  await page.getByRole('button', { name: 'Revenir aux défis' }).click();
   expect(Math.abs((await top()) - ref)).toBeLessThanOrEqual(1);
 
   /* Les arrivées par adresse : même top. */
@@ -471,23 +460,18 @@ test('1440 × 900 : le clavier est au même top dans le parcours, en vue libre e
     await ouvrir(page, requete);
     expect(Math.abs((await top()) - ref), requete).toBeLessThanOrEqual(1);
   }
-  /* Le bilan n'affiche plus le clavier (retour d'Antoine du 2026-11-12) ; il
-     revient au même top dès qu'on ouvre un outil depuis le bilan. */
+  /* Le bilan n'affiche plus le clavier ; il revient au même top dès qu'on ouvre un outil depuis le bilan. */
   await ouvrir(page, '?ecran=synthese');
   await expect(page.locator('.tc__instrument')).toBeHidden();
   await page.getByRole('button', { name: 'Taper librement' }).click();
   await expect(page.locator('.tc__instrument')).toBeVisible();
   expect(Math.abs((await top()) - ref), 'vue libre depuis le bilan').toBeLessThanOrEqual(1);
 
-  /* La question d'usage, entre l'étape 2 et l'étape 3, tient dans la même zone. */
+  /* Navigation à la carte entre défis : le clavier ne bouge pas. */
   await ouvrir(page);
-  await page.locator('[data-action="passer"]:visible').click();
-  await page.locator('[data-action="passer"]:visible').click();
-  await expect(racine(page)).toHaveAttribute('data-ecran', 'usage');
-  expect(Math.abs((await top()) - ref), 'usage').toBeLessThanOrEqual(1);
+  await page.locator('[data-defi="code"]').click();
+  expect(Math.abs((await top()) - ref), 'defi code').toBeLessThanOrEqual(1);
   expect(await bas()).toBeLessThanOrEqual(880);
-  const continuer = (await page.getByRole('button', { name: 'Continuer' }).boundingBox());
-  expect(continuer.y + continuer.height).toBeLessThanOrEqual(900);
 });
 
 /* Lot 1c (2026-11-12) : sur une fenêtre de portable, le clavier entier tient

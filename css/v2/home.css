@@ -452,8 +452,20 @@
 .heros-accueil__pointille { border-bottom: 2px dotted currentColor; }
 
 /* Sous 640 px, le clavier du héros reste et défile dans son cadre (QCM du
-   2026-10-20 : défilement, touches de 39 × 38). */
+   2026-10-20 : défilement, touches de 39 × 38). L'invite « Faites glisser »
+   passe au-dessus du clavier pour rester visible dès le premier écran. */
 @media screen and (max-width: 639px) {
+  .heros-accueil--carte .heros-accueil__clavier {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .heros-accueil--carte .heros-accueil__pied {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: var(--e-2);
+  }
+
   .heros-accueil--carte .heros-accueil__clavier .clavier-defilement,
   .heros-accueil--carte .heros-accueil__clavier .clavier-defilement__indice {
     display: block;

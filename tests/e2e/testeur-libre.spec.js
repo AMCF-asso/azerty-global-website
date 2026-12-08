@@ -279,7 +279,7 @@ test('8 · quitter la vue et revenir : le texte est gardé, les touches sont ét
   await expect(page.locator('[data-mode]')).toHaveText('AltGr actif');
   await expect(page.locator('[data-attendue]')).toHaveCount(1);
 
-  await page.getByRole('button', { name: 'Revenir au parcours' }).click();
+  await page.getByRole('button', { name: 'Revenir aux défis' }).click();
   await expect(racine(page)).toHaveAttribute('data-vue', 'parcours');
   await expect(page.locator('[data-mode]')).toHaveText('Sans modificateur');
   await expect(page.locator('[data-mod-actif]')).toHaveCount(0);
@@ -305,7 +305,7 @@ test('9 · aucune erreur console ni violation CSP sur un parcours de la vue', as
   await presser(zone, { code: 'KeyE', key: '€', altgr: true });
   await bascule(page, 'Maj').click();
   await page.getByRole('button', { name: 'Effacer', exact: true }).click();
-  await page.getByRole('button', { name: 'Revenir au parcours' }).click();
+  await page.getByRole('button', { name: 'Revenir aux défis' }).click();
   await page.getByRole('button', { name: 'Taper librement' }).click();
   await expect(zoneTexte(page)).toHaveValue('');
   expect(network.pageErrors).toEqual([]);
@@ -498,3 +498,33 @@ for (const [largeur, hauteur] of [[1440, 900], [1366, 768], [1366, 641], [1280, 
     expect(altgr.y + altgr.height).toBeLessThanOrEqual(hauteur - 8);
   });
 }
+
+test('14 · OSXP : Backspace annule la touche morte, AltRight QWERTY écrit €, et Tout affiche la carte complète', async ({ page }) => {
+  await ouvrir(page);
+  const zone = zoneTexte(page);
+  /* Backspace annule la touche morte armée et masque son message. */
+  await presser(zone, { code: 'BracketLeft', key: 'Dead' });
+  await expect(page.locator('[data-montage="libre"] .tl__absent')).toBeVisible();
+  await presser(zone, { code: 'Backspace', key: 'Backspace' });
+  await expect(page.locator('[data-montage="libre"] .tl__absent')).toBeHidden();
+  await presser(zone, { code: 'KeyE', key: 'e' });
+  await expect(zone).toHaveValue('e');
+
+  /* AltRight sans Ctrl (QWERTY-US Windows/Linux) écrit €. */
+  await envoyer(zone, 'keydown', { code: 'AltRight', key: 'Alt', alt: true });
+  await presser(zone, { code: 'KeyE', key: 'e', alt: true });
+  await envoyer(zone, 'keyup', { code: 'AltRight', key: 'Alt', alt: false });
+  await expect(zone).toHaveValue('e€');
+
+  /* Bascule « Tout » : révèle tous les glyphes AltGr directs. */
+  const avant = await page.locator('#testeur .clavier__glyphe[data-slot="altgr"]').count();
+  await page.locator('[data-carte-complete]').click();
+  await expect(page.locator('[data-carte-complete]')).toHaveAttribute('aria-pressed', 'true');
+  const apres = await page.locator('#testeur .clavier__glyphe[data-slot="altgr"]').count();
+  expect(apres).toBeGreaterThan(avant + 10);
+
+  /* Miroir temps réel contre l’AZERTY traditionnel de Windows (É -> 2 sous Windows). */
+  await presser(zone, frappeDe('É'));
+  await expect(page.locator('.tl__miroir')).toBeVisible();
+  await expect(page.locator('.tl__miroir-texte')).toContainText('2');
+});

@@ -2,40 +2,27 @@
 layout: v2/base.njk
 permalink: "testeur.html"
 title: "Essayer le clavier AZERTY Global en ligne"
-description: "Tapez É, Ç, une adresse mail, puis les caractères de votre usage, sur votre propre clavier : trois exercices. Rien à installer, rien d’enregistré."
+description: "Essayez AZERTY Global en direct face à l’AZERTY traditionnel de Windows : 7 micro-défis express, frappe libre, recherche de caractères. Rien à installer."
 canonicalPath: "/testeur"
 ogType: "website"
-ogDescription: "Trois exercices, votre clavier, deux minutes : É en majuscule, une adresse sans détour, puis votre usage. Rien à installer."
-# P14c : image sociale propre à la page (§5.3). La page se partage depuis la
-# synthèse du parcours ; la vignette générique du site montrait le produit, pas
-# l'essai.
+ogDescription: "Essayez AZERTY Global en direct face à l’AZERTY traditionnel de Windows : É È À Ç, point, @, code, typographie et langues. Rien à installer."
 ogImage: "https://azerty.global/assets/og-testeur.png"
-ogImageAlt: "Le testeur AZERTY Global dans un navigateur : É, Ç, À, œ tapés au clavier, sans installation."
+ogImageAlt: "Le testeur AZERTY Global dans un navigateur : É, Ç, À, œ tapés au clavier face à l’AZERTY traditionnel de Windows, sans installation."
 bodyClass: "page-testeur"
 robots: "index, follow"
 # ⛔ `clavier-cadre.css` est généré au build par `src/clavier-cadre.njk` et
 # porte la géométrie des touches. Sans elle, et AVANT `testeur.css`, une touche
-# mesure 1088 px de large : la page pose un clavier, elle est obligatoire.
+# mesure 1088 px de large.
 extraStyles:
   - "/css/v2/clavier-cadre.css"
   - "/css/v2/testeur.css"
   - "/css/v2/testeur-libre.css"
   - "/css/v2/testeur-recherche.css"
-# Ordre : le moteur, la coquille partagée (`window.Testeur`), puis les
-# coquilles des vues « libre » et « recherche » (lots 2 et 3), qui s'y
-# enregistrent. Tous en `defer`, donc exécutés dans cet ordre.
 scripts:
   - "/js/v2/testeur-moteur.js"
   - "/js/v2/testeur.js"
   - "/js/v2/testeur-libre.js"
   - "/js/v2/testeur-recherche.js"
-# ⛔ Pas de `enPath` tant que /en/tester n'existe pas : un hreflang vers une
-# page absente est une 404 annoncée à Google. La session E4 crée la page EN et
-# pose les deux côtés du couple en même temps.
-# ⛔ Aucun bloc FAQPage, malgré la FAQ d'essai plus bas : hors sites
-# gouvernementaux et de santé, Google n'affiche plus le résultat enrichi
-# (doc FAQPage, 2023-09-14) — même décision que /comparatif le 2026-08-29.
-# ⛔ Pas de Breadcrumb non plus : page de premier niveau, il n'apporte rien.
 jsonLd:
   - |-
     {
@@ -43,12 +30,12 @@ jsonLd:
         "@type": "WebApplication",
         "name": "Testeur AZERTY Global",
         "url": "https://azerty.global/testeur",
-        "description": "Essayer la disposition de clavier AZERTY Global dans son navigateur, sans rien installer : trois exercices guidés sur son propre clavier physique.",
+        "description": "Essayer la disposition de clavier AZERTY Global dans son navigateur avec comparaison en direct face à l'AZERTY traditionnel de Windows, frappe libre et recherche de caractères.",
         "inLanguage": "fr",
         "applicationCategory": "UtilitiesApplication",
         "applicationSubCategory": "Clavier",
-        "browserRequirements": "Nécessite JavaScript et un clavier physique.",
-        "operatingSystem": "Tout navigateur de bureau",
+        "browserRequirements": "Nécessite JavaScript.",
+        "operatingSystem": "Tout navigateur moderne",
         "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
@@ -56,9 +43,10 @@ jsonLd:
           "priceCurrency": "EUR"
         },
         "featureList": [
-          "Trois exercices guidés : majuscules accentuées, adresse mail, puis un exercice selon l’usage (documents, messages, code, autres langues, langues d’Afrique)",
-          "Clavier visuel à quatre couches, dont la légende active suit les modificateurs enfoncés",
-          "Indication de la touche et des modificateurs à utiliser pour chaque caractère attendu"
+          "Sept micro-défis à la carte : majuscules accentuées, adresse mail, code, typographie française, langues européennes, langues d'Afrique et preuve des habitudes conservées",
+          "Miroir en direct comparant chaque frappe à l'AZERTY traditionnel de Windows",
+          "Clavier visuel cliquable à quatre couches et démonstration tactile sur mobile",
+          "Recherche de plus de mille caractères avec micro-zone d'essai immédiate"
         ],
         "isPartOf": {
           "@type": "WebSite",
@@ -75,47 +63,19 @@ jsonLd:
 ---
 {% from "v2/clavier.njk" import dessin %}
 
-  {#- Testeur v2, refonte du 2026-11-11 (lot 1). Une seule page, trois vues qui
-      partagent le même clavier : le parcours (par défaut), « Taper librement »
-      et « Chercher un caractère ». Le clavier est la pièce maîtresse ; la
-      zone au-dessus de lui change de vue, le clavier reste en place.
-
-      `data-vue` (sur #testeur) : la vue active. `data-ecran` : l'écran du
-      parcours (parcours, usage, synthese), qui ne bouge pas quand on passe
-      dans une autre vue. Visibilité pilotée par `js/v2/testeur.js` :
-      `data-zone` (vue), `data-ecrans` (écrans du parcours), `data-vues`
-      (vues, pour ce qui n'existe que hors parcours).
-
-      ⛔ Ne pas remettre la modale ni la chaîne `init-tester.js` sur cette
-      page : elles vivent sur la home v1, via `lazy-tester.js`.
-
-      `data-testeur-lecons` porte la carte `slug:module:leçon` rendue depuis
-      `landings.js`, pour l'arrivée `?de=<slug>` d'une page caractère (P14d).
-      Une seule source, jamais recopiée dans le JavaScript.
-
-      Les vues « libre » et « recherche » ont chacune un point de montage
-      (`data-montage`) rempli par `js/v2/testeur-libre.js` et
-      `js/v2/testeur-recherche.js` (lots 2 et 3), qui ne touchent ni ce
-      gabarit ni `testeur.js` : voir l'interface `window.Testeur` en tête de
-      `testeur.js`. -#}
+  {#- Testeur v3 (refonte 2026-12-08) : 7 micro-défis à la carte avec miroir
+      temps réel contre l'AZERTY traditionnel de Windows, compteur vécu des
+      habitudes gardées, clavier virtuel cliquable, essai direct dans la
+      recherche, démonstration tactile 4 gestes sur mobile et mode stand OSXP. -#}
   <div class="tc conteneur" id="testeur" data-ecran="parcours" data-vue="parcours"
+       data-version="{{ versionAssets }}"
        data-testeur-lecons="{% for caractere in landings %}{{ caractere.slug }}:{{ caractere.testeur.module }}:{{ caractere.testeur.lecon }} {% endfor %}">
 
-    {#- Un seul h1 pour toute la page (SEO-02, audit du 2026-10-09) : celui de
-        l'en-tête du bureau. Sous 900 px et sur tactile, la feuille masque le
-        parcours mais garde cet en-tête, de sorte que l'h1 qui décrit la page
-        reste affiché pour un téléphone, Googlebot mobile compris. Il dit
-        « Essayez AZERTY Global. » pendant tout le parcours et ne change
-        qu'au bilan. -#}
     <div class="tc__bureau">
-      {#- Le haut de page : titre, barre, zone au-dessus du clavier. Sa hauteur
-          minimale est la même dans toutes les vues et à tous les écrans, de sorte
-          que le clavier qui le suit ne bouge jamais (lot 1b, 2026-11-11). -#}
       <div class="tc__haut">
       <header class="tc__entete">
         <div class="tc__resultat-intro">
           <h1 data-titre>Essayez AZERTY Global.</h1>
-          {#- Vide et masqué : ne sert qu'au message d'échec de chargement. -#}
           <p data-sous-titre hidden></p>
         </div>
         <div class="tc__resultat-actions" data-ecrans="synthese" hidden>
@@ -124,26 +84,28 @@ jsonLd:
         </div>
       </header>
 
-      {#- Barre de contexte : « Étape N sur M » et « Passer » à gauche, les deux
-          outils en retrait à droite. Hors parcours, le retour au parcours
-          prend la place de l'étape. Jamais deux boutons primaires. -#}
+      {#- Barre stand (`?stand=1`) : remise à zéro en 1 clic pour le visiteur
+          suivant, carte complète et raccourci bilan + QR /download. -#}
+      <nav class="tc__stand" data-stand-barre aria-label="Pilotage stand" hidden>
+        <span class="tc__stand-titre">Stand A16&nbsp;:</span>
+        <button class="tc__stand-btn tc__stand-btn--primaire" type="button" data-action="visiteur-suivant">Visiteur suivant</button>
+        <button class="tc__stand-btn" type="button" data-action="stand-complet" aria-pressed="false">Carte complète</button>
+        <button class="tc__stand-btn" type="button" data-action="voir-bilan">Bilan + QR</button>
+      </nav>
+
+      {#- Barre supérieure : progression et sortie vers le bilan à gauche,
+          les deux outils à droite. -#}
       <div class="tc__barre">
         <div class="tc__barre-gauche">
-          <p class="tc__etape" data-ecrans="parcours usage" hidden>
-            {#- Trois pas : faits, en cours, à venir. Décor, le texte dit déjà
-                « Étape N sur 3 ». -#}
-            <span class="tc__pas" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span data-etape-numero>Étape 1 sur 3</span>
+          <p class="tc__etape" data-ecrans="parcours" hidden>
+            <span data-etape-numero>Défi 1 sur 7</span>
             <span data-etape-titre>Les majuscules accentuées.</span>
           </p>
-          <button class="tc__lien" type="button" data-action="passer" hidden>Passer</button>
-          <button class="tc__lien" type="button" data-action="passer-exercice" hidden>Passer cet exercice</button>
-          <button class="tc__lien" type="button" data-action="vue" data-vue-cible="parcours" data-vues="libre recherche" hidden>Revenir au parcours</button>
-          {#- Au bilan, les trois liens de fin (L2) prennent la place de l'étape :
-              avec les deux outils, toutes les suites possibles tiennent sur une
-              rangée de touches (retour d'Antoine du 2026-11-12). -#}
+          <button class="tc__lien" type="button" data-action="passer" hidden>Défi suivant</button>
+          <button class="tc__lien tc__lien--bilan" type="button" data-action="voir-bilan" data-ecrans="parcours" hidden>Bilan et télécharger</button>
+          <button class="tc__lien" type="button" data-action="vue" data-vue-cible="parcours" data-vues="libre recherche" hidden>Revenir aux défis</button>
           <div class="tc__liens" data-ecrans="synthese" hidden>
-            <button class="tc__lien" type="button" data-action="refaire" data-mesure="testeur_cta" data-mesure-cible="refaire">Recommencer avec un autre usage</button>
+            <button class="tc__lien" type="button" data-action="refaire" data-mesure="testeur_cta" data-mesure-cible="refaire">Recommencer</button>
             <a class="tc__guide" href="/guide" data-mesure="testeur_cta" data-mesure-cible="guide">Le guide et l’aide-mémoire</a>
             <button class="tc__lien" type="button" data-action="partager" data-mesure="testeur_cta" data-mesure-cible="partage">Partager le testeur</button>
           </div>
@@ -154,76 +116,47 @@ jsonLd:
         </nav>
       </div>
 
-      {#- La zone au-dessus du clavier : une seule des quatre sections est
-          visible à la fois. -#}
+      {#- Ruban des 7 micro-défis à la carte : accès direct dans n'importe quel
+          ordre, sans sondage bloquant. -#}
+      <nav class="tc__defis" data-zone="parcours" data-ecrans="parcours" aria-label="Choisir un défi">
+        <button class="tc__defi" type="button" data-defi="majuscules" aria-current="step">1. É È À Ç</button>
+        <button class="tc__defi" type="button" data-defi="adresses">2. . et @</button>
+        <button class="tc__defi" type="button" data-defi="code">3. Code { }</button>
+        <button class="tc__defi" type="button" data-defi="documents">4. Typo « »</button>
+        <button class="tc__defi" type="button" data-defi="langues">5. Langues í ã</button>
+        <button class="tc__defi" type="button" data-defi="afrique">6. Afrique ɛ ɔ</button>
+        <button class="tc__defi" type="button" data-defi="habitudes">7. 99&nbsp;% inchangé</button>
+      </nav>
+
+      {#- La zone active au-dessus du clavier. -#}
       <div class="tc__zone">
-        <section class="tc__exercice" data-zone="parcours" data-ecrans="parcours" aria-label="Exercice de frappe">
-          {#- La consigne, en grand, juste au-dessus du clavier. Ses touches sont
-              allumées sur le clavier dès l'arrivée. -#}
+        <section class="tc__exercice" data-zone="parcours" data-ecrans="parcours" aria-label="Défi de frappe">
           <p class="tc__indice" id="tc-indice" data-indice>Tapez un É&nbsp;: Verr. Maj., puis la touche é.</p>
           <div class="tc__saisie-label">
-            <span id="tc-label">À taper sur votre clavier</span>
+            <span id="tc-label">À taper sur votre clavier ou en cliquant les touches</span>
           </div>
           <div class="tc__frappe" id="tc-frappe" role="textbox" aria-labelledby="tc-label"
-               aria-multiline="false" aria-describedby="tc-indice" tabindex="0">{#
-            ⛔ Pas de saut de ligne autour du span : le champ est en
-            `white-space: pre-wrap`, l'indentation du gabarit y compterait pour
-            deux lignes vides et triplerait la hauteur du cadre.
-         #}<span data-ligne aria-hidden="true">É</span></div>
-          {#- La bande de retour, de hauteur réservée dès l'arrivée, entre la zone
-              de saisie et le clavier. Une seule chose y est visible à la fois :
-              la note d'arrivée (jusqu'à la première frappe comptée), puis les
-              félicitations à gauche et la question sur la méthode (ou sa phrase
-              de réponse) à droite ; une faute ou une frappe non lue passe par-dessus.
-              Aucun focus pris : la frappe continue pendant qu'elles sont
-              affichées. Pas de région live ici : `data-annonce` porte le même
-              texte. -#}
+               aria-multiline="false" aria-describedby="tc-indice" tabindex="0"><span data-ligne aria-hidden="true">É È À Ç — État et Ça</span></div>
+
+          {#- Miroir temps réel contre l'AZERTY traditionnel de Windows + compteur
+              vécu des habitudes conservées. Hauteur réservée, zéro saut. -#}
+          <div class="tc__miroir" aria-live="off">
+            <div class="tc__miroir-bloc">
+              <span class="tc__miroir-label">Sur AZERTY Windows&nbsp;:</span>
+              <span class="tc__miroir-texte" data-miroir>Tapez ou cliquez une touche pour voir la différence en direct.</span>
+            </div>
+            <span class="tc__habitudes" data-habitudes hidden></span>
+          </div>
+
           <div class="tc__retours">
             <p class="tc__alerte" data-alerte hidden></p>
-            <p class="tc__note" data-note>Tapez sur votre propre clavier. Celui de l’écran montre où sont les caractères. Rien à installer.</p>
+            <p class="tc__note" data-note>Tapez sur votre clavier (AZERTY ou QWERTY) ou cliquez sur le clavier ci-dessous. Rien à installer.</p>
             <div class="tc__bande">
               <div class="message message--succes tc__bravo" data-bravo hidden>
                 <p><strong class="message__titre" data-bravo-titre></strong> <span data-bravo-texte></span></p>
               </div>
-              {#- Cachée tant qu'elle n'a rien à montrer (testeur.js, majDroite) : le
-                  bravo prend alors toute la largeur de la bande. -#}
-              <div class="tc__droite" hidden>
-                <div class="tc__methode" data-methode hidden>
-                  <p class="tc__methode-titre">Et d’habitude, comment tapez-vous un É&#8239;?</p>
-                  {#- La question attend sa réponse avant la cible suivante
-                      (retour d'Antoine du 2026-11-12) : cette sortie, Entrée ou
-                      Échap la passent. Elle suit la question, avant les
-                      réponses (second retour du même jour). -#}
-                  <button class="tc__lien tc__methode-passer" type="button" data-action="passer-question">Passer la question</button>
-                  <div class="tc__choix" role="group" aria-label="Votre façon d'écrire É">
-                    <button type="button" data-reponse="copier">Je le copie-colle</button>
-                    <button type="button" data-reponse="alt">Avec un code Alt (0201 ou 144)</button>
-                    <button type="button" data-reponse="correcteur">Le correcteur l’ajoute</button>
-                    <button type="button" data-reponse="table">Avec la table des caractères</button>
-                    <button type="button" data-reponse="logiciel">Avec un autre logiciel</button>
-                    <button type="button" data-reponse="verrmaj">Avec Verr. Maj. puis é</button>
-                    <button type="button" data-reponse="sans">Je ne mets pas d’accent</button>
-                  </div>
-                </div>
-                <p class="tc__methode-reponse" data-methode-reponse hidden></p>
-              </div>
             </div>
           </div>
-          <p class="tc__explication" data-explication></p>
-        </section>
-
-        {#- La question d'usage arrive juste avant l'étape qui en dépend. -#}
-        <section class="tc__usage" data-zone="parcours" data-ecrans="usage" aria-label="Votre usage" hidden>
-          <h2>Qu’écrivez-vous au quotidien&#8239;?</h2>
-          <p class="tc__usage-note">Plusieurs réponses possibles.</p>
-          <div class="tc__usages" role="group" aria-label="Vos usages quotidiens">
-            <button type="button" data-usage="documents" aria-pressed="false">Des mails et des documents</button>
-            <button type="button" data-usage="messages" aria-pressed="false">Des messages et des réseaux sociaux</button>
-            <button type="button" data-usage="code" aria-pressed="false">Du code</button>
-            <button type="button" data-usage="langues" aria-pressed="false">D’autres langues que le français</button>
-            <button type="button" data-usage="afrique" aria-pressed="false">Une langue d’Afrique&#8239;: bambara, peul, wolof…</button>
-          </div>
-          <button class="bouton bouton--primaire tc__usage-suite" type="button" data-action="usage-suite">Continuer</button>
         </section>
 
         <section class="tc__vue" data-zone="libre" data-montage="libre" aria-labelledby="tc-titre-libre" hidden>
@@ -234,14 +167,19 @@ jsonLd:
           <h2 id="tc-titre-recherche">Chercher un caractère</h2>
         </section>
 
-        {#- Au bilan : le dernier retour (« C’est écrit. Avec les mêmes
-            touches… », décision du 2026-10-03), sans clic ni délai, puis les
-            trois liens du bas (L2). Le clavier dessiné n'est pas affiché au bilan
-            (retour d'Antoine du 2026-11-12, testeur.css) : le détail des étapes
-            suit directement. -#}
         <section class="tc__resume" data-zone="parcours" data-ecrans="synthese" aria-label="Résultat de votre essai" hidden>
           <div class="message message--succes tc__dernier" data-dernier hidden>
             <p><strong class="message__titre" data-dernier-titre></strong> <span data-dernier-texte></span></p>
+          </div>
+          <p class="tc__bilan-habitudes" data-bilan-habitudes hidden></p>
+          {#- QR code /download affiché en mode stand (`?stand=1`) pour repartir
+              avec le lien d'installation sur son téléphone. -#}
+          <div class="tc__qr" data-stand-qr hidden>
+            <img src="/assets/qr-download.svg" alt="QR code vers la page de téléchargement azerty.global/download" width="116" height="116">
+            <div>
+              <strong>Repartir avec le lien</strong>
+              <p>Scannez ce QR code pour ouvrir <code>azerty.global/download</code> sur votre téléphone.</p>
+            </div>
           </div>
         </section>
       </div>
@@ -250,48 +188,69 @@ jsonLd:
       <figure class="tc__instrument">
         {{ dessin(clavier, "testeur-clavier", "synthese") }}
         <figcaption class="tc__legende">
-          <span data-legende>Les lettres gardent leur place. Les caractères avec AltGr se lisent à droite des touches.</span>
+          <span data-legende>Les lettres gardent leur place. Cliquez une touche ou tapez sur votre clavier.</span>
           <span data-mode>Clavier au repos</span>
         </figcaption>
       </figure>
 
-      {#- Le détail du bilan : les changements essayés, ceux qu'il reste à
-          essayer, « En plus » et les bonus. Le résultat et les liens du bas sont
-          juste au-dessus (le clavier, entre les deux, est masqué au bilan). -#}
+      {#- Bilan : défis réussis, défis restants cliquables pour y retourner en un
+          clic, et question optionnelle non bloquante sur É. -#}
       <section class="tc__bilan" data-ecrans="synthese" aria-label="Bilan de votre essai" hidden>
         <div class="tc__acquis">
           <p class="tc__bilan-texte" data-bilan-faits-titre>Vous venez d’essayer&nbsp;:</p>
           <ul class="tc__faits" data-bilan-faits></ul>
-          <p class="tc__bilan-texte" data-bilan-reste-titre>Pas encore essayé&nbsp;:</p>
+          <p class="tc__bilan-texte" data-bilan-reste-titre>À essayer aussi&nbsp;:</p>
           <ul class="tc__faits tc__faits--reste" data-bilan-reste></ul>
-          <p class="tc__bilan-texte" data-bilan-plus-titre>En plus&nbsp;:</p>
-          <ul class="tc__faits" data-bilan-plus></ul>
         </div>
-        <div class="tc__suite">
-          <div class="tc__bonus" data-bonus-bloc>
-            <p class="tc__bilan-texte" data-bonus-titre>Essayer aussi, pour votre usage&nbsp;:</p>
-            <div class="tc__bonus-liste" data-bonus-liste></div>
+        <div class="tc__bilan-methode" data-methode-bilan>
+          <p class="tc__bilan-texte">Avant aujourd’hui, comment tapiez-vous un É&#8239;?</p>
+          <div class="tc__choix" role="group" aria-label="Votre façon habituelle d'écrire É">
+            <button type="button" data-reponse="copier">Copier-coller</button>
+            <button type="button" data-reponse="alt">Code Alt</button>
+            <button type="button" data-reponse="correcteur">Correcteur</button>
+            <button type="button" data-reponse="verrmaj">Verr. Maj. + é</button>
+            <button type="button" data-reponse="sans">Sans accent</button>
           </div>
+          <p class="tc__methode-reponse" data-methode-reponse hidden></p>
         </div>
       </section>
 
       <p class="visuellement-cache" data-annonce aria-live="polite"></p>
     </div>
 
-    {#- Sous 900 px et sur tactile : le parcours suppose un clavier physique,
-        la page le dit au lieu d'afficher un testeur inutilisable. Placé après
-        le bureau pour se lire après l'h1 de l'en-tête. -#}
+    {#- Sortie mobile et tactile : démonstration interactive de 4 gestes au
+        doigt + vrai partage/copie du lien + recherche de caractère dessous. -#}
     <div class="tc__etroit">
-      <h2>À essayer sur ordinateur</h2>
-      <p>
-        Le testeur se sert du clavier physique de votre ordinateur. Revenez sur cette page depuis
-        un ordinateur pour faire les trois exercices.
-      </p>
-      {#- Critique pré-publication du 2026-10-10 (UX-02) : la page ne s'arrête
-          pas là, même relais que /e-aigu-majuscule. -#}
-      <p class="tc__etroit-action">
-        <a href="/download#installation" class="bouton bouton--primaire" data-mesure="vers_telechargement" data-mesure-emplacement="testeur_etroit">Envoyer le lien à mon ordinateur</a>
-      </p>
+      <section class="tc__tactile-demo" data-tactile-demo aria-label="Essayer 4 gestes au doigt">
+        <div class="tc__tactile-entete">
+          <h2>Essayez 4 gestes au doigt</h2>
+          <span class="tc__tactile-compteur" data-tactile-compteur>0 sur 4</span>
+        </div>
+        <div class="tc__tactile-onglets" role="group" aria-label="Choisir un geste à essayer">
+          <button type="button" class="tc__tactile-onglet" data-geste-id="e-aigu" aria-pressed="true">É</button>
+          <button type="button" class="tc__tactile-onglet" data-geste-id="arobase" aria-pressed="false">@</button>
+          <button type="button" class="tc__tactile-onglet" data-geste-id="accolade" aria-pressed="false">{ }</button>
+          <button type="button" class="tc__tactile-onglet" data-geste-id="guillemet" aria-pressed="false">« »</button>
+        </div>
+        <p class="tc__tactile-consigne" data-tactile-consigne>Touchez <strong>Verr. Maj.</strong> puis <strong>é</strong> pour obtenir É.</p>
+        <div class="tc__tactile-touches" data-tactile-touches></div>
+        <div class="tc__tactile-resultat" data-tactile-resultat aria-live="polite">
+          <span class="tc__tactile-sortie" data-tactile-global>Touchez les touches ci-dessus</span>
+          <span class="tc__tactile-windows" data-tactile-windows></span>
+        </div>
+      </section>
+
+      <div class="tc__etroit-relais">
+        <h3>Le parcours complet sur ordinateur</h3>
+        <p>
+          Pour taper des phrases entières sur votre clavier physique, ouvrez cette page sur
+          ordinateur ou utilisez la recherche de caractères ci-dessous.
+        </p>
+        <p class="tc__etroit-action">
+          <button type="button" class="bouton bouton--primaire" data-action="partager-mobile" data-mesure="testeur_cta" data-mesure-cible="partage_mobile">Envoyer le lien à mon ordinateur</button>
+          <a href="/download#installation" class="bouton bouton--secondaire" data-mesure="vers_telechargement" data-mesure-emplacement="testeur_etroit">Télécharger pour ordinateur</a>
+        </p>
+      </div>
     </div>
 
     <noscript>
@@ -310,28 +269,21 @@ jsonLd:
       <div class="prose">
         <h2>Ce que fait le testeur</h2>
         <p>
-          Trois exercices, deux minutes&nbsp;: écrire <strong>É È À Ç</strong> avec Verr. Maj.,
-          écrire une adresse mail avec l’arobase et le point en accès direct, puis un exercice
-          choisi selon ce que vous écrivez&nbsp;: la typographie française, les majuscules en début
-          de phrase, les symboles du code, les accents d’autres langues ou les lettres d’une langue
-          d’Afrique. Vous tapez sur votre propre clavier&#8239;; la page
-          affiche ce qu’AZERTY Global produirait, et vous indique la touche et les modificateurs
-          à utiliser quand vous hésitez.
+          Sept micro-défis courts à essayer dans l’ordre que vous voulez&nbsp;: écrire
+          <strong>É È À Ç</strong> avec Verr. Maj., taper une adresse mail avec l’arobase et le
+          point directs, coder avec les accolades sur la rangée centrale, composer la typographie
+          française, les accents d’autres langues, les lettres africaines, puis vérifier sur une
+          phrase naturelle combien de vos habitudes restent intactes.
         </p>
         <p>
-          Rien ne s’installe et rien n’est enregistré&nbsp;: ce que vous tapez ne quitte pas cet
-          onglet, et fermer la page n’en laisse aucune trace. Vos réponses de départ servent
-          seulement à adapter le parcours pendant la visite.
+          À chaque frappe, une ligne miroir montre ce que l’AZERTY traditionnel de Windows aurait
+          écrit avec les mêmes doigts. Rien ne s’installe et rien n’est enregistré&nbsp;: ce que
+          vous tapez ne quitte jamais cet onglet.
         </p>
       </div>
     </div>
   </section>
 
-  {#- FAQ d'essai courte (spec 19/09 §2, item 5 ; questions du 07/08 §6).
-      Ce sont les questions de quelqu'un en train de tester, pas celles du
-      produit — /faq garde ces dernières. Réponses d'une à deux phrases,
-      affichées, jamais repliées : sur une page de conversion, un accordéon
-      coûte un clic pour cacher deux lignes. -#}
   <section class="section" aria-labelledby="faq-essai">
     <div class="conteneur">
       <div class="prose mesure-lecture">
@@ -346,28 +298,29 @@ jsonLd:
         <h3>Pourquoi ce que je tape ne correspond pas à ce qui s’affiche&#8239;?</h3>
         <p>
           Parce que la page traduit vos frappes&nbsp;: votre clavier reste celui qu’il a toujours
-          été, et la zone de test montre ce qu’AZERTY Global aurait produit à sa place. Une fois
-          installé, c’est le clavier lui-même qui le fait, partout.
+          été, et la zone de test montre ce qu’AZERTY Global aurait produit à sa place, face à
+          l’AZERTY traditionnel de Windows. Une fois installé, c’est le clavier lui-même qui le
+          fait, partout.
         </p>
 
-        <h3>Est-ce que ça fonctionne si mon clavier est en QWERTY&#8239;?</h3>
+        <h3>Est-ce que ça fonctionne si mon clavier est en QWERTY ou sur Mac&#8239;?</h3>
         <p>
-          Oui. Le testeur lit la <em>position</em> des touches, pas les lettres gravées dessus&nbsp;:
-          la touche à droite du <kbd>L</kbd> donne un <kbd>M</kbd>, que votre clavier soit AZERTY,
-          QWERTY ou QWERTZ.
+          Oui. Le testeur lit la <em>position</em> physique des touches et gère aussi la touche
+          <kbd>Alt</kbd> droite en QWERTY sous Windows et Linux, ainsi que <kbd>Option</kbd> sur
+          macOS.
         </p>
 
         <h3>Le testeur enregistre-t-il ce que je tape&#8239;?</h3>
         <p>
           Non. Ce que vous tapez reste dans cet onglet et n’est jamais envoyé. Rien n’est écrit
-          sur votre appareil non plus&nbsp;: revenir sur la page recommence le parcours au début.
+          sur votre appareil non plus&nbsp;: revenir sur la page recommence au début.
         </p>
 
         <h3>Puis-je tester depuis mon téléphone&#8239;?</h3>
         <p>
-          Pas encore&nbsp;: le parcours suppose un clavier physique, donc la page affiche une notice
-          sur mobile plutôt qu’un testeur inutilisable. Une version tactile, à tenir en paysage,
-          est en préparation.
+          Oui&nbsp;: sur mobile, vous pouvez déjà essayer les quatre gestes clés au doigt face à
+          Windows et utiliser <strong>Chercher un caractère</strong>. Les défis de frappe rapide
+          se jouent ensuite sur clavier physique d’ordinateur.
         </p>
 
         <h3>Comment l’installer pour de vrai&#8239;?</h3>

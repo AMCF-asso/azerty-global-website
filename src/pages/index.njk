@@ -42,16 +42,10 @@ eleventyComputed:
             },
             "description": "Disposition de clavier française modernisée pour Windows, macOS et Linux. Facilite les majuscules accentuées, la programmation, la typographie française et les langues étrangères. Alternative à l'AZERTY AFNOR avec une transition douce.",
             "softwareVersion": "{{ telechargements.kit('msixbundle').version }}",
-            "author": [
-              {
-                "@type": "Person",
-                "name": "Robert Hodge"
-              },
-              {
-                "@type": "Person",
-                "name": "Antoine Olivier"
-              }
-            ],
+            "author": {
+              "@type": "Person",
+              "name": "Antoine Olivier"
+            },
             "publisher": {
               "@type": "Organization",
               "name": "Association pour la Modernisation du Clavier Français",
@@ -425,10 +419,11 @@ eleventyComputed:
       <p>AZERTY Global s’installe sans compte ni dépendance réseau, et les postes conservent
       l’AZERTY existant à côté&nbsp;: chacun passe de l’un à l’autre quand il le décide.</p>
       <p>L’AMCF publie le code sous licence EUPL&nbsp;1.2, signe les paquets destinés aux
-      organisations et met à disposition l’aide-mémoire imprimable ainsi qu’un parcours de
-      prise en main. L’AMCF accompagne gratuitement les écoles et les administrations qui
-      déploient AZERTY Global, à commencer par un <a href="/pilote">pilote sur quelques
-      postes</a>.</p>
+      organisations (kit Entreprise v1.3.0 avec stratégies de groupe ADMX, compatibilité Citrix et
+      fichiers natifs Linux XKB et XCompose) et met à disposition l’aide-mémoire imprimable ainsi
+      qu’un parcours de prise en main. L’AMCF accompagne gratuitement les écoles et les
+      administrations qui déploient AZERTY Global, à commencer par un <a href="/pilote">pilote sur
+      quelques postes</a>.</p>
     </div>
 
     <details class="notice">
@@ -451,7 +446,11 @@ eleventyComputed:
     <div class="etapes-suivantes">
       <a href="/entreprises" class="etape-suivante">
         <strong>En entreprise</strong>
-        <p>Déploiement, kit d’installation et accompagnement des équipes</p>
+        <p>Kit MSIX signé, stratégies ADMX et accompagnement</p>
+      </a>
+      <a href="/administrations" class="etape-suivante">
+        <strong>En administration</strong>
+        <p>Fiche DSI v1.3.0, déploiement ADMX/Citrix et pilote gratuit</p>
       </a>
       <a href="/ecoles" class="etape-suivante">
         <strong>En école</strong>

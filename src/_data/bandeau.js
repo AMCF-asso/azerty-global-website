@@ -23,14 +23,14 @@ module.exports = {
     avant: "Essayez AZERTY Global en vrai à ",
     lien: "Open\u00A0Source\u00A0Experience",
     apres:
-      " (Paris Porte de Versailles, Hall\u00A05.2) le 9\u00A0décembre\u00A0: stand gratuit de l’AMCF.",
+      " (Paris Porte de Versailles, Hall\u00A05.2, Village associatif) le 9\u00A0décembre\u00A0: stand\u00A0A16 de l’AMCF, gratuit.",
     fermer: "Fermer l’annonce"
   },
   en: {
     avant: "Try AZERTY Global live at ",
     lien: "Open\u00A0Source\u00A0Experience",
     apres:
-      " (Paris Porte de Versailles, Hall\u00A05.2) on 9\u00A0December: free AMCF booth.",
+      " (Paris Porte de Versailles, Hall\u00A05.2, Community Village) on 9\u00A0December: free AMCF booth\u00A0A16.",
     fermer: "Dismiss announcement"
   }
 };
