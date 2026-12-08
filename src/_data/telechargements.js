@@ -37,7 +37,7 @@ const KITS = [
     id: "store",
     libelle: "Microsoft Store",
     // Même paquet que le MSIX signé AMCF, publié par le Store sous sa propre signature.
-    version: "1.1.0",
+    version: "1.3.0",
     url: "https://apps.microsoft.com/detail/9n4bts43sssz",
     fichier: null,
     octets: null,
@@ -47,23 +47,23 @@ const KITS = [
   {
     id: "msixbundle",
     libelle: "MSIX signé AMCF",
-    version: "1.1.0",
-    url: "https://download.azerty.global/AZERTY_Global_1.1.0.msixbundle",
-    fichier: "AZERTY_Global_1.1.0.msixbundle",
-    octets: 12923344,
-    sha256: "79A9C9C80CE9441272961DA20CEC3206307D26CD9BBF23AB57F9D7BE8BF6530E",
-    mesure: "2026-09-02",
+    version: "1.3.0",
+    url: "https://download.azerty.global/AZERTY_Global_1.3.0.msixbundle",
+    fichier: "AZERTY_Global_1.3.0.msixbundle",
+    octets: 7769015,
+    sha256: "B68A9CF72DB0C0D75DD3882965BE142B00342CFF7988C457B01CEFE49A5A79BE",
+    mesure: "2026-12-08",
   },
   {
     id: "entreprise",
     libelle: "Kit entreprise",
-    // Contient le msixbundle ci-dessus, sa .sha256, la fiche DSI et les supports.
-    version: "1.1.0",
+    // Contient le msixbundle ci-dessus, sa .sha256, les modèles ADMX/ADML et les supports DSI.
+    version: "1.3.0",
     url: "https://download.azerty.global/AZERTY_Global_Entreprise.zip",
     fichier: "AZERTY_Global_Entreprise.zip",
-    octets: 14538829,
-    sha256: "1B040DE6AE43A43E6AD0C8EABD962E18083FF084DDCB3ED19EAE8CC4F9C7BFFC",
-    mesure: "2026-09-02",
+    octets: 9505648,
+    sha256: "AACFE05D22FE1C0FB637E76929D0BDD82F075F4E9D44AC77C3F022B62316E85B",
+    mesure: "2026-12-08",
   },
   {
     id: "windows",
