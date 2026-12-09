@@ -1,0 +1,661 @@
+/* Page /stand — carte de poche mobile-first adaptée tablette et ordinateur
+   (QCM Antoine 2026-12-09). Toute valeur vient de css/v2/jetons.css.
+
+   - Mobile (360×740 / 390×844) : 1 colonne, 1 CTA primaire zone pouce,
+     relais PC natif + rappel agenda .ics + vCard, 0 formulaire, 0 captcha.
+   - Tablette (768×1024) : actions bornées + grille 2 colonnes pour les points
+     et cartes-liens + encart QR / partage collègue.
+   - Ordinateur (>= 1024px) : grille 2 colonnes (max 66 rem), CTA inversé vers
+     Télécharger + Essayer en ligne, onglets visibles sans scroller. */
+
+.page-stand {
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.stand-conteneur {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+  padding-inline: var(--e-4);
+}
+
+@media (min-width: 640px) {
+  .stand-conteneur {
+    padding-inline: var(--e-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stand-conteneur {
+    width: min(100%, 68rem);
+    padding-inline: var(--e-6);
+  }
+}
+
+/* ——— Micro-en-tête stand (48 px max) ——— */
+
+.stand-barre {
+  border-bottom: 1px solid var(--bordure);
+  background: var(--papier);
+}
+
+.stand-barre__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 48px;
+  padding-block: var(--e-1);
+}
+
+.stand-barre__marque {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min);
+  text-decoration: none;
+}
+
+.stand-barre__logo {
+  display: block;
+  height: 28px;
+  width: auto;
+  filter: var(--filtre-logo);
+}
+
+.stand-barre__etiquette {
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+  white-space: nowrap;
+}
+
+.stand-barre__droite {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--e-1);
+}
+
+.stand-barre__langue,
+.stand-barre__site {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--cible-min);
+  min-height: var(--cible-min);
+  padding-inline: var(--e-2);
+  font-size: var(--t-petit);
+  color: var(--texte-2);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  white-space: nowrap;
+}
+
+.stand-barre__langue:hover,
+.stand-barre__site:hover {
+  color: var(--encre);
+}
+
+/* ——— Corps & grille responsive ——— */
+
+.stand-grille {
+  display: grid;
+  gap: 0;
+}
+
+@media (min-width: 1024px) {
+  .stand-grille {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: var(--e-7);
+    align-items: start;
+    padding-block: var(--e-6);
+  }
+}
+
+/* ——— Premier écran : identité + preuve + zone pouce ——— */
+
+.stand-heros {
+  padding-block: var(--e-3) var(--e-5);
+}
+
+@media (min-width: 1024px) {
+  .stand-heros {
+    padding-block: 0;
+  }
+}
+
+.stand-presente {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--cible-min);
+  margin-bottom: var(--e-1);
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+  text-decoration: none;
+}
+
+.stand-presente:hover {
+  color: var(--encre);
+}
+
+.stand-presente strong {
+  color: var(--encre);
+  font-weight: 600;
+}
+
+.stand-presente__photo {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.stand-presente__photo img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.stand-heros__tete h1 {
+  margin: 0;
+  font-family: var(--police-serif);
+  font-size: clamp(1.6rem, 7vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  max-width: 18ch;
+}
+
+.stand-heros__sous {
+  margin: var(--e-1) 0 0;
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+  line-height: 1.35;
+}
+
+/* ——— Preuve typographique compacte + 3 exemples ——— */
+
+.stand-preuve {
+  margin: var(--e-3) 0 0;
+  padding: var(--e-3) var(--e-4);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-controle);
+  container-type: inline-size;
+}
+
+.stand-preuve__ligne + .stand-preuve__ligne {
+  margin-top: var(--e-2);
+  padding-top: var(--e-2);
+  border-top: 1px solid var(--bordure);
+}
+
+.stand-preuve__clavier {
+  margin: 0 0 2px;
+  color: var(--texte-2);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.stand-preuve__phrase {
+  margin: 0;
+  font-family: var(--police-serif);
+  font-weight: 600;
+  font-size: clamp(1.55rem, 10.2cqi, 2.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--encre);
+  min-height: 1.15em;
+}
+
+.stand-preuve__phrase .accent {
+  color: var(--action);
+}
+
+.stand-preuve__phrase--avant {
+  font-size: clamp(1.08rem, 6.8cqi, 1.5rem);
+  color: var(--texte-2);
+}
+
+.stand-preuve__phrase--avant .accent {
+  color: var(--encre);
+  text-decoration: underline wavy var(--texte-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+.stand-preuve figcaption {
+  margin-top: var(--e-2);
+  color: var(--texte-2);
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 1.4em;
+}
+
+.stand-preuve__choix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e-1);
+  margin-top: var(--e-3);
+  padding-top: var(--e-2);
+  border-top: 1px solid var(--bordure);
+}
+
+.stand-puce {
+  min-height: var(--cible-min);
+  padding: var(--e-1) var(--e-1);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-controle);
+  background: var(--papier);
+  color: var(--texte-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--duree-controle), color var(--duree-controle), border-color var(--duree-controle);
+}
+
+.stand-puce:hover {
+  color: var(--encre);
+  border-color: var(--encre);
+}
+
+.stand-puce[aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--papier);
+  border-color: var(--encre);
+}
+
+/* ——— Actions zone pouce (mobile) vs actions directes (ordinateur) ——— */
+
+.stand-actions {
+  margin-top: var(--e-4);
+  display: grid;
+  gap: var(--e-2);
+}
+
+.stand-actions--bureau {
+  display: none;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .stand-actions {
+    max-width: 30rem;
+  }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .stand-actions--mobile {
+    display: none;
+  }
+  .stand-actions--bureau {
+    display: grid;
+  }
+}
+
+.stand-actions__note {
+  margin: 0;
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+}
+
+.stand-cta {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+  text-align: center;
+  font-weight: 600;
+}
+
+.stand-raccourcis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e-2);
+}
+
+.stand-raccourci {
+  width: 100%;
+  min-height: var(--cible-min);
+  padding-inline: var(--e-2);
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+}
+
+.stand-statut {
+  margin: var(--e-2) 0 0;
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--rayon-controle);
+  background: var(--succes-fond);
+  color: var(--succes);
+  border: 1px solid var(--succes);
+  font-size: var(--t-petit);
+  line-height: 1.4;
+}
+
+.stand-replis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--e-2);
+  margin-top: 2px;
+}
+
+.stand-lien-bouton,
+.stand-lien-discret {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min);
+  padding-inline: var(--e-1);
+  background: none;
+  border: 0;
+  color: var(--texte-2);
+  font: inherit;
+  font-size: var(--t-petit);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.stand-lien-bouton:hover,
+.stand-lien-discret:hover {
+  color: var(--encre);
+}
+
+.stand-sep {
+  color: var(--bordure);
+}
+
+.stand-noscript {
+  margin: var(--e-2) 0 0;
+  font-size: var(--t-petit);
+  color: var(--texte-2);
+}
+
+/* ——— Partage collègue + QR sur tablette et ordinateur ——— */
+
+.stand-partage-bureau {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .stand-partage-bureau {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+    margin-top: var(--e-4);
+    padding: var(--e-3) var(--e-4);
+    background: var(--surface);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-controle);
+    max-width: 30rem;
+  }
+
+  .stand-partage-bureau__qr {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    display: block;
+    background: #ffffff;
+    padding: 4px;
+    border-radius: var(--rayon-controle);
+  }
+
+  .stand-partage-bureau__titre {
+    margin: 0;
+    font-size: var(--t-petit);
+    font-weight: 600;
+    color: var(--encre);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stand-partage-bureau {
+    max-width: none;
+  }
+}
+
+/* ——— Section profils (3 onglets tactiles) ——— */
+
+.stand-profils {
+  padding-block: var(--e-4) var(--e-6);
+  border-top: 1px solid var(--bordure);
+}
+
+@media (min-width: 1024px) {
+  .stand-profils {
+    padding-block: 0;
+    border-top: 0;
+  }
+}
+
+.stand-onglets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e-1);
+  padding: var(--e-1);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-controle);
+}
+
+.stand-onglet {
+  min-height: var(--cible-min);
+  padding: var(--e-2) var(--e-1);
+  border: 0;
+  border-radius: var(--rayon-controle);
+  background: transparent;
+  color: var(--texte-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--duree-controle), color var(--duree-controle);
+}
+
+.stand-onglet:hover {
+  color: var(--encre);
+}
+
+.stand-onglet[aria-selected="true"] {
+  background: var(--encre);
+  color: var(--papier);
+}
+
+.stand-panneau {
+  margin-top: var(--e-4);
+}
+
+.stand-js .stand-panneau[hidden] {
+  display: none;
+}
+
+.stand-panneau__titre {
+  margin: 0 0 var(--e-2);
+  font-family: var(--police-serif);
+  font-size: var(--t-h3);
+  line-height: 1.2;
+}
+
+.stand-panneau__intro {
+  margin: 0 0 var(--e-4);
+  color: var(--texte-2);
+  font-size: var(--t-corps);
+  line-height: 1.45;
+}
+
+.stand-points {
+  margin: 0 0 var(--e-4);
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--e-2);
+}
+
+.stand-points li {
+  padding: var(--e-3);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-controle);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.stand-cartes-liens {
+  display: grid;
+  gap: var(--e-2);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .stand-points,
+  .stand-cartes-liens {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.stand-carte-lien {
+  display: grid;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--e-3) var(--e-4);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-controle);
+  color: var(--encre);
+  text-decoration: none;
+  transition: border-color var(--duree-controle);
+}
+
+.stand-carte-lien:hover {
+  border-color: var(--action);
+}
+
+.stand-carte-lien strong {
+  color: var(--action);
+  font-size: var(--t-corps);
+}
+
+.stand-carte-lien span {
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+}
+
+/* ——— Panneau Contact ——— */
+
+.stand-auteur {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  margin-bottom: var(--e-4);
+}
+
+.stand-auteur__portrait {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  display: block;
+}
+
+.stand-auteur__portrait img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--rayon-controle);
+}
+
+.stand-auteur__corps {
+  min-width: 0;
+}
+
+.stand-auteur__bio {
+  margin: var(--e-1) 0 0;
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+  line-height: 1.4;
+}
+
+.stand-liens {
+  margin: 0;
+}
+
+.stand-liens > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: var(--e-2);
+  align-items: center;
+  border-top: 1px solid var(--bordure);
+}
+
+.stand-liens > div:last-child {
+  border-bottom: 1px solid var(--bordure);
+}
+
+.stand-liens dt {
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+}
+
+.stand-liens dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.stand-liens a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min);
+  overflow-wrap: anywhere;
+}
+
+/* ——— Mini pied de page ——— */
+
+.stand-pied {
+  border-top: 1px solid var(--bordure);
+  padding-block: var(--e-4) var(--e-5);
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+}
+
+.stand-pied__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2) var(--e-4);
+}
+
+.stand-pied__ligne {
+  margin: 0;
+}
+
+.stand-pied__ligne a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--cible-min);
+  min-height: var(--cible-min);
+  padding-inline: var(--e-1);
+}
+
+.stand-pied__liens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-1) var(--e-3);
+}
+
+.stand-pied__liens a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--cible-min);
+  min-height: var(--cible-min);
+  color: var(--texte-2);
+}
+
+.stand-pied__liens a:hover {
+  color: var(--encre);
+}

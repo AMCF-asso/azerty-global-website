@@ -112,16 +112,18 @@
 <body class="{{ bodyClass }}">
   <a href="#contenu-principal" class="lien-evitement">{% if pageLocale == "en" %}Skip to main content{% else %}Aller au contenu principal{% endif %}</a>
 
+{% if not sansChrome %}
 {% include "v2/entete.njk" %}
 {#- Pas de bandeau sur /testeur : la vue interactive et les 5 rangées du clavier
     doivent tenir sans défiler dès 1280x620 (testeur-libre.spec.js / testeur-recherche.spec.js). -#}
 {% if bodyClass != "page-testeur" %}{% include "v2/bandeau.njk" %}{% endif %}
+{% endif %}
 
   <main id="contenu-principal">
 {{ content | safe }}
   </main>
 
-{% include "v2/pied.njk" %}
+{% if not sansChrome %}{% include "v2/pied.njk" %}{% endif %}
 
   <script defer src="{{ '/js/v2/shell.js' | versionne(versionAssets) }}"></script>
   {#- Mesure d'audience (Umami, garde d'hôte, opposition, mode test ?mesure=test) :

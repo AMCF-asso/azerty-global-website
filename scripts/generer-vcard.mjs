@@ -16,7 +16,7 @@ const SORTIE = path.join(ROOT, "assets", "contact", "antoine-olivier.vcf");
 const PHOTO = path.join(ROOT, "images", "antoine-clavier-cadre-300.jpg");
 
 const PROFILS = [
-  { type: "linkedin", url: "" },
+  { type: "linkedin", url: "https://www.linkedin.com/in/antoine-olivier-ai/" },
   { type: "facebook", url: "" },
 ];
 
