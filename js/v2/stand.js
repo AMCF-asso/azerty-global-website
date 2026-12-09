@@ -1,8 +1,10 @@
-/* Comportement de la page /stand (carte de poche mobile-first, QCM 2026-12-09).
+/* Comportement de la page /stand (mobile-first, tablette et ordinateur, QCM 2026-12-09).
    Zéro dépendance externe, CSP 'self', 100 % fonctionnel hors-ligne après chargement :
-   1. Relais téléphone -> ordinateur : Web Share API en 1 tap, repli copie presse-papiers.
-   2. Rappel agenda .ics généré localement (ce soir 19 h, ou demain 9 h 30 après 18 h 30).
-   3. Onglets profils ARIA (Particulier / DSI / Contact) avec support d'ancre (#dsi, #contact). */
+   1. Preuve multi-exemples (Majuscules / Français « » œ / Code { }).
+   2. Relais téléphone -> ordinateur : Web Share API en 1 tap, repli copie presse-papiers.
+   3. Rappel agenda .ics généré localement (ce soir 19 h, ou demain 9 h 30 après 18 h 30).
+   4. Partage collègue sur tablette/ordinateur (copie d'un message prêt à envoyer).
+   5. Onglets profils ARIA (Particulier / DSI / Contact) avec support d'ancre (#dsi, #contact). */
 
 (function () {
   "use strict";
@@ -12,11 +14,14 @@
   var URL_TELECHARGEMENT = "https://azerty.global/download";
   var TEXTE_PARTAGE =
     "AZERTY Global (clavier AZERTY amélioré, gratuit et libre) — à installer sur ordinateur (Windows, macOS, Linux) :";
+  var MESSAGE_COLLEGUE =
+    "Je te partage AZERTY Global : un clavier AZERTY amélioré, gratuit et libre (majuscules accentuées É È Ç À, guillemets « », œ et symboles de code sans changer nos habitudes). À essayer sur Windows, macOS ou Linux : https://azerty.global/download";
 
   var statut = document.querySelector("[data-stand-statut]");
   var btnPartage = document.querySelector("[data-stand-partage]");
-  var btnCopie = document.querySelector("[data-stand-copie]");
-  var btnIcs = document.querySelector("[data-stand-ics]");
+  var btnsCopie = Array.prototype.slice.call(document.querySelectorAll("[data-stand-copie]"));
+  var btnsIcs = Array.prototype.slice.call(document.querySelectorAll("[data-stand-ics]"));
+  var btnCollegue = document.querySelector("[data-stand-collegue]");
 
   function mesurer(nom, donnees) {
     try {
@@ -30,22 +35,22 @@
     statut.hidden = false;
   }
 
-  function copierLien() {
+  function copierTexte(texte, messageOk, evenement) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(URL_TELECHARGEMENT).then(function () {
-        annoncer("Lien copié : " + URL_TELECHARGEMENT + " — collez-le dans vos messages ou notes.");
-        mesurer("stand_copie");
+      return navigator.clipboard.writeText(texte).then(function () {
+        annoncer(messageOk);
+        if (evenement) mesurer(evenement);
         return true;
       }).catch(function () {
-        return copieFallback();
+        return copieFallback(texte, messageOk, evenement);
       });
     }
-    return Promise.resolve(copieFallback());
+    return Promise.resolve(copieFallback(texte, messageOk, evenement));
   }
 
-  function copieFallback() {
+  function copieFallback(texte, messageOk, evenement) {
     var champ = document.createElement("textarea");
-    champ.value = URL_TELECHARGEMENT;
+    champ.value = texte;
     champ.setAttribute("readonly", "");
     champ.style.position = "fixed";
     champ.style.opacity = "0";
@@ -59,12 +64,20 @@
     }
     document.body.removeChild(champ);
     if (ok) {
-      annoncer("Lien copié : " + URL_TELECHARGEMENT + " — collez-le dans vos messages ou notes.");
-      mesurer("stand_copie");
+      annoncer(messageOk);
+      if (evenement) mesurer(evenement);
     } else {
       annoncer("Adresse à ouvrir sur ordinateur : " + URL_TELECHARGEMENT);
     }
     return ok;
+  }
+
+  function copierLien() {
+    return copierTexte(
+      URL_TELECHARGEMENT,
+      "Lien copié : " + URL_TELECHARGEMENT + " — collez-le dans vos messages ou notes.",
+      "stand_copie"
+    );
   }
 
   if (btnPartage) {
@@ -87,11 +100,96 @@
     });
   }
 
-  if (btnCopie) {
-    btnCopie.addEventListener("click", function () {
+  btnsCopie.forEach(function (btn) {
+    btn.addEventListener("click", function () {
       copierLien();
     });
+  });
+
+  if (btnCollegue) {
+    btnCollegue.addEventListener("click", function () {
+      copierTexte(
+        MESSAGE_COLLEGUE,
+        "Message prêt à envoyer copié — collez-le dans Teams, Slack ou un e-mail.",
+        "stand_collegue"
+      );
+    });
   }
+
+  /* ——— Preuve multi-exemples (DOM sûr sans innerHTML) ——— */
+
+  var EXEMPLES = {
+    maj: {
+      apres: [
+        { t: "Ç", a: true }, { t: "A G" }, { t: "È", a: true },
+        { t: "LE D" }, { t: "É", a: true }, { t: "J" }, { t: "À", a: true }
+      ],
+      avant: [
+        { t: "9", a: true }, { t: "A G" }, { t: "7", a: true },
+        { t: "LE D" }, { t: "2", a: true }, { t: "J" }, { t: "0", a: true }
+      ],
+      legende: [{ t: "Les mêmes touches, avec " }, { k: "Verr.\u00A0Maj." }, { t: " activé." }]
+    },
+    fr: {
+      apres: [
+        { t: "«", a: true }, { t: "\u00A0C" }, { t: "’", a: true },
+        { t: "est un v" }, { t: "œ", a: true }, { t: "u\u00A0" }, { t: "»", a: true }
+      ],
+      avant: [
+        { t: "\"", a: true }, { t: "C" }, { t: "'", a: true },
+        { t: "est un v" }, { t: "oe", a: true }, { t: "u" }, { t: "\"", a: true }
+      ],
+      legende: [{ t: "Guillemets et e dans l’o (œ) directs, sans code Alt." }]
+    },
+    code: {
+      apres: [
+        { t: "{ }", a: true }, { t: "  " }, { t: "[ ]", a: true }, { t: "  " }, { t: "\\ |", a: true }
+      ],
+      avant: [
+        { t: "AltGr + 4, 5, 8, 6…" }
+      ],
+      legende: [{ t: "Sous les doigts avec " }, { k: "AltGr" }, { t: " sur la rangée de repos (D F G H J K)." }]
+    }
+  };
+
+  var elApres = document.querySelector("[data-preuve-apres]");
+  var elAvant = document.querySelector("[data-preuve-avant]");
+  var elLegende = document.querySelector("[data-preuve-legende]");
+  var pucesPreuve = Array.prototype.slice.call(document.querySelectorAll("[data-preuve-mode]"));
+
+  function remplirSegments(cible, segments) {
+    if (!cible) return;
+    while (cible.firstChild) cible.removeChild(cible.firstChild);
+    segments.forEach(function (seg) {
+      if (seg.k) {
+        var kbd = document.createElement("kbd");
+        kbd.textContent = seg.k;
+        cible.appendChild(kbd);
+      } else if (seg.a) {
+        var span = document.createElement("span");
+        span.className = "accent";
+        span.textContent = seg.t;
+        cible.appendChild(span);
+      } else {
+        cible.appendChild(document.createTextNode(seg.t));
+      }
+    });
+  }
+
+  pucesPreuve.forEach(function (puce) {
+    puce.addEventListener("click", function () {
+      var mode = puce.getAttribute("data-preuve-mode");
+      var ex = EXEMPLES[mode];
+      if (!ex) return;
+      pucesPreuve.forEach(function (p) {
+        p.setAttribute("aria-pressed", p === puce ? "true" : "false");
+      });
+      remplirSegments(elApres, ex.apres);
+      remplirSegments(elAvant, ex.avant);
+      remplirSegments(elLegende, ex.legende);
+      mesurer("stand_exemple", { mode: mode });
+    });
+  });
 
   /* ——— Génération locale d'un rappel agenda .ics (RFC 5545) ——— */
 
@@ -127,7 +225,6 @@
   function construireIcs() {
     var maintenant = new Date();
     var debut = new Date(maintenant.getTime());
-    /* Avant 18 h 30 : rappel ce soir à 19 h 00. Après : demain matin 9 h 30 au bureau. */
     if (maintenant.getHours() < 18 || (maintenant.getHours() === 18 && maintenant.getMinutes() < 30)) {
       debut.setHours(19, 0, 0, 0);
     } else {
@@ -162,8 +259,8 @@
     return { contenu: lignes.join("\r\n") + "\r\n", libelle: libelle };
   }
 
-  if (btnIcs) {
-    btnIcs.addEventListener("click", function () {
+  btnsIcs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
       var ics = construireIcs();
       var blob = new Blob([ics.contenu], { type: "text/calendar;charset=utf-8" });
       var url = URL.createObjectURL(blob);
@@ -177,7 +274,7 @@
       annoncer("Rappel agenda prêt (" + ics.libelle + ") — ouvrez le fichier téléchargé pour l’ajouter.");
       mesurer("stand_ics");
     });
-  }
+  });
 
   /* ——— Onglets profils (Particulier / DSI / Contact) ——— */
 
@@ -222,6 +319,18 @@
         }
       });
     });
+
+    var lienVersContact = document.querySelector("[data-stand-vers-contact]");
+    if (lienVersContact) {
+      lienVersContact.addEventListener("click", function (event) {
+        event.preventDefault();
+        activerOnglet("contact", false);
+        var section = document.getElementById("profils");
+        if (section && section.scrollIntoView) {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
   }
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-stand-vcard]"), function (lien) {

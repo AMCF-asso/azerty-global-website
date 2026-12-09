@@ -1,9 +1,12 @@
-/* Page /stand — carte de poche mobile-first pour QR codes de stands et roll-ups
+/* Page /stand — carte de poche mobile-first adaptée tablette et ordinateur
    (QCM Antoine 2026-12-09). Toute valeur vient de css/v2/jetons.css.
 
-   Objectif mesuré : premier écran complet dans 360×740 (et Safari iOS 390×740),
-   1 seul CTA primaire bleu dans la zone du pouce, zéro formulaire, zéro captcha,
-   cibles tactiles >= 44 px, zéro débordement horizontal. */
+   - Mobile (360×740 / 390×844) : 1 colonne, 1 CTA primaire zone pouce,
+     relais PC natif + rappel agenda .ics + vCard, 0 formulaire, 0 captcha.
+   - Tablette (768×1024) : actions bornées + grille 2 colonnes pour les points
+     et cartes-liens + encart QR / partage collègue.
+   - Ordinateur (>= 1024px) : grille 2 colonnes (max 66 rem), CTA inversé vers
+     Télécharger + Essayer en ligne, onglets visibles sans scroller. */
 
 .page-stand {
   background: var(--papier);
@@ -11,7 +14,7 @@
 }
 
 .stand-conteneur {
-  width: min(100%, 40rem);
+  width: min(100%, 42rem);
   margin-inline: auto;
   padding-inline: var(--e-4);
 }
@@ -19,6 +22,13 @@
 @media (min-width: 640px) {
   .stand-conteneur {
     padding-inline: var(--e-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stand-conteneur {
+    width: min(100%, 68rem);
+    padding-inline: var(--e-6);
   }
 }
 
@@ -32,7 +42,7 @@
 .stand-barre__inner {
   display: flex;
   align-items: center;
-  gap: var(--e-3);
+  gap: var(--e-2);
   min-height: 48px;
   padding-block: var(--e-1);
 }
@@ -57,10 +67,19 @@
   white-space: nowrap;
 }
 
-.stand-barre__site {
+.stand-barre__droite {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--e-1);
+}
+
+.stand-barre__langue,
+.stand-barre__site {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: var(--cible-min);
   min-height: var(--cible-min);
   padding-inline: var(--e-2);
   font-size: var(--t-petit);
@@ -70,36 +89,94 @@
   white-space: nowrap;
 }
 
+.stand-barre__langue:hover,
 .stand-barre__site:hover {
   color: var(--encre);
+}
+
+/* ——— Corps & grille responsive ——— */
+
+.stand-grille {
+  display: grid;
+  gap: 0;
+}
+
+@media (min-width: 1024px) {
+  .stand-grille {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: var(--e-7);
+    align-items: start;
+    padding-block: var(--e-6);
+  }
 }
 
 /* ——— Premier écran : identité + preuve + zone pouce ——— */
 
 .stand-heros {
-  padding-block: var(--e-4) var(--e-5);
+  padding-block: var(--e-3) var(--e-5);
+}
+
+@media (min-width: 1024px) {
+  .stand-heros {
+    padding-block: 0;
+  }
+}
+
+.stand-presente {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--cible-min);
+  margin-bottom: var(--e-1);
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+  text-decoration: none;
+}
+
+.stand-presente:hover {
+  color: var(--encre);
+}
+
+.stand-presente strong {
+  color: var(--encre);
+  font-weight: 600;
+}
+
+.stand-presente__photo {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.stand-presente__photo img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .stand-heros__tete h1 {
   margin: 0;
   font-family: var(--police-serif);
-  font-size: clamp(1.65rem, 7.2vw, 2.25rem);
-  line-height: 1.1;
+  font-size: clamp(1.6rem, 7vw, 2.25rem);
+  line-height: 1.08;
   letter-spacing: -0.015em;
   max-width: 18ch;
 }
 
 .stand-heros__sous {
-  margin: var(--e-2) 0 0;
+  margin: var(--e-1) 0 0;
   color: var(--texte-2);
   font-size: var(--t-petit);
   line-height: 1.35;
 }
 
-/* ——— Preuve typographique compacte ——— */
+/* ——— Preuve typographique compacte + 3 exemples ——— */
 
 .stand-preuve {
-  margin: var(--e-4) 0 0;
+  margin: var(--e-3) 0 0;
   padding: var(--e-3) var(--e-4);
   background: var(--surface);
   border: 1px solid var(--bordure);
@@ -124,10 +201,11 @@
   margin: 0;
   font-family: var(--police-serif);
   font-weight: 600;
-  font-size: clamp(1.75rem, 11.2cqi, 2.75rem);
-  line-height: 1.04;
+  font-size: clamp(1.55rem, 10.2cqi, 2.45rem);
+  line-height: 1.08;
   letter-spacing: -0.01em;
   color: var(--encre);
+  min-height: 1.15em;
 }
 
 .stand-preuve__phrase .accent {
@@ -135,7 +213,7 @@
 }
 
 .stand-preuve__phrase--avant {
-  font-size: clamp(1.15rem, 7.2cqi, 1.65rem);
+  font-size: clamp(1.08rem, 6.8cqi, 1.5rem);
   color: var(--texte-2);
 }
 
@@ -151,14 +229,69 @@
   color: var(--texte-2);
   font-size: 13px;
   line-height: 1.35;
+  min-height: 1.4em;
 }
 
-/* ——— Actions zone pouce ——— */
+.stand-preuve__choix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e-1);
+  margin-top: var(--e-3);
+  padding-top: var(--e-2);
+  border-top: 1px solid var(--bordure);
+}
+
+.stand-puce {
+  min-height: var(--cible-min);
+  padding: var(--e-1) var(--e-1);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-controle);
+  background: var(--papier);
+  color: var(--texte-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--duree-controle), color var(--duree-controle), border-color var(--duree-controle);
+}
+
+.stand-puce:hover {
+  color: var(--encre);
+  border-color: var(--encre);
+}
+
+.stand-puce[aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--papier);
+  border-color: var(--encre);
+}
+
+/* ——— Actions zone pouce (mobile) vs actions directes (ordinateur) ——— */
 
 .stand-actions {
   margin-top: var(--e-4);
   display: grid;
   gap: var(--e-2);
+}
+
+.stand-actions--bureau {
+  display: none;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .stand-actions {
+    max-width: 30rem;
+  }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .stand-actions--mobile {
+    display: none;
+  }
+  .stand-actions--bureau {
+    display: grid;
+  }
 }
 
 .stand-actions__note {
@@ -191,7 +324,7 @@
 }
 
 .stand-statut {
-  margin: 0;
+  margin: var(--e-2) 0 0;
   padding: var(--e-2) var(--e-3);
   border-radius: var(--rayon-controle);
   background: var(--succes-fond);
@@ -207,7 +340,7 @@
   align-items: center;
   justify-content: center;
   gap: 0 var(--e-2);
-  margin-top: var(--e-1);
+  margin-top: 2px;
 }
 
 .stand-lien-bouton,
@@ -235,20 +368,53 @@
   color: var(--bordure);
 }
 
-.stand-bureau-seul {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .stand-bureau-seul {
-    display: inline-flex;
-  }
-}
-
 .stand-noscript {
   margin: var(--e-2) 0 0;
   font-size: var(--t-petit);
   color: var(--texte-2);
+}
+
+/* ——— Partage collègue + QR sur tablette et ordinateur ——— */
+
+.stand-partage-bureau {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .stand-partage-bureau {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+    margin-top: var(--e-4);
+    padding: var(--e-3) var(--e-4);
+    background: var(--surface);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-controle);
+    max-width: 30rem;
+  }
+
+  .stand-partage-bureau__qr {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    display: block;
+    background: #ffffff;
+    padding: 4px;
+    border-radius: var(--rayon-controle);
+  }
+
+  .stand-partage-bureau__titre {
+    margin: 0;
+    font-size: var(--t-petit);
+    font-weight: 600;
+    color: var(--encre);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stand-partage-bureau {
+    max-width: none;
+  }
 }
 
 /* ——— Section profils (3 onglets tactiles) ——— */
@@ -256,6 +422,13 @@
 .stand-profils {
   padding-block: var(--e-4) var(--e-6);
   border-top: 1px solid var(--bordure);
+}
+
+@media (min-width: 1024px) {
+  .stand-profils {
+    padding-block: 0;
+    border-top: 0;
+  }
 }
 
 .stand-onglets {
@@ -293,11 +466,9 @@
 }
 
 .stand-panneau {
-  margin-top: var(--e-5);
+  margin-top: var(--e-4);
 }
 
-/* Sans JS, les 3 panneaux restent tous visibles (graceful degradation).
-   Avec JS actif (classe .stand-js sur <html>), seuls les panneaux actifs s'affichent. */
 .stand-js .stand-panneau[hidden] {
   display: none;
 }
@@ -317,7 +488,7 @@
 }
 
 .stand-points {
-  margin: 0 0 var(--e-5);
+  margin: 0 0 var(--e-4);
   padding: 0;
   list-style: none;
   display: grid;
@@ -336,6 +507,13 @@
 .stand-cartes-liens {
   display: grid;
   gap: var(--e-2);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .stand-points,
+  .stand-cartes-liens {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .stand-carte-lien {
@@ -374,6 +552,13 @@
   margin-bottom: var(--e-4);
 }
 
+.stand-auteur__portrait {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  display: block;
+}
+
 .stand-auteur__portrait img {
   display: block;
   width: 64px;
@@ -382,18 +567,15 @@
   border-radius: var(--rayon-controle);
 }
 
+.stand-auteur__corps {
+  min-width: 0;
+}
+
 .stand-auteur__bio {
   margin: var(--e-1) 0 0;
   color: var(--texte-2);
   font-size: var(--t-petit);
   line-height: 1.4;
-}
-
-.stand-vcard-pleine {
-  width: 100%;
-  min-height: var(--cible-min);
-  justify-content: center;
-  margin-bottom: var(--e-4);
 }
 
 .stand-liens {
@@ -439,8 +621,11 @@
 }
 
 .stand-pied__inner {
-  display: grid;
-  gap: var(--e-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2) var(--e-4);
 }
 
 .stand-pied__ligne {
