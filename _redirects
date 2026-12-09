@@ -16,9 +16,7 @@
 # QR code des cartes de visite d'Antoine (QCM du 2026-10-02). 302 et non 301 :
 # l'adresse imprimée reste, la destination peut changer sans réimprimer. Aucune
 # page /carte ne doit exister, sinon elle passerait devant la règle.
-# Bascule temporaire 48 h Salon des Maires 25-26/11/2026 (QCM Antoine 24/11) :
-# remettre /bienvenue?utm_source=carte&utm_medium=qr après le 26/11.
-/carte  /administrations?utm_source=carte&utm_medium=qr  302
+/carte  /bienvenue?utm_source=carte&utm_medium=qr  302
 
 # /merci absorbée par /guide (contrat du 2026-08-29, §2.1). La page a été
 # supprimée en même temps : une règle de redirection ne passe pas devant un
@@ -68,10 +66,8 @@
 /feedback.html  /contact  301
 /bug.html  /contact  301
 /en/feedback.html  /en/contact  301
-# QR du roll-up AMCF, Capitole du Libre 2026 (décision d'Antoine, 2026-10-05).
-# 302 et non 301 : la cible pourra changer après l'impression sans réimprimer.
-# Même schéma que /carte (branche refonte-carte, QCM 2026-10-02).
-/stand  /bienvenue?utm_source=stand&utm_medium=qr  302
+# /stand est désormais une page dédiée mobile-first (src/pages/stand.njk,
+# QCM Antoine 2026-12-09) : plus de redirection 302 vers /bienvenue.
 
 # Fallback 404 : toute URL inconnue renvoie la page 404
 /*  /404.html  404

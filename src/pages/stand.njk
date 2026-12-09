@@ -1,0 +1,246 @@
+---
+layout: v2/base.njk
+permalink: "stand.html"
+title: "Stand AZERTY Global — Emporter le lien et les ressources"
+description: "AZERTY Global, un AZERTY amélioré, gratuit et libre : envoyez-vous le lien d’installation sur votre ordinateur, ajoutez un rappel ce soir ou enregistrez le contact d’Antoine Olivier."
+canonicalPath: "/stand"
+bodyClass: "page-stand"
+robots: "noindex, follow"
+sansChrome: true
+extraStyles:
+  - "/css/v2/stand.css"
+scripts:
+  - "/js/v2/stand.js"
+# Page dédiée aux QR codes des stands et roll-ups (QCM Antoine 2026-12-09).
+# Pensée mobile-first (360×740 et 390×844, une main, Wi-Fi de salon) :
+# sans en-tête complet, sans bandeau salon, sans formulaire ni hCaptcha.
+---
+
+<header class="stand-barre">
+  <div class="stand-conteneur stand-barre__inner">
+    <a href="/" class="stand-barre__marque" aria-label="AZERTY Global — accueil">
+      <picture>
+        <source srcset="/assets/logo-azerty-global-header.webp" type="image/webp">
+        <img src="/assets/logo-azerty-global-header.png" alt="AZERTY Global" class="stand-barre__logo" width="480" height="250" decoding="async">
+      </picture>
+    </a>
+    <span class="stand-barre__etiquette">Gratuit · Libre</span>
+    <a href="/" class="stand-barre__site">Tout le site</a>
+  </div>
+</header>
+
+<section class="stand-heros" aria-labelledby="stand-titre">
+  <div class="stand-conteneur">
+    <div class="stand-heros__tete">
+      <h1 id="stand-titre">Les majuscules prennent l’accent</h1>
+      <p class="stand-heros__sous">AZERTY amélioré · Lettres A–Z et chiffres inchangés</p>
+    </div>
+
+    <figure class="stand-preuve">
+      <div class="stand-preuve__ligne">
+        <p class="stand-preuve__clavier">AZERTY Global</p>
+        <p class="stand-preuve__phrase"><span class="accent">Ç</span>A G<span class="accent">È</span>LE D<span class="accent">É</span>J<span class="accent">À</span></p>
+      </div>
+      <div class="stand-preuve__ligne stand-preuve__ligne--avant">
+        <p class="stand-preuve__clavier">AZERTY traditionnel de Windows</p>
+        <p class="stand-preuve__phrase stand-preuve__phrase--avant"><span class="accent">9</span>A G<span class="accent">7</span>LE D<span class="accent">2</span>J<span class="accent">0</span></p>
+      </div>
+      <figcaption>Les mêmes touches, avec <kbd>Verr.&nbsp;Maj.</kbd> activé.</figcaption>
+    </figure>
+
+    <div class="stand-actions" data-stand-actions>
+      <p class="stand-actions__note">S’installe sur ordinateur (Windows, macOS, Linux).</p>
+
+      <button type="button" class="bouton bouton--primaire stand-cta" data-stand-partage>
+        Envoyer le lien sur mon ordinateur
+      </button>
+
+      <div class="stand-raccourcis">
+        <button type="button" class="bouton bouton--secondaire stand-raccourci" data-stand-ics>
+          Rappel ce soir
+        </button>
+        <a href="/assets/contact/antoine-olivier.vcf"
+           class="bouton bouton--secondaire stand-raccourci"
+           download="antoine-olivier.vcf"
+           data-stand-vcard>
+          Contact Antoine
+        </a>
+      </div>
+
+      <p class="stand-statut" role="status" aria-live="polite" data-stand-statut hidden></p>
+
+      <div class="stand-replis">
+        <button type="button" class="stand-lien-bouton" data-stand-copie>Copier le lien</button>
+        <span class="stand-sep" aria-hidden="true">·</span>
+        <a href="mailto:?subject=Installer%20AZERTY%20Global&amp;body=Lien%20d%E2%80%99installation%20(Windows%2C%20macOS%2C%20Linux)%20%3A%20https%3A%2F%2Fazerty.global%2Fdownload%0AEssayer%20en%20ligne%20%3A%20https%3A%2F%2Fazerty.global%2Ftesteur"
+           class="stand-lien-discret"
+           data-stand-mailto>M’envoyer par e-mail</a>
+        <span class="stand-sep stand-bureau-seul" aria-hidden="true">·</span>
+        <a href="/download" class="stand-lien-discret stand-bureau-seul">Télécharger ici</a>
+      </div>
+
+      <noscript>
+        <p class="stand-noscript">
+          Sans JavaScript&#8239;: <a href="mailto:?subject=Installer%20AZERTY%20Global&amp;body=https%3A%2F%2Fazerty.global%2Fdownload">m’envoyer le lien par e-mail</a>
+          ou ouvrir <a href="/download">azerty.global/download</a> sur ordinateur.
+        </p>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<section class="stand-profils" id="profils" aria-label="Ressources par profil">
+  <div class="stand-conteneur">
+    <div class="stand-onglets" role="tablist" aria-label="Choisir votre profil">
+      <button type="button"
+              role="tab"
+              id="onglet-perso"
+              class="stand-onglet"
+              aria-selected="true"
+              aria-controls="panneau-perso"
+              data-stand-onglet="perso">
+        Particulier
+      </button>
+      <button type="button"
+              role="tab"
+              id="onglet-dsi"
+              class="stand-onglet"
+              aria-selected="false"
+              aria-controls="panneau-dsi"
+              tabindex="-1"
+              data-stand-onglet="dsi">
+        DSI / Équipe
+      </button>
+      <button type="button"
+              role="tab"
+              id="onglet-contact"
+              class="stand-onglet"
+              aria-selected="false"
+              aria-controls="panneau-contact"
+              tabindex="-1"
+              data-stand-onglet="contact">
+        Contact
+      </button>
+    </div>
+
+    <div id="panneau-perso" class="stand-panneau" role="tabpanel" aria-labelledby="onglet-perso" data-stand-panneau="perso">
+      <h2 class="stand-panneau__titre">Ce qui change sur votre clavier</h2>
+      <p class="stand-panneau__intro">
+        Toutes les lettres A à Z et les chiffres restent à leur place. Cinq changements suffisent.
+      </p>
+
+      <ul class="stand-points">
+        <li><strong>É È Ç À</strong> — avec <kbd>Verr.&nbsp;Maj.</kbd> activé (sans perdre les chiffres).</li>
+        <li><strong>Point direct</strong> — le <kbd>.</kbd> sans Majuscule, le <kbd>;</kbd> passe en <kbd>Maj</kbd>&nbsp;+&nbsp;<kbd>.</kbd>.</li>
+        <li><strong>@ et #</strong> — en haut à gauche sur l’ancienne touche <kbd>²</kbd> (comme sur macOS).</li>
+        <li><strong>{ } [ ] \ |</strong> — sous les doigts avec <kbd>AltGr</kbd> sur la rangée de repos (D, F, G, H, J, K).</li>
+        <li><strong>œ, « » et accents</strong> — le e dans l’o (œ), les guillemets et les accents internationaux (<kbd>´</kbd> <kbd>`</kbd> <kbd>~</kbd>).</li>
+      </ul>
+
+      <div class="stand-cartes-liens">
+        <a href="/assets/aide-memoire-azerty-global.pdf" class="stand-carte-lien" download>
+          <strong>Aide-mémoire à imprimer (PDF)</strong>
+          <span>1 page légère (67&nbsp;Ko) avec tous les raccourcis</span>
+        </a>
+        <a href="/download" class="stand-carte-lien">
+          <strong>Télécharger (Windows, macOS, Linux)</strong>
+          <span>Microsoft Store, installateur ou fichier système</span>
+        </a>
+        <a href="/testeur" class="stand-carte-lien">
+          <strong>Essayer en ligne sur ordinateur</strong>
+          <span>Sans rien installer, avec votre clavier physique</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="panneau-dsi" class="stand-panneau" role="tabpanel" aria-labelledby="onglet-dsi" data-stand-panneau="dsi">
+      <h2 class="stand-panneau__titre">Déployer en entreprise ou administration</h2>
+      <p class="stand-panneau__intro">
+        Gratuit, open source, aucun matériel à remplacer. Déploiement silencieux et réversible en un clic.
+      </p>
+
+      <ul class="stand-points">
+        <li><strong>MSIX signé AMCF (v{{ telechargements.kit('entreprise').version }})</strong> — certificat organisationnel et empreinte SHA-256 fournie.</li>
+        <li><strong>Kit Entreprise ZIP</strong> — 8&nbsp;stratégies de groupe <strong>ADMX/ADML</strong> (GPO, Intune, SCCM).</li>
+        <li><strong>Zéro risque</strong> — <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Verr.&nbsp;Maj.</kbd> suspend l’application à l’instant, sans redémarrage.</li>
+        <li><strong>Confidentialité</strong> — tout se passe sur le poste, aucune frappe n’est enregistrée ni envoyée.</li>
+      </ul>
+
+      <div class="stand-cartes-liens">
+        <a href="/assets/fiche-dsi-azerty-global-mairies.pdf" class="stand-carte-lien" download>
+          <strong>Fiche DSI (PDF, 119&nbsp;Ko)</strong>
+          <span>Architecture, sécurité, déploiement en parc</span>
+        </a>
+        <a href="/administrations" class="stand-carte-lien">
+          <strong>Page Administrations</strong>
+          <span>Pilote gratuit, ADMX et ressources secteur public</span>
+        </a>
+        <a href="/entreprises" class="stand-carte-lien">
+          <strong>Page Entreprises</strong>
+          <span>Déploiement équipe et accompagnement AMCF</span>
+        </a>
+        <a href="mailto:contact@azerty.global?subject=D%C3%A9ploiement%20AZERTY%20Global" class="stand-carte-lien">
+          <strong>Contacter l’AMCF par e-mail</strong>
+          <span>contact@azerty.global</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="panneau-contact" class="stand-panneau" role="tabpanel" aria-labelledby="onglet-contact" data-stand-panneau="contact">
+      <div class="stand-auteur">
+        <picture class="stand-auteur__portrait">
+          <source srcset="/images/antoine-clavier-cadre-300.webp" type="image/webp">
+          <img src="/images/antoine-clavier-cadre-300.jpg" alt="Antoine Olivier tenant un clavier AZERTY Global" width="64" height="64" loading="lazy">
+        </picture>
+        <div>
+          <h2 class="stand-panneau__titre">Antoine Olivier</h2>
+          <p class="stand-auteur__bio">
+            Créateur d’AZERTY Global depuis 2017, président de l’Association pour la Modernisation du Clavier Français (AMCF).
+          </p>
+        </div>
+      </div>
+
+      <a href="/assets/contact/antoine-olivier.vcf"
+         class="bouton bouton--secondaire stand-vcard-pleine"
+         download="antoine-olivier.vcf"
+         data-stand-vcard>
+        Enregistrer la fiche contact (.vcf)
+      </a>
+
+      <dl class="stand-liens">
+        <div>
+          <dt>E-mail</dt>
+          <dd><!--email_off--><a href="mailto:contact@azerty.global">contact@azerty.global</a><!--/email_off--></dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/antoine-olivier-ai/">Antoine Olivier</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/AMCF-asso">Code source, AMCF-asso</a></dd>
+        </div>
+        <div>
+          <dt>Discord</dt>
+          <dd><a href="https://discord.gg/nYknqshJz3">Communauté AZERTY Global</a></dd>
+        </div>
+        <div>
+          <dt>Association</dt>
+          <dd><a href="/association">Découvrir l’AMCF</a> · <a href="/soutien">Soutenir</a></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer class="stand-pied">
+  <div class="stand-conteneur stand-pied__inner">
+    <p class="stand-pied__ligne">AZERTY Global · Porté par l’<a href="/association">AMCF</a></p>
+    <div class="stand-pied__liens">
+      <a href="/">Accueil</a>
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
+      {% include "v2/bascule-theme.njk" %}
+    </div>
+  </div>
+</footer>
