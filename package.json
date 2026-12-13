@@ -40,7 +40,7 @@
     "test:v15:compat": "node scripts/run-e2e.js dist 4181 tests/e2e/local-preview.spec.js tests/e2e/button-contrast.spec.js --project=tester-chromium --project=tester-firefox --project=tester-webkit --workers=1",
     "test:e2e": "node scripts/run-e2e.js dist 4173",
     "test:e2e:dist": "node scripts/run-e2e.js dist 4174",
-    "test:clavier": "node --test tests/unit/clavier.test.js tests/unit/vue-clavier.test.js tests/unit/touches-mortes-enchainees.test.js",
+    "test:clavier": "node --test tests/unit/clavier.test.js tests/unit/vue-clavier.test.js tests/unit/touches-mortes-enchainees.test.js tests/unit/noms-index-caracteres.test.js",
     "test:testeur-moteur": "node --test tests/unit/testeur-moteur.test.js",
     "recette:v2": "node scripts/recette-v2.mjs",
     "check:links": "node scripts/check-links.mjs --root dist",
@@ -80,6 +80,7 @@
   "overrides": {
     "fast-uri": "^3.1.9",
     "sharp": "0.35.5",
-    "undici": "^7.30.1"
+    "undici": "^7.30.1",
+    "ws": "^8.23.0"
   }
 }
