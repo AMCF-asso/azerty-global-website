@@ -37,7 +37,7 @@ const KITS = [
     id: "store",
     libelle: "Microsoft Store",
     // Même paquet que le MSIX signé AMCF, publié par le Store sous sa propre signature.
-    version: "1.3.0",
+    version: "1.3.1",
     url: "https://apps.microsoft.com/detail/9n4bts43sssz",
     fichier: null,
     octets: null,
