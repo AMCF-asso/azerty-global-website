@@ -54,9 +54,9 @@ const FILES = {
     key: 'AZERTY_Global_Entreprise.zip',
     name: 'AZERTY_Global_Entreprise.zip',
     contentType: 'application/zip',
-    sha256: 'AACFE05D22FE1C0FB637E76929D0BDD82F075F4E9D44AC77C3F022B62316E85B',
-    expectedSize: 9505648,
-    expectedEtag: '"2984083d805621fb20c0019723acd924"'
+    sha256: 'D5942F0A25B976872A4C16A2ED39C5EAA1B356095D28BD373B47DECEF8A0AF82',
+    expectedSize: 9555549,
+    expectedEtag: '"2073f12f829876c272e2b2f85691b945"'
   },
   'AZERTY_Global_1.1.0.msixbundle': {
     key: 'AZERTY_Global_1.1.0.msixbundle',
@@ -73,6 +73,30 @@ const FILES = {
     sha256: 'B68A9CF72DB0C0D75DD3882965BE142B00342CFF7988C457B01CEFE49A5A79BE',
     expectedSize: 7769015,
     expectedEtag: '"ed2775f67f7db740e90fd9139598e057"'
+  },
+  'AZERTY_Global_1.3.1.msixbundle': {
+    key: 'AZERTY_Global_1.3.1.msixbundle',
+    name: 'AZERTY_Global_1.3.1.msixbundle',
+    contentType: 'application/msixbundle',
+    sha256: '6B099143F771D6D97F44C6D482830E4F56A707717F4537386506DD680506EBD6',
+    expectedSize: 7818066,
+    expectedEtag: '"52e973171221180f9c197a4d749b72d1"'
+  },
+  'AZERTY_Global.msixbundle': {
+    key: 'AZERTY_Global.msixbundle',
+    name: 'AZERTY_Global.msixbundle',
+    contentType: 'application/msixbundle',
+    sha256: '6B099143F771D6D97F44C6D482830E4F56A707717F4537386506DD680506EBD6',
+    expectedSize: 7818066,
+    expectedEtag: '"52e973171221180f9c197a4d749b72d1"'
+  },
+  'AZERTY_Global.appinstaller': {
+    key: 'AZERTY_Global.appinstaller',
+    name: 'AZERTY_Global.appinstaller',
+    contentType: 'application/appinstaller',
+    sha256: '80E496023FA444F81DC64A2D80C2F8D18031E08C79B2FF3305F8C2E55C093395',
+    expectedSize: 670,
+    expectedEtag: '"84f659c378971d18994d82112393e5ce"'
   }
 };
 
