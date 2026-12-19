@@ -403,6 +403,23 @@ jsonLd:
           mesure d’audience ne dépose aucun identifiant sur votre appareil, et ni l’application ni
           AZERTY Coach ne nous transmettent rien.
         </p>
+        <h3 id="conservation">Combien de temps nous gardons vos données</h3>
+        <ul>
+          <li>
+            <strong>Statistiques d’audience.</strong>
+            <span class="texte-2">{% for outil in mesure.outils %}{{ outil.nom }} les garde {{ outil.conservation | replace(" ", "&nbsp;") | safe }}.{% endfor %}</span>
+          </li>
+          <li>
+            <strong>Réponses au questionnaire détaillé.</strong>
+            <span class="texte-2">{{ mesure.questionnaireSheets.conservation }}.</span>
+          </li>
+          {%- for ligne in mesure.conservation %}
+          <li>
+            <strong>{{ ligne.quoi }}.</strong>
+            <span class="texte-2">{{ ligne.duree | capitalize }}.</span>
+          </li>
+          {%- endfor %}
+        </ul>
 
         {#- Date écrite en toutes lettres (A316) ; la valeur reste en ISO dans mesure.js. #}
         {%- set dateRelu = mesure.relu.split("-") %}

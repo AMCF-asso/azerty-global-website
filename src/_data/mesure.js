@@ -40,8 +40,12 @@ module.exports = {
       operateur: "Umami Software, Inc.",
       cookie: false,
       detail:
-        "Aucun cookie ni identifiant déposé sur votre appareil. Votre adresse IP sert à déduire le pays et à regrouper les pages d’une même visite. Les statistiques sont conservées dans l’Union européenne.",
-      hebergement: "Union européenne",
+        "Aucun cookie ni identifiant déposé sur votre appareil. Votre adresse IP sert à déduire le pays et à regrouper les pages d’une même visite. Les statistiques sont conservées 6 mois.",
+      /* Relevé du 2026-12-19 (umami.is/pricing, FAQ) : « servers are located in the US and EU », sans garantie
+         de région par client ; forfait Hobby : 6 mois de conservation (confirmé par Antoine, compte en Hobby).
+         Accord de sous-traitance avec clauses contractuelles types : umami.is/dpa. */
+      hebergement: "États-Unis et Union européenne",
+      conservation: "6 mois",
       baseLegale: "Intérêt légitime de l’éditeur à évaluer l’audience de son site"
     }
   ],
@@ -106,15 +110,23 @@ module.exports = {
   helloasso: {
     nom: "HelloAsso",
     operateur: "HelloAsso, France",
-    role: "Encaissement des dons et des adhésions à l’AMCF. HelloAsso transmet à l’AMCF votre identité, votre e-mail, le montant et, pour le reçu fiscal, votre adresse."
+    role: "Encaissement des dons et des adhésions à l’AMCF. HelloAsso transmet à l’AMCF votre identité, votre e-mail, le montant et, si son formulaire la demande, votre adresse. L’AMCF ne délivre pas de reçu fiscal pour l’instant."
   },
 
   /* Hébergement du site lui-même. */
   hebergeur: {
     nom: "Cloudflare Pages",
     operateur: "Cloudflare, Inc.",
-    role: "Servir les pages du site et ses fichiers."
+    role: "Servir les pages du site et ses fichiers, et masquer aux robots les adresses e-mail affichées : un petit script de Cloudflare les rétablit dans votre navigateur."
   },
+
+  /* Durées de conservation par l'AMCF (choix d'Antoine du 2026-12-19 : durées usuelles
+     proposées). Les statistiques d'audience et le questionnaire ont leur durée plus haut. */
+  conservation: [
+    { quoi: "Messages, demandes et bilans de pilote", duree: "3 ans après le dernier échange" },
+    { quoi: "Données des adhérents", duree: "la durée de l’adhésion, puis 3 ans" },
+    { quoi: "Justificatifs de dons et pièces comptables", duree: "10 ans, obligation légale" }
+  ],
 
   /* Adresse dédiée aux demandes RGPD. */
   contactDonnees: "privacy@azerty.global",
@@ -140,5 +152,5 @@ module.exports = {
   /* Date de dernière relecture du contenu de cette déclaration. Elle se met à
      jour à la main, à chaque changement réel : c'est une information utile au
      lecteur, contrairement à un horodatage de build. */
-  relu: "2026-11-24"
+  relu: "2026-12-19"
 };
