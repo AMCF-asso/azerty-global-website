@@ -78,10 +78,13 @@ jsonLd:
               <p class="association-chiffre__valeur">2026</p>
               <p class="association-chiffre__legende">création à Clermont-Ferrand</p>
             </div>
+            {#- Chiffre lu dans src/_data/adoption.js : une seule source, relevée et datée. -#}
+            {% if adoption.store.total %}
             <div>
-              <p class="association-chiffre__valeur">3&nbsp;530</p>
-              <p class="association-chiffre__legende">installations Microsoft Store au 23&nbsp;novembre&nbsp;2026</p>
+              <p class="association-chiffre__valeur">{{ adoption.nombreLisible(adoption.store.total) }}</p>
+              <p class="association-chiffre__legende">installations Microsoft Store au {{ adoption.dateLisible(adoption.store.jusquau) }}</p>
             </div>
+            {% endif %}
             <div>
               <p class="association-chiffre__valeur">3</p>
               <p class="association-chiffre__legende">systèmes&nbsp;: Windows, macOS et Linux</p>
@@ -103,23 +106,28 @@ jsonLd:
         <figure class="bloc-amcf association-statuts">
           <blockquote>
             <p>
-              L’association a pour objet de contribuer à la modernisation du clavier français et de faciliter la saisie
-              écrite (majuscules accentuées, typographie, symboles, accessibilité, pratiques numériques) via des
-              dispositions de clavier gratuites et open source, installables sur Windows, macOS et Linux.
+              L’association, à but non lucratif, a un caractère scientifique, éducatif et culturel.
             </p>
           </blockquote>
-          <figcaption>Article 2 des statuts, signés le 17&nbsp;mars 2026.</figcaption>
+          <figcaption>Statuts modifiés par l’assemblée générale du 10&nbsp;novembre 2026. La déclaration de
+            cette modification en préfecture est en cours. Les statuts d’origine datent du 17&nbsp;mars 2026.</figcaption>
         </figure>
-        <p>Elle peut notamment&nbsp;:</p>
+        <p>Son objet comprend six domaines&nbsp;:</p>
         <ul class="association-liste">
-          <li>développer, maintenir et diffuser des dispositions de clavier adaptées aux usages
-            contemporains&#8239;;</li>
-          <li>diffuser des ressources pédagogiques et techniques&#8239;;</li>
-          <li>organiser des actions de sensibilisation, des ateliers et des interventions dans des
-            établissements scolaires et des entreprises&#8239;;</li>
-          <li>collaborer avec des chercheurs et des institutions pour évaluer scientifiquement les
-            bénéfices de ces dispositions&#8239;;</li>
-          <li>solliciter des subventions, dons et partenariats compatibles avec son objet.</li>
+          <li><strong>Recherche et développement</strong>&nbsp;: concevoir et diffuser, sous licence libre, des
+            dispositions de clavier et des outils de saisie. Elles servent le français et les langues
+            à alphabet latin, grec ou cyrillique, surtout celles de l’espace francophone&#8239;;</li>
+          <li><strong>Recherche scientifique</strong>&nbsp;: mener ou soutenir des études sur les dispositions de
+            clavier&#8239;;</li>
+          <li><strong>Culture scientifique et patrimoine</strong>&nbsp;: conférences, publications, et fonds documentaire
+            sur l’histoire des claviers&#8239;;</li>
+          <li><strong>Normalisation</strong>&nbsp;: contribuer aux travaux nationaux et internationaux, notamment à
+            l’AFNOR et à l’ISO&#8239;;</li>
+          <li><strong>Éducation, sensibilisation et promotion</strong>&nbsp;: ressources pédagogiques, ateliers,
+            interventions en établissements scolaires, en entreprises et en administrations, salons et
+            conférences&#8239;;</li>
+          <li><strong>Partenariats et financement</strong>&nbsp;: collaborer avec des chercheurs et des institutions,
+            et solliciter subventions, dons et mécénats compatibles avec l’objet.</li>
         </ul>
         </div>
       </div>
@@ -180,12 +188,25 @@ jsonLd:
           <li><strong>7&nbsp;avril 2026</strong> — publication au <em>Journal officiel des associations</em>,
             annonce n°&nbsp;1771.</li>
           <li><strong>15&nbsp;juin 2026</strong> — version finale d’AZERTY Global, publiée sous licence
-            EUPL&nbsp;1.2 pour Windows, macOS et Linux&#8239;; application Windows 1.0.0 sur le Microsoft Store
-            le 29&nbsp;juin.</li>
+            EUPL&nbsp;1.2 pour Windows, macOS et Linux. L’application Windows 1.0.0 est sur le Microsoft Store
+            dès le 29&nbsp;juin.</li>
           <li><strong>2026</strong> — mise en ligne de ressources pédagogiques librement accessibles&nbsp;:
             <a href="/guide">guide de prise en main</a>, <a href="/francais-correct">guide de typographie
             française</a>, <a href="/comparatif">comparatif des dispositions</a> et
             <a href="/histoire-azerty">histoire de l’AZERTY</a>.</li>
+          <li><strong>10&nbsp;novembre 2026</strong> — assemblée générale&nbsp;: les statuts sont modifiés
+            et l’objet de l’association est élargi. La déclaration en préfecture est en cours.</li>
+          <li><strong>14 et 15&nbsp;novembre 2026</strong> — <a href="https://2026.capitoledulibre.org/programme/">Capitole du
+            Libre</a> à Toulouse&nbsp;: stand de l’association et deux conférences le 15&nbsp;novembre.
+            <a href="https://cfp.capitoledulibre.org/cdl-2026/talk/RUNYFQ/">Fiche de la conférence sur AZERTY Global</a>.</li>
+          <li><strong>8&nbsp;décembre 2026</strong> — application 1.3.0, refonte totale de l’application.
+            Elle apporte la disposition 2026.1, les couches verrouillables et un modèle d’administration pour les
+            services informatiques. <a href="/nouveautes">Voir les nouveautés</a>.</li>
+          <li><strong>9&nbsp;décembre 2026</strong> — stand de l’association à l’<a href="https://www.opensource-experience.com/fr/">Open
+            Source Experience</a>, à Paris.</li>
+          <li><strong>17&nbsp;décembre 2026</strong> — conférence «&nbsp;Claviers du monde&nbsp;: quand les langues entrent
+            dans la machine&nbsp;» au <a href="https://www.mundolingua.org/news-evenements/">musée Mundolingua</a>, à
+            Paris.</li>
         </ul>
         </div>
         </div>
@@ -233,6 +254,11 @@ jsonLd:
                   officiel des associations</a>, annonce n°&nbsp;1771 du 7&nbsp;avril 2026</td>
               </tr>
               <tr>
+                <th scope="row">Statuts</th>
+                <td>Signés le 17&nbsp;mars 2026, modifiés par l’assemblée générale du 10&nbsp;novembre 2026.
+                  Déclaration de la modification en préfecture en cours.</td>
+              </tr>
+              <tr>
                 <th scope="row">Siège</th>
                 <td>Clermont-Ferrand, Auvergne-Rhône-Alpes, France</td>
               </tr>
@@ -257,12 +283,11 @@ jsonLd:
         <h2>Organiser un atelier</h2>
         <p class="association-intro">
           L’association intervient auprès des entreprises, des écoles, des administrations et des
-          associations&nbsp;: atelier de découverte de la disposition, sensibilisation à la typographie
-          française (majuscules accentuées, ponctuation), accompagnement d’un déploiement.
+          associations. Elle propose un atelier de découverte de la disposition, une sensibilisation à la
+          typographie française (majuscules accentuées, ponctuation) et un accompagnement de déploiement.
         </p>
         <p>
-          Les interventions sont bénévoles, en Auvergne dans un premier temps, selon les disponibilités
-          de l’équipe.
+          Les interventions sont bénévoles, en France, selon les disponibilités de l’équipe.
         </p>
         <p class="association-actions">
           <!--email_off--><a href="mailto:amcf@azerty.global?subject=Organiser%20un%20atelier" class="bouton bouton--primaire">Proposer un atelier</a><!--/email_off-->
@@ -280,8 +305,8 @@ jsonLd:
         <div class="association-rail">
         <h2>Contact et soutien</h2>
         <p>
-          L’association ne perçoit aucune subvention publique et n’emploie personne. Elle vit des dons et des
-          adhésions.
+          L’association ne perçoit aucune subvention publique et n’emploie personne. Elle peut recevoir des dons
+          et des adhésions.
         </p>
         <p class="association-actions">
           <a href="/soutien" class="bouton bouton--primaire">Soutenir l’association</a>

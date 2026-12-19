@@ -76,10 +76,15 @@ jsonLd:
               <p class="association-chiffre__valeur">2026</p>
               <p class="association-chiffre__legende">founded in Clermont-Ferrand</p>
             </div>
+            {#- Figure read from src/_data/adoption.js: one source, measured and dated. -#}
+            {% if adoption.store.total %}
+            {%- set moisEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] -%}
+            {%- set jusquauEn = adoption.store.jusquau.split("-") -%}
             <div>
-              <p class="association-chiffre__valeur">3,530</p>
-              <p class="association-chiffre__legende">Microsoft Store installs as of 23&nbsp;November&nbsp;2026</p>
+              <p class="association-chiffre__valeur">{{ adoption.store.total.toLocaleString("en-US") }}</p>
+              <p class="association-chiffre__legende">Microsoft Store installs as of {{ jusquauEn[2] | int }}&nbsp;{{ moisEn[(jusquauEn[1] | int) - 1] }}&nbsp;{{ jusquauEn[0] }}</p>
             </div>
+            {% endif %}
             <div>
               <p class="association-chiffre__valeur">3</p>
               <p class="association-chiffre__legende">systems: Windows, macOS and Linux</p>
@@ -101,21 +106,27 @@ jsonLd:
         <figure class="bloc-amcf association-statuts">
           <blockquote>
             <p>
-              The purpose of the association is to contribute to the modernization of the French keyboard and to make
-              written input easier (accented capitals, typography, symbols, accessibility, digital practices) through
-              free and open-source keyboard layouts that install on Windows, macOS and Linux.
+              The association is a nonprofit with a scientific, educational and cultural character.
             </p>
           </blockquote>
-          <figcaption>Article 2 of the statutes, signed on 17&nbsp;March 2026. Translated from French; the French text is the only legally binding version.</figcaption>
+          <figcaption>Statutes amended by the general meeting of 10&nbsp;November 2026. The declaration of this
+            amendment to the prefecture is in progress. The original statutes date from 17&nbsp;March 2026.
+            Translated from French; the French text is the only legally binding version.</figcaption>
         </figure>
-        <p>In particular, it may:</p>
+        <p>Its purpose covers six areas:</p>
         <ul class="association-liste">
-          <li>develop, maintain and distribute keyboard layouts suited to contemporary use;</li>
-          <li>distribute educational and technical resources;</li>
-          <li>run awareness activities, workshops and sessions in schools and companies;</li>
-          <li>work with researchers and institutions to evaluate the benefits of these layouts
-            scientifically;</li>
-          <li>seek grants, donations and partnerships compatible with its purpose.</li>
+          <li><strong>Research and development</strong>: design, develop and distribute, under free licenses,
+            keyboard layouts and input tools for French and for languages written in the Latin, Greek or Cyrillic
+            alphabet, especially those of the French-speaking world;</li>
+          <li><strong>Scientific research</strong>: carry out or support studies on keyboard layouts;</li>
+          <li><strong>Scientific culture and heritage</strong>: talks, publications, and a documentary collection on
+            the history of keyboards;</li>
+          <li><strong>Standardization</strong>: contribute to national and international standards work, notably at
+            AFNOR and ISO;</li>
+          <li><strong>Education, awareness and promotion</strong>: educational resources, workshops, sessions in
+            schools, companies and public bodies, trade shows and conferences;</li>
+          <li><strong>Partnerships and funding</strong>: work with researchers and institutions, and seek grants,
+            donations and sponsorship compatible with the purpose.</li>
         </ul>
         </div>
       </div>
@@ -182,6 +193,21 @@ jsonLd:
             <a href="/en/guide">quick-start guide</a>, <a href="/en/french-typography">French typography
             guide</a>, <a href="/en/comparison">comparison of layouts</a> and
             <a href="/en/azerty-history">history of AZERTY</a>.</li>
+          <li><strong>10&nbsp;November 2026</strong>: general meeting. The statutes are amended and the
+            association’s purpose is widened. The declaration to the prefecture is in progress.</li>
+          <li><strong>14 and 15&nbsp;November 2026</strong>: <a href="https://2026.capitoledulibre.org/programme/" hreflang="fr">Capitole
+            du Libre<span class="visuellement-cache"> (in French)</span></a> in Toulouse: the association’s booth and two talks on
+            15&nbsp;November (<a href="https://cfp.capitoledulibre.org/cdl-2026/talk/RUNYFQ/" hreflang="fr">page of the AZERTY Global
+            talk<span class="visuellement-cache"> (in French)</span></a>).</li>
+          <li><strong>8&nbsp;December 2026</strong>: app 1.3.0, a complete overhaul of the app
+            (2026.1 layout, lockable layers, an administration template for IT departments):
+            <a href="/nouveautes" hreflang="fr">release notes<span class="visuellement-cache"> (in French)</span></a>.</li>
+          <li><strong>9&nbsp;December 2026</strong>: the association’s booth at
+            <a href="https://www.opensource-experience.com/fr/" hreflang="fr">Open Source Experience<span class="visuellement-cache"> (in French)</span></a>
+            in Paris.</li>
+          <li><strong>17&nbsp;December 2026</strong>: talk “Claviers du monde: quand les langues entrent dans la machine”
+            (“World keyboards: how languages entered the machine”) at the
+            <a href="https://www.mundolingua.org/news-evenements/" hreflang="fr">Mundolingua museum<span class="visuellement-cache"> (in French)</span></a>, Paris.</li>
         </ul>
         </div>
         </div>
@@ -229,6 +255,11 @@ jsonLd:
                   officiel des associations</a>, announcement no.&nbsp;1771 of 7&nbsp;April 2026</td>
               </tr>
               <tr>
+                <th scope="row">Statutes</th>
+                <td>Signed on 17&nbsp;March 2026, amended by the general meeting of 10&nbsp;November 2026.
+                  Declaration of the amendment to the prefecture in progress.</td>
+              </tr>
+              <tr>
                 <th scope="row">Registered office</th>
                 <td>Clermont-Ferrand, Auvergne-Rhône-Alpes, France</td>
               </tr>
@@ -257,8 +288,7 @@ jsonLd:
           (accented capitals, punctuation), and help with a deployment.
         </p>
         <p>
-          Sessions are volunteer-run, in the Auvergne region (France) at first, depending on the
-          team’s availability.
+          Sessions are volunteer-run, in France, depending on the team’s availability.
         </p>
         <p class="association-actions">
           <!--email_off--><a href="mailto:amcf@azerty.global?subject=Workshop%20request" class="bouton bouton--primaire">Request a workshop</a><!--/email_off-->
@@ -276,7 +306,7 @@ jsonLd:
         <div class="association-rail">
         <h2>Contact and support</h2>
         <p>
-          The association receives no public funding and employs no one. It runs on donations and
+          The association receives no public funding and employs no one. It can accept donations and
           memberships.
         </p>
         <p class="association-actions">
