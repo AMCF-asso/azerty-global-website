@@ -2,12 +2,12 @@
 layout: v2/base.njk
 permalink: "presse.html"
 title: "Presse et médias – AZERTY Global"
-description: "Dossier de presse AZERTY Global 2026 : sortie finale le 15 juin, chiffres clés, visuels et contact média pour le clavier français corrigé."
+description: "Dossier de presse AZERTY Global 2026 : sortie finale le 15 juin, chiffres clés, visuels et contact média pour le clavier français amélioré."
 canonicalPath: "/presse"
 enPath: "/en/press"
 ogType: "article"
-ogDescription: "Dossier de presse AZERTY Global 2026 : sortie finale le 15 juin, chiffres clés, visuels et contact média pour le clavier français corrigé."
-twitterDescription: "Dossier de presse AZERTY Global 2026 : sortie finale le 15 juin, chiffres clés, visuels et contact média pour le clavier français corrigé."
+ogDescription: "Dossier de presse AZERTY Global 2026 : sortie finale le 15 juin, chiffres clés, visuels et contact média pour le clavier français amélioré."
+twitterDescription: "Dossier de presse AZERTY Global 2026 : sortie finale le 15 juin, chiffres clés, visuels et contact média pour le clavier français amélioré."
 bodyClass: "page-presse"
 robots: "index, follow"
 extraStyles:
@@ -51,7 +51,7 @@ jsonLd:
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Presse et médias – AZERTY Global",
-        "description": "Dossier de presse AZERTY Global 2026 : sortie finale le 15 juin, chiffres clés, visuels et contact média pour le clavier français corrigé.",
+        "description": "Dossier de presse AZERTY Global 2026 : sortie finale le 15 juin, chiffres clés, visuels et contact média pour le clavier français amélioré.",
         "url": "https://azerty.global/presse",
         "inLanguage": "fr",
         "isPartOf": {
@@ -68,7 +68,7 @@ jsonLd:
         "description": "AZERTY Global 2026, une disposition de clavier française gratuite et open source, est sortie en version finale le 15 juin 2026 et est disponible sur Windows, macOS et Linux.",
         "image": "https://azerty.global/assets/og-image.png",
         "datePublished": "2026-06-04",
-        "dateModified": "2026-07-22",
+        "dateModified": "2026-12-19",
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": "https://azerty.global/presse"
@@ -174,12 +174,13 @@ jsonLd:
       <div class="presse-carte">
         <div class="presse-chiffres">
           <div class="presse-chiffre">
-            <p class="presse-chiffre__valeur">3&nbsp;500+</p>
-            <p class="presse-chiffre__legende">Installations depuis avril 2026 (Microsoft Store et SourceForge)</p>
+            {#- Chiffre lu dans src/_data/adoption.js : une seule source, relevée et datée. Jamais cumulé avec SourceForge. -#}
+            <p class="presse-chiffre__valeur">{{ adoption.nombreLisible(adoption.store.total) }}</p>
+            <p class="presse-chiffre__legende">Installations réussies sur le Microsoft Store, du 23&nbsp;mars au {{ adoption.dateLisible(adoption.store.jusquau) }}</p>
           </div>
           <div class="presse-chiffre">
             <p class="presse-chiffre__valeur">99&nbsp;%</p>
-            <p class="presse-chiffre__legende">des frappes d’un texte français inchangées (1,01&nbsp;% touchées, corpus AFNOR, <a href="/comparatif#methode-comparatif">méthode</a>)</p>
+            <p class="presse-chiffre__legende">des frappes d’un texte français préservées (1,01&nbsp;% touchées, corpus AFNOR, <a href="/comparatif#methode-comparatif">méthode</a>)</p>
           </div>
           <div class="presse-chiffre">
             <p class="presse-chiffre__valeur">3</p>
@@ -199,7 +200,7 @@ jsonLd:
           </div>
         </div>
       </div>
-      <p class="presse-note">Statistiques de téléchargement détaillées par canal (Microsoft Partner Center, SourceForge, site) disponibles sur demande.</p>
+      <p class="presse-note">Ce sont des installations, pas des utilisateurs actifs. SourceForge se compte à part&nbsp;: 437&nbsp;téléchargements du 23&nbsp;mars au 10&nbsp;décembre 2026. Statistiques détaillées par canal (Microsoft Partner Center, SourceForge, site) disponibles sur demande.</p>
     </div>
   </section>
 
@@ -223,11 +224,11 @@ jsonLd:
       <div class="presse-grille presse-grille--kit">
         <div class="presse-carte">
           <h3>Documents</h3>
-          <p>Communiqué de presse et fiche projet (Word), prêts à transmettre à une rédaction.</p>
+          <p>Communiqué de presse et fiche projet (Markdown, lisibles dans tout éditeur de texte), prêts à transmettre à une rédaction.</p>
         </div>
         <div class="presse-carte">
           <h3>Visuels</h3>
-          <p>Sept images&nbsp;: logos AZERTY Global (carré et circulaire) et AMCF, carte simplifiée et carte complète du clavier, capture de l’application, visuel éditorial.</p>
+          <p>Neuf images&nbsp;: logos AZERTY Global (principal et circulaire) et AMCF, carte simplifiée et carte complète du clavier, quatre captures de l’application 1.3.0.</p>
         </div>
         <div class="presse-carte">
           <h3>Vidéos MP4</h3>
@@ -235,7 +236,7 @@ jsonLd:
         </div>
         <div class="presse-carte">
           <h3>Notes</h3>
-          <p>Deux fichiers LISEZ-MOI, avec le crédit image à citer.</p>
+          <p>Deux fichiers LISEZ-MOI, avec le crédit image à citer et les repères datés.</p>
         </div>
       </div>
 
@@ -268,8 +269,8 @@ jsonLd:
         <p>
           En 2019, la <a href="https://norme-azerty.fr">norme NF Z71-300</a> est publiée. Mais cette solution officielle
           déplace <strong>31&nbsp;caractères</strong> par rapport à l’AZERTY traditionnel de Windows,
-          ne répond que partiellement aux besoins des développeurs, et <strong>peine à s’imposer</strong>&nbsp;:
-          très peu de claviers compatibles sont commercialisés et l’adoption reste marginale.
+          ne répond que partiellement aux besoins des développeurs.
+          AZERTY Global choisit une autre voie, celle d’une transition douce.
         </p>
         <picture class="presse-recit__portrait">
           <source srcset="/images/antoine-clavier-cadre-300.webp" type="image/webp">
@@ -311,7 +312,7 @@ jsonLd:
             comme les touches mortes sur la rangée numérique (disposition hongroise) ou le Verrouillage majuscule
             intelligent (QWERTY espagnol).</li>
           <li><strong>Intuition et pratique quotidienne</strong> — L’usage et l’amélioration continue de
-            la disposition par Antoine Olivier, qui la développe depuis 2018.</li>
+            la disposition par Antoine Olivier, qui la développe sans interruption.</li>
           <li><strong>Retours de la communauté</strong> — Les retours des premiers utilisateurs ont façonné les versions
             successives.</li>
         </ul>
