@@ -41,11 +41,11 @@ const ADOPTION = {
     source: "https://sourceforge.net/projects/azertyglobal/files/stats/timeline",
   },
   store: {
-    total: 3530,
+    total: 4073,
     depuis: "2026-03-23",
-    jusquau: "2026-11-23",
-    releve: "2026-11-23",
-    source: "Installations réussies cumulées sur le Microsoft Store du 23/03 au 23/11/2026 (chiffres-publics.md:30, relevé du 24/11/2026)",
+    jusquau: "2026-12-17",
+    releve: "2026-12-18",
+    source: "Installations réussies cumulées sur le Microsoft Store du 23/03 au 17/12/2026 (run Actions 50283471098 de AMCF-asso/azerty-global-app, collecte complète du 18/12/2026)",
   },
 };
 
