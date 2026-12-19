@@ -174,12 +174,15 @@ jsonLd:
       <div class="presse-carte">
         <div class="presse-chiffres">
           <div class="presse-chiffre">
-            <p class="presse-chiffre__valeur">3,500+</p>
-            <p class="presse-chiffre__legende">Installs since April 2026 (Microsoft Store and SourceForge)</p>
+            {#- Figure read from src/_data/adoption.js: one source, measured and dated. Never added to SourceForge. -#}
+            {%- set jusquauEn = adoption.store.jusquau.split("-") -%}
+            {%- set moisEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] -%}
+            <p class="presse-chiffre__valeur">{{ adoption.store.total.toLocaleString("en-US") }}</p>
+            <p class="presse-chiffre__legende">Successful installs on the Microsoft Store, from 23&nbsp;March to {{ jusquauEn[2] | int }}&nbsp;{{ moisEn[(jusquauEn[1] | int) - 1] }}&nbsp;{{ jusquauEn[0] }}</p>
           </div>
           <div class="presse-chiffre">
             <p class="presse-chiffre__valeur">99%</p>
-            <p class="presse-chiffre__legende">of keystrokes in a French text unchanged (1.01% affected, AFNOR corpus, <a href="/en/comparison#methode-comparatif">method</a>)</p>
+            <p class="presse-chiffre__legende">of keystrokes in a French text preserved (1.01% affected, AFNOR corpus, <a href="/en/comparison#methode-comparatif">method</a>)</p>
           </div>
           <div class="presse-chiffre">
             <p class="presse-chiffre__valeur">3</p>
@@ -199,7 +202,7 @@ jsonLd:
           </div>
         </div>
       </div>
-      <p class="presse-note">Detailed download statistics per channel (Microsoft Partner Center, SourceForge, website) are available on request.</p>
+      <p class="presse-note">These are installs, not active users. SourceForge is counted separately: 437&nbsp;downloads from 23&nbsp;March to 10&nbsp;December 2026. Detailed statistics per channel (Microsoft Partner Center, SourceForge, website) are available on request.</p>
     </div>
   </section>
 
@@ -224,11 +227,11 @@ jsonLd:
       <div class="presse-grille presse-grille--kit">
         <div class="presse-carte">
           <h3>Documents</h3>
-          <p>Press release and project sheet in English (Word), ready to hand to a newsroom.</p>
+          <p>Press release and project sheet in English (Markdown, readable in any text editor), ready to hand to a newsroom.</p>
         </div>
         <div class="presse-carte">
           <h3>Visuals</h3>
-          <p>Seven images: AZERTY Global logos (square and circular) and the AMCF logo, simplified and full keyboard maps, an app screenshot and an editorial visual.</p>
+          <p>Nine images: AZERTY Global logos (main and circular) and the AMCF logo, simplified and full keyboard maps, four screenshots of the 1.3.0 app.</p>
         </div>
         <div class="presse-carte">
           <h3>MP4 videos</h3>
@@ -236,7 +239,7 @@ jsonLd:
         </div>
         <div class="presse-carte">
           <h3>Notes</h3>
-          <p>Two README files, with the image credit to use.</p>
+          <p>Two README files, with the image credit to use and the dated facts.</p>
         </div>
       </div>
 
@@ -269,8 +272,8 @@ jsonLd:
         <p>
           In 2019, the <a href="https://norme-azerty.fr" hreflang="fr">NF Z71-300 standard<span class="visuellement-cache"> (in French)</span></a> was published. But this official solution
           moves <strong>31&nbsp;characters</strong> compared with traditional Windows AZERTY,
-          only partly meets developers’ needs, and <strong>struggles to catch on</strong>:
-          very few compatible keyboards are on sale and adoption remains marginal.
+          only partly meets developers’ needs.
+          AZERTY Global takes another route, a gentle transition.
         </p>
         <picture class="presse-recit__portrait">
           <source srcset="/images/antoine-clavier-cadre-300.webp" type="image/webp">
@@ -278,8 +281,8 @@ jsonLd:
         </picture>
         <p>
           Without waiting for the standard, <strong>Antoine Olivier</strong>, then a student in a preparatory class
-          for France’s <em>grandes écoles</em>, co-founded AZERTY Global in 2017 with Robert Hodge, a retired
-          American engineer, and has developed it since 2018. A keen enthusiast of ergonomic keyboards
+          for France’s <em>grandes écoles</em>, created AZERTY Global in 2017 (thanks to Robert Hodge for the first
+          versions of 2017) and has developed it without interruption since. A keen enthusiast of ergonomic keyboards
           and keyboard layouts, he had had enough of the flaws of traditional AZERTY.
           He has kept the project moving ever since.
         </p>
@@ -312,7 +315,7 @@ jsonLd:
             such as dead keys on the number row (Hungarian layout) or Smart Caps Lock
             (Spanish QWERTY).</li>
           <li><strong>Intuition and daily practice</strong>: daily use and continuous improvement of
-            the layout by Antoine Olivier, who has developed it since 2018.</li>
+            the layout by Antoine Olivier, who develops it without interruption.</li>
           <li><strong>Community feedback</strong>: feedback from the first users shaped the successive
             versions.</li>
         </ul>
