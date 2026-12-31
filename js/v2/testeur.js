@@ -30,15 +30,15 @@
   var DEFIS = [
     {
       id: 'majuscules',
-      nom: 'Verrouillage majuscule intelligent',
-      titre: 'Les majuscules accentuées.',
-      cible: 'É È À Ç — État et Ça',
-      caracteres: 'ÉÈÀÇ—',
-      geste: 'Verr. Maj., puis é, è, à ou ç : É È À Ç',
+      nom: 'Déclic express',
+      titre: 'Trois caractères en un geste.',
+      cible: 'É @ « »',
+      caracteres: 'É@«»',
+      geste: 'Verr. Maj. + é → É · touche ² → @ · AltGr + W / X → « »',
       strict: false,
       bravo: {
-        titre: 'Bravo, É, È, À et Ç sont écrits.',
-        texte: 'Même geste pour les quatre : Verr. Maj., puis la touche de la lettre.'
+        titre: 'Bravo, É, @ et « » sont écrits.',
+        texte: 'Passez au défi suivant ou continuez librement sur le clavier.'
       }
     },
     {
@@ -429,8 +429,9 @@
 
   function majComparaison(rang) {
     racine.dataset.comparer = etat.comparer ? 'true' : 'false';
-    var btn = $('.tc__comparer');
-    if (btn) btn.setAttribute('aria-pressed', etat.comparer ? 'true' : 'false');
+    $$('[data-action="comparer"]').forEach(function (b) {
+      b.setAttribute('aria-pressed', etat.comparer ? 'true' : 'false');
+    });
 
     var legende = $('[data-legende]');
     if (legende) {

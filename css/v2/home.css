@@ -1071,6 +1071,55 @@
   color: var(--encre);
 }
 
+/* Cinq changements en 5 rangées plates Avant -> Après (DESIGN.md : 0 px, filet 1 px, ferré à gauche) */
+.hf-changements-tableau {
+  margin: var(--e-4) 0 var(--e-5);
+  border-top: 2px solid var(--encre);
+  background: var(--surface);
+}
+
+.hf-chg-entete,
+.hf-chg-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--e-3) var(--e-5);
+  padding: var(--e-3) var(--e-4);
+  border-bottom: 1px solid var(--bordure);
+  align-items: baseline;
+  font-size: var(--t-petit);
+  line-height: 1.45;
+}
+
+.hf-chg-entete {
+  font-family: var(--police-mono);
+  font-size: 13px;
+  color: var(--texte-2);
+}
+
+.hf-chg-ligne strong {
+  color: var(--encre);
+}
+
+.hf-chg-ligne > span:nth-child(2) {
+  color: var(--texte-2);
+}
+
+.hf-chg-ligne > span:nth-child(3) strong {
+  color: var(--action);
+}
+
+@media (max-width: 640px) {
+  .hf-chg-entete {
+    display: none;
+  }
+
+  .hf-chg-ligne {
+    grid-template-columns: 1fr;
+    gap: var(--e-1);
+    padding: var(--e-3);
+  }
+}
+
 .hf-changements {
   margin: var(--e-4) 0 var(--e-5);
   padding: 0;
