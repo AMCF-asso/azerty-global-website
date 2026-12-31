@@ -314,7 +314,7 @@
 
   .heros-accueil--carte .heros-accueil__ligne {
     display: block;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .heros-accueil--carte .heros-accueil__clavier {
@@ -589,9 +589,21 @@
   color: var(--encre);
 }
 
-.pourquoi-liste strong {
+.pourquoi-liste p strong {
+  display: inline;
+  margin-bottom: 0;
+}
+
+.pourquoi-liste > li > strong {
   display: block;
   margin-bottom: var(--e-1);
+}
+
+.pourquoi-liste__titre {
+  display: block;
+  margin-bottom: var(--e-1);
+  font-weight: 600;
+  color: var(--encre);
 }
 
 /* La notice repliée du bloc institutions précède les cartes (A222). */
@@ -675,4 +687,391 @@
   align-items: center;
   min-height: var(--cible-min);
 }
+
+/* ——— Refonte accueil pro — plan Fable 5.2 (2026-12-20) ——— */
+
+.heros-accueil--fable {
+  margin-top: 0;
+  padding-block: var(--e-5) var(--e-5);
+}
+
+@media (min-width: 1024px) {
+  .heros-accueil--fable {
+    padding-block: var(--e-6) var(--e-5);
+  }
+}
+
+.hf-grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-6);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hf-grille {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--e-7);
+  }
+}
+
+.hf-surtitre {
+  margin: 0 0 var(--e-3);
+  font-family: var(--police-sans);
+  font-size: var(--t-petit);
+  color: var(--texte-2);
+  max-width: 58ch;
+}
+
+.hf-surtitre strong {
+  color: var(--encre);
+}
+
+.hf-hero {
+  max-width: 100%;
+  margin-bottom: var(--e-3);
+}
+
+.hf-titre-unique {
+  margin: 0 0 var(--e-3);
+  max-width: none;
+  font-size: clamp(1.85rem, 3.6vw, 3.25rem);
+  line-height: 1.08;
+}
+
+@media (min-width: 1100px) {
+  .hf-titre-unique {
+    white-space: nowrap;
+  }
+}
+
+.hf-hero .hf-chapo {
+  max-width: 68ch;
+  margin: 0 0 var(--e-4);
+}
+
+.hf-hero .hf-actions {
+  margin-bottom: var(--e-3);
+}
+
+.hf-carte-interactive {
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--bordure);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hf-carte-interactive .clavier-rideau {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hf-carte-interactive .clavier-bascule {
+  margin-bottom: var(--e-2);
+}
+
+.hf-carte-interactive .clavier-bascule__note {
+  margin: 0 0 var(--e-3);
+  font-size: var(--t-petit);
+  color: var(--texte-2);
+}
+
+.hf-carte-interactive .clavier-onglets {
+  margin-bottom: var(--e-3);
+}
+
+.hf-carte-interactive .clavier-recherche {
+  margin-top: var(--e-4);
+}
+
+.hf-chapo {
+  margin: 0 0 var(--e-5);
+  font-size: var(--t-h4);
+  line-height: 1.45;
+  color: var(--texte-2);
+  max-width: 68ch;
+}
+
+.hf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+  margin: 0 0 var(--e-4);
+}
+
+@media (max-width: 640px) {
+  .hf-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hf-actions .bouton {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+.hf-preuves {
+  margin: 0 0 var(--e-2);
+  font-size: var(--t-petit);
+  color: var(--encre);
+  line-height: 1.5;
+}
+
+.hf-meta {
+  margin: 0;
+  font-size: var(--t-petit);
+  color: var(--texte-2);
+}
+
+/* Démo avant/après sobre (3 lignes, animation 1 seule lecture < 5 s) */
+.hf-demo {
+  margin: 0;
+  padding: var(--e-4) var(--e-5);
+  border-top: 2px solid var(--encre);
+  border-bottom: 1px solid var(--bordure);
+  background: var(--surface);
+}
+
+.hf-demo__entete {
+  display: grid;
+  grid-template-columns: 2.8rem 1fr 1fr;
+  gap: var(--e-3);
+  align-items: end;
+  padding-bottom: var(--e-2);
+  margin-bottom: var(--e-2);
+  border-bottom: 1px solid var(--bordure);
+  font-family: var(--police-mono);
+  font-size: 12px;
+  color: var(--texte-2);
+}
+
+.hf-demo__entete span:first-child {
+  grid-column: 2;
+}
+
+.hf-demo__lignes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hf-demo__ligne {
+  display: grid;
+  grid-template-columns: 2.8rem 1fr 1fr;
+  gap: var(--e-3);
+  align-items: center;
+  padding-block: var(--e-3);
+  border-bottom: 1px solid var(--bordure);
+  font-size: var(--t-petit);
+}
+
+.hf-demo__ligne:last-child {
+  border-bottom: 0;
+}
+
+.hf-demo__glyph {
+  font-family: var(--police-serif);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--action);
+  line-height: 1;
+  text-align: center;
+}
+
+.hf-demo__glyph--point {
+  font-size: 2rem;
+  transform: translateY(-4px);
+}
+
+.hf-demo__avant {
+  color: var(--texte-2);
+}
+
+.hf-demo__apres {
+  color: var(--encre);
+  font-weight: 600;
+}
+
+.hf-demo__pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  margin-top: var(--e-3);
+  padding-top: var(--e-2);
+  border-top: 1px solid var(--bordure);
+  font-size: 13px;
+  color: var(--texte-2);
+}
+
+.hf-demo__rejouer {
+  padding: 4px 10px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-controle);
+  background: transparent;
+  color: var(--encre);
+  font-family: var(--police-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hf-demo__rejouer:hover {
+  border-color: var(--action);
+  color: var(--action);
+}
+
+@keyframes hf-apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hf-demo__lignes.is-playing .hf-demo__ligne {
+  opacity: 0;
+  animation: hf-apparaitre 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hf-demo__lignes.is-playing .hf-demo__ligne[data-ligne="1"] { animation-delay: 120ms; }
+.hf-demo__lignes.is-playing .hf-demo__ligne[data-ligne="2"] { animation-delay: 720ms; }
+.hf-demo__lignes.is-playing .hf-demo__ligne[data-ligne="3"] { animation-delay: 1320ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-demo__lignes.is-playing .hf-demo__ligne {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* S4 — Duo Essayer / Installer */
+.hf-duo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-5);
+  margin-bottom: var(--e-6);
+}
+
+@media (min-width: 768px) {
+  .hf-duo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hf-bloc {
+  display: flex;
+  flex-direction: column;
+  padding: var(--e-5);
+  border: 1px solid var(--bordure);
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.hf-bloc--primaire {
+  border-top: 2px solid var(--encre);
+}
+
+.hf-bloc h3 {
+  margin: 0 0 var(--e-2);
+}
+
+.hf-bloc p {
+  margin: 0 0 var(--e-4);
+  color: var(--texte-2);
+}
+
+.hf-bloc .hf-bloc__cta {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* S5 — 2 colonnes équilibrées avec spécimen typographique à droite */
+.hf-langues {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-5);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .hf-langues {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--e-7);
+  }
+}
+
+.hf-langues__specimen {
+  border-top: 1px solid var(--bordure);
+  border-bottom: 1px solid var(--bordure);
+  padding-block: var(--e-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.hf-langues__ligne {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: left;
+  font-family: var(--police-mono);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--encre);
+}
+
+.hf-changements {
+  margin: var(--e-4) 0 var(--e-5);
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--e-2);
+  max-width: 68ch;
+}
+
+.hf-changements li {
+  padding-left: var(--e-3);
+  border-left: 2px solid var(--action);
+  color: var(--encre);
+}
+
+.hf-telephone {
+  margin: 0 0 var(--e-6);
+  padding: var(--e-4) var(--e-5);
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+}
+
+.hf-telephone h3 {
+  margin: 0 0 var(--e-2);
+}
+
+.hf-telephone p {
+  margin: 0;
+  color: var(--texte-2);
+}
+
+.hf-langues__ligne--af {
+  color: var(--action);
+}
+
+/* S6 — Espace net entre les cartes organisations et .bloc-amcf + fin de la bordure pendante */
+#institutions .bloc-amcf {
+  margin-top: var(--e-6);
+  padding-block: var(--e-2);
+}
+
+#institutions .bloc-amcf__contribuer {
+  margin-bottom: 0;
+}
+
+.hf-actions--final {
+  margin-top: var(--e-6);
+}
+
 

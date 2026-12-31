@@ -157,220 +157,106 @@ eleventyComputed:
     ⚠️ Le bouton « Essayer » pointe vers /testeur. La modale de test dans la page
     relève de la session P14, pas de celle-ci. -#}
 
-<section class="section heros-accueil heros-accueil--carte" data-mesure-emplacement="heros">
+<section class="section heros-accueil heros-accueil--fable" data-mesure-emplacement="heros">
   <div class="conteneur">
-    {#- Héros de la carte v1 adaptée (QCM d'Antoine du 2026-10-20, option B de
-        operations/2026-10-19-accueil-agencement) : texte à gauche, clavier à
-        droite en 4fr/6fr, le titre en tête de la colonne de texte et sur deux
-        lignes (« le hero doit tenir en 2 lignes, pas en 3 »). Retirés avec
-        cette option : les six puces, la frappe de preuve, « Voir ce qui
-        change », l'invite et le plein écran « Voir le clavier en grand ». -#}
-    <div class="heros-accueil__grille">
-      <div class="heros-accueil__texte">
-        {#- Une ligne par moitié dès 1024 px : la taille suit la colonne
-            (css/v2/home.css), jamais trois lignes. -#}
-        <h1><span class="heros-accueil__ligne">L’AZERTY corrigé,</span> <span class="heros-accueil__ligne">pas réinventé</span></h1>
-        <p class="heros-accueil__accroche">Gardez les lettres et les repères de l’AZERTY.
-        Corrigez ses principales limitations&nbsp;: le&nbsp;point&nbsp;sans&nbsp;Maj, les majuscules accentuées,
-        les&nbsp;guillemets français et les symboles de&nbsp;programmation.</p>
+    <div class="hf-hero">
+      <h1 class="hf-titre-unique">L’AZERTY amélioré, pas réinventé</h1>
+      <p class="hf-chapo">Sur l’AZERTY traditionnel de Windows, <strong>É</strong> et <strong>Ç</strong> n’ont aucune séquence et il faut étirer la main pour coder. AZERTY Global est un logiciel gratuit et libre qui s’ajoute à côté de votre AZERTY actuel&nbsp;: aucun clavier à acheter, les lettres A à Z ne bougent pas.</p>
 
-        {#- Audit v2 lot 7 (A167, A340) : l'action principale est de télécharger,
-            la même que le bouton de l'en-tête. -#}
-        <div class="heros-accueil__actions">
-          <a href="/download" class="bouton bouton--primaire">Télécharger</a>
-          <a href="/testeur" class="bouton bouton--secondaire">Essayer en ligne</a>
-        </div>
-
-        {#- Insécables dans chaque segment : la ligne ne casse qu'aux « · » (A507). -#}
-        {#- Critique du 2026-10-11 : la preuve de « pas réinventé » (99 %) était à
-            1 500 px ; elle monte ici, en lien vers sa mesure et sa méthode. La
-            mention « Depuis 2017 » reste sur /presse. -#}
-        {#- Critique du 2026-10-20 : la preuve seule sur sa ligne, licence et
-            systèmes dessous ; le « · » précède chaque segment, jamais seul en
-            fin de ligne. -#}
-        <p class="heros-accueil__reassurance"><a href="#ce-qui-change">99&nbsp;% des frappes d’un texte français inchangées</a></p>
-        <p class="heros-accueil__details"><span>Gratuit&nbsp;et&nbsp;sous&nbsp;licence&nbsp;libre&nbsp;EUPL&nbsp;1.2</span> <span>Windows,&nbsp;macOS,&nbsp;Linux</span></p>
+      <div class="hf-actions">
+        <a href="/testeur" class="bouton bouton--primaire">Essayer en ligne</a>
+        <a href="/download" class="bouton bouton--secondaire">Télécharger</a>
       </div>
 
-      {#- Base seule au repos, vue « Tout » de la carte v1 au survol de la souris
-          ou au focus (QCM du 2026-10-20 : « on affiche tous les symboles sur le
-          clavier seulement au survol de la souris »). Au toucher, la fiche de
-          la touche. Sous 640 px, le clavier défile dans son cadre (touches de
-          39 × 38, décision du 2026-10-02, confirmée le 2026-10-20). -#}
-      <figure class="heros-accueil__clavier">
-        {{ dessin(clavier, "accueil-heros", "base", options={ survolTouche: true, survolTout: true, rangeeComplete: true }) }}
-        {#- L'invite et la légende des coins occupent la même place : l'une au
-            repos, l'autre quand la vue « Tout » est affichée. Rien ne bouge. -#}
-        <figcaption class="heros-accueil__pied">
-          <p class="heros-accueil__invite"><span class="heros-accueil__invite-survol">Survolez le clavier pour voir tout ce qu’il tape&nbsp;: É, Ç, œ, «&nbsp;», symboles de programmation. Cliquez sur une touche pour sa fiche.</span><span class="heros-accueil__invite-toucher"><span class="heros-accueil__invite-glisser">Faites glisser le clavier, puis touchez</span><span class="heros-accueil__invite-touchez">Touchez</span> une touche pour voir tous ses caractères&nbsp;: É, Ç, œ, «&nbsp;», symboles de programmation.</span></p>
-          <div class="heros-accueil__legende">
-            <div class="heros-accueil__exemple" aria-hidden="true">
-              <span class="heros-accueil__coin heros-accueil__coin--maj">4</span><span class="heros-accueil__coin heros-accueil__coin--majaltgr">‘</span>
-              <span class="heros-accueil__coin heros-accueil__coin--base">'</span><span class="heros-accueil__coin heros-accueil__coin--altgr">’</span>
-            </div>
-            <ul class="heros-accueil__legende-liste">
-              <li><strong>En haut à gauche</strong>&nbsp;: avec <kbd>Maj</kbd></li>
-              <li><strong>En bas à gauche</strong>&nbsp;: la touche seule</li>
-              <li><strong class="heros-accueil__gris">En bas à droite, en gris</strong>&nbsp;: avec <kbd>AltGr</kbd></li>
-              <li><strong class="heros-accueil__gris">En haut à droite, en gris</strong>&nbsp;: avec <kbd>AltGr</kbd> + <kbd>Maj</kbd></li>
-              <li><strong class="heros-accueil__pointille">Souligné en pointillé</strong>&nbsp;: touche morte, puis une touche</li>
-            </ul>
-          </div>
-        </figcaption>
-      </figure>
+      <p class="hf-preuves">{% if adoption.store.total %}<strong>{{ adoption.nombreLisible(adoption.store.total) }}&nbsp;installations</strong> sur le Microsoft Store (au {{ adoption.dateLisible(adoption.store.jusquau) }}) · {% endif %}<a href="/comparatif#methode-comparatif">99&nbsp;% des frappes d’un texte français inchangées</a> · A–Z, <span class="insecable"><kbd>Ctrl+C</kbd>,</span> <span class="insecable"><kbd>Ctrl+V</kbd></span> et <span class="insecable"><kbd>Z Q S D</kbd></span> inchangés · Gratuit, libre EUPL&nbsp;1.2</p>
     </div>
 
-    {#- Le bandeau AMCF clôt le héros, comme sur /download (A249) ; pas de mesure
-        68ch (retour d'Antoine du 2026-08-27). -#}
-    <div class="bloc-amcf">
-      <p>AZERTY Global est conçu et diffusé par l’<strong>Association pour la Modernisation du
-      Clavier Français</strong> (AMCF), association loi 1901 à but non lucratif<span
-      class="bloc-amcf__detail">, fondée en mars&nbsp;2026 à Clermont-Ferrand et déclarée sous
-      le numéro RNA W632015664</span>. Le projet est
-      gratuit, son code est public et sa licence est libre.
-      <a href="/association">Découvrir l’association</a>.</p>
-      {#- Le projet se construit avec ses utilisateurs : la contribution a sa ligne
-          (QCM du 2026-10-11), avec les liens qui existaient déjà dans le paragraphe
-          et le Discord du pied de page. -#}
-      <p class="bloc-amcf__contribuer"><strong>Contribuer</strong>&nbsp;:
-      <a href="https://github.com/AMCF-asso">le code sur GitHub</a> ·
-      <a href="https://discord.gg/nYknqshJz3">le salon Discord</a> ·
-      <a href="/soutien">soutenir le projet</a></p>
+    <div class="hf-carte-interactive" id="explorer-clavier">
+      {{ dessin(clavier, "accueil-carte", "synthese", options={ rideau: true }) }}
     </div>
   </div>
 </section>
 
 <section class="section" id="pourquoi">
   <div class="conteneur">
-    <h2>Pourquoi changer d’AZERTY</h2>
+    <h2>Ce que l’AZERTY traditionnel de Windows complique</h2>
 
-    <div class="prose">
-      <p>L’AZERTY que Windows installe par défaut date d’une époque où l’on écrivait peu de
-      majuscules accentuées, pas de code, et rarement dans une autre langue. Trois usages
-      courants s’y font aujourd’hui de travers.</p>
-    </div>
-
-    {#- Trois problèmes, une phrase ou deux chacun, sans accordéon (QCM du
-        2026-10-11) : la solution est dans « Ce qui change », juste dessous. -#}
     <ul class="pourquoi-liste">
       <li>
         <span class="pourquoi-liste__caracteres" aria-hidden="true">É Ç</span>
-        <strong>Les majuscules accentuées sont hors d’atteinte.</strong>
-        Écrire «&nbsp;État&nbsp;», «&nbsp;Ça&nbsp;» ou «&nbsp;École&nbsp;» demande un détour par
-        les codes numériques ou par une table de caractères.
-        <a href="/e-aigu-majuscule">En savoir plus sur le É</a>.
-      </li>
-      <li>
-        <span class="pourquoi-liste__caracteres" aria-hidden="true">«&nbsp;»</span>
-        <strong>La typographie française n’est pas sur le clavier français.</strong>
-        Guillemets, tiret cadratin, espaces insécables et e dans l’o (œ) manquent à l’appel,
-        alors qu’un mémoire ou un courrier administratif les attend.
+        <strong class="pourquoi-liste__titre">Vous écrivez</strong>
+        <p><strong>É</strong> et <strong>Ç</strong> n’ont aucune séquence. Les guillemets français et le e dans l’o (œ) demandent des codes Alt.
+        <a href="/e-aigu-majuscule">En savoir plus sur le É</a>.</p>
       </li>
       <li>
         <span class="pourquoi-liste__caracteres" aria-hidden="true">{&nbsp;}</span>
-        <strong>Les symboles de programmation obligent à étirer la main.</strong>
-        Accolades, crochets, barre verticale et antislash se tapent avec <kbd>AltGr</kbd> sur la
-        rangée des chiffres.
+        <strong class="pourquoi-liste__titre">Vous programmez</strong>
+        <p>Accolades et crochets se tapent avec <kbd>AltGr</kbd> sur la rangée des chiffres.</p>
+      </li>
+      <li>
+        <span class="pourquoi-liste__caracteres" aria-hidden="true">ñ ɛ</span>
+        <strong class="pourquoi-liste__titre">Vous écrivez dans une autre langue</strong>
+        <p>Les accents étrangers et caractères d’autres alphabets passent par des codes Alt ou des outils séparés.</p>
       </li>
     </ul>
 
-    {#- Critique pré-publication du 2026-10-11, P2 n° 3 (QCM du soir) : « Notre
-        vision » redisait cette section ; sa seule phrase nouvelle, sur l'AFNOR,
-        vient ici, mot pour mot. La section entière reste sur /comparatif. -#}
-    <div class="prose pourquoi-afnor">
-      <p>L’AFNOR a fait un pas dans la bonne direction, mais 31&nbsp;caractères y changent
-      de touche et ses symboles de programmation restent peu accessibles. AZERTY&nbsp;Global
-      corrige les vrais problèmes en gardant tout ce qui fonctionne déjà.</p>
+    <div class="prose">
+      <p><a href="/comparatif">Voir le comparatif complet</a></p>
     </div>
   </div>
 </section>
 
 <section class="section" id="ce-qui-change">
   <div class="conteneur">
-    <h2>Ce qui change, touche&nbsp;par&nbsp;touche</h2>
+    <h2>Cinq changements. Tout le reste est à sa place.</h2>
+
+    <ul class="hf-changements">
+      <li><strong>Verrouillage majuscule intelligent</strong>&nbsp;: <kbd>Verr.&nbsp;Maj.</kbd> puis <kbd>é</kbd>, <kbd>è</kbd>, <kbd>à</kbd>, <kbd>ç</kbd> pour <strong>É</strong>, <strong>È</strong>, <strong>À</strong>, <strong>Ç</strong>.</li>
+      <li><strong>Point sans Maj</strong>&nbsp;: accès direct au point&nbsp;; <strong>;</strong> passe en <kbd>Maj</kbd> + <kbd>.</kbd>.</li>
+      <li><strong>@ et # en haut à gauche</strong>&nbsp;: <strong>@</strong> en accès direct sur la touche <kbd>²</kbd>.</li>
+      <li><strong>Symboles de programmation sur la rangée de repos</strong>&nbsp;: <strong>{&nbsp;}</strong>, <strong>[&nbsp;]</strong>, <strong>\</strong> et <strong>|</strong> avec <kbd>AltGr</kbd>.</li>
+      <li><strong>Accents internationaux sur <kbd>ù</kbd></strong>&nbsp;: <strong>ù</strong> passe en <kbd>AltGr</kbd> + <kbd>U</kbd>, <strong>%</strong> en <kbd>Maj</kbd> + <kbd>)</kbd>.</li>
+    </ul>
 
     <div class="prose">
-      <p>Cinq changements, plus une série d’ajouts accessibles par <kbd>AltGr</kbd>. Sur les
-      fréquences du corpus AFNOR (texte à moitié formel, à moitié informel,
-      <a href="/comparatif#methode-comparatif">méthode</a>), la part des frappes touchées est de
-      1,01&nbsp;%&nbsp;: dans un texte courant, 99&nbsp;% des frappes sont identiques à celles de
-      l’AZERTY que vous connaissez.</p>
+      <p><strong>1,01&nbsp;% des frappes touchées</strong> sur les fréquences du corpus AFNOR (texte à moitié formel, à moitié informel, <a href="/comparatif#methode-comparatif">méthode</a>).</p>
     </div>
 
     {{ parcours(clavier, "accueil-parcours") }}
 
-    {#- Cinq lignes, pas les dix de /comparatif : décision d'Antoine du 2026-09-16.
-        Les valeurs sont celles de `src/pages/comparatif.njk`, reprises telles quelles.
-        Une valeur qui change là-bas change ici. -#}
-    <details class="notice">
-      <summary>Voir le tableau des caractères, ligne par ligne</summary>
-      <div class="notice__contenu">
-        <div class="tableau-compare tableau-compare--compact tableau-compare--defilant" tabindex="0" role="region" aria-label="Tableau des caractères">
-          <table role="table">
-            <caption>Ce que chaque caractère demande avant, et avec AZERTY Global.</caption>
-            <thead role="rowgroup">
-              <tr role="row">
-                <th role="columnheader" scope="col">Caractère</th>
-                <th role="columnheader" scope="col">AZERTY traditionnel</th>
-                <th role="columnheader" scope="col">AZERTY Global</th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              <tr role="row">
-                <th role="rowheader" scope="row">Majuscules accentuées
-                  <a href="/e-aigu-majuscule">É</a> <a href="/e-grave-majuscule">È</a>
-                  <a href="/c-cedille-majuscule">Ç</a> <a href="/a-grave-majuscule">À</a></th>
-                <td role="cell" data-colonne="AZERTY traditionnel"><span class="valeur--non">Aucune en un appui</span></td>
-                <td role="cell" data-colonne="AZERTY Global"><span class="valeur--oui">Verr.&nbsp;Maj. + é è ç à</span></td>
-              </tr>
-              {#- Le point remplace les crochets, redondants avec les accolades (A408). -#}
-              <tr role="row">
-                <th role="rowheader" scope="row">Le point</th>
-                <td role="cell" data-colonne="AZERTY traditionnel"><span class="valeur--non">Maj + ;</span></td>
-                <td role="cell" data-colonne="AZERTY Global"><span class="valeur--oui">Direct</span></td>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">Guillemets français <a href="/guillemets">«&nbsp;»</a></th>
-                <td role="cell" data-colonne="AZERTY traditionnel"><span class="valeur--non">Codes Alt + chiffres</span></td>
-                <td role="cell" data-colonne="AZERTY Global"><span class="valeur--oui">AltGr + W / X</span></td>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">Accolades <a href="/accolades">{ }</a></th>
-                <td role="cell" data-colonne="AZERTY traditionnel"><span class="valeur--non">AltGr + 4 / =</span></td>
-                <td role="cell" data-colonne="AZERTY Global"><span class="valeur--oui">AltGr + D / F, rangée de repos</span></td>
-              </tr>
-              <tr role="row">
-                <th role="rowheader" scope="row">Arobase <a href="/arobase">@</a></th>
-                <td role="cell" data-colonne="AZERTY traditionnel"><span class="valeur--non">AltGr + 0</span></td>
-                <td role="cell" data-colonne="AZERTY Global"><span class="valeur--oui">Direct, en haut à gauche</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="texte-petit texte-2"><a href="/comparatif">Le tableau complet, dix critères et
-        trois dispositions</a>.</p>
-      </div>
-    </details>
+    <div class="prose">
+      <p><a href="/guide">Voir le guide</a></p>
+    </div>
   </div>
 </section>
 
-<section class="section" id="preuve">
+<section class="section" id="essayer-installer">
   <div class="conteneur">
-    <h2>Qui l’utilise déjà</h2>
+    <h2>Essayez avant d’installer</h2>
 
-    {#- ⛔ Rien ne s'affiche tant que les deux canaux ne sont pas relevés : décision
-        d'Antoine du 2026-09-16. Le décompte SourceForge seul ne vaut pas preuve
-        d'adoption, et aucune phrase publique du projet n'est vraie d'un seul canal
-        d'installation. `adoption.store.total` vient de tools/fetch_totals.py
-        (collecteur store-analytics), seul canal qui publie ce nombre.
-        ⚠️ La v1 affichait « 1 500+ téléchargements cumulés depuis avril 2026 », animé
-        au défilement. Ni le nombre ni la date de départ ne sont adossés à une source :
-        le relevé SourceForge donne 1 290 depuis mars 2021. Ne pas le réintroduire. -#}
+    <div class="hf-duo">
+      <article class="hf-bloc">
+        <h3>Essayer en ligne</h3>
+        <p>Sept défis courts dans votre navigateur. Rien ne s’installe, rien n’est enregistré&nbsp;: ce que vous tapez ne quitte jamais cet onglet.</p>
+        <p class="hf-bloc__cta"><a href="/testeur" class="bouton bouton--secondaire">Ouvrir le testeur</a></p>
+      </article>
+
+      <article class="hf-bloc hf-bloc--primaire">
+        <h3>Installer sur votre ordinateur</h3>
+        <p>Windows, macOS, Linux. Version&nbsp;{{ telechargements.kit('store').version }}. Aucun compte, aucune télémétrie. Votre AZERTY actuel reste installé&nbsp;: vous y revenez quand vous voulez, et AZERTY Global se désinstalle comme n’importe quelle application.</p>
+        <p class="hf-bloc__cta"><a href="/download" class="bouton bouton--primaire">Télécharger</a></p>
+      </article>
+    </div>
+
+    <div class="hf-telephone">
+      <h3>Sur téléphone</h3>
+      <p>Les exercices de frappe sont prévus pour un ordinateur, mais vous pouvez tester les 4 gestes essentiels — <strong>É</strong>, <strong>@</strong>, <strong>{&nbsp;}</strong> et <strong>«&nbsp;»</strong> — directement depuis votre mobile. <a href="/testeur">Tester les 4 gestes sur le testeur</a>.</p>
+    </div>
+
     {% if adoption.store.total %}
     <div class="preuve-adoption">
       <span class="preuve-adoption__nombre">{{ adoption.nombreLisible(adoption.store.total) }}</span>
-      <span class="preuve-adoption__mesure">installations sur le Microsoft Store, au
-      {{ adoption.dateLisible(adoption.store.jusquau) }}.</span>
+      <span class="preuve-adoption__mesure">installations sur le Microsoft Store, au {{ adoption.dateLisible(adoption.store.jusquau) }}.</span>
     </div>
     {% endif %}
 
@@ -409,61 +295,20 @@ eleventyComputed:
   </div>
 </section>
 
-<section class="section" id="institutions">
+<section class="section" id="autres-langues">
   <div class="conteneur">
-    <h2>Pour une école, une entreprise, une administration</h2>
+    <h2>Écrire d’autres langues sans changer de clavier</h2>
 
-    {#- Audit v2 lot 7 : §1 exact pour le kit MSIX (A011), redites retirées (A441),
-        déploiement et association repliés (A222), carte pilote (A326). -#}
-    <div class="prose">
-      <p>AZERTY Global s’installe sans compte ni dépendance réseau, et les postes conservent
-      l’AZERTY existant à côté&nbsp;: chacun passe de l’un à l’autre quand il le décide.</p>
-      <p>L’AMCF publie le code sous licence EUPL&nbsp;1.2, signe les paquets destinés aux
-      organisations (kit Entreprise v1.3.1 avec stratégies de groupe ADMX, compatibilité Citrix et
-      fichiers natifs Linux XKB et XCompose) et met à disposition l’aide-mémoire imprimable ainsi
-      qu’un parcours de prise en main. L’AMCF accompagne gratuitement les écoles et les
-      administrations qui déploient AZERTY Global, à commencer par un <a href="/pilote">pilote sur
-      quelques postes</a>.</p>
-    </div>
-
-    <details class="notice">
-      <summary>Comment se passe un déploiement</summary>
-      <div class="notice__contenu prose">
-        <p>Concrètement, un service informatique déploie le kit MSIX signé comme n’importe quelle
-        application de son parc, sans compte ni dépendance réseau&#8239;; l’installateur EXE ajoute,
-        lui, la disposition aux options de langue de Windows. Il n’y a ni migration à planifier,
-        ni retour en arrière à préparer&nbsp;: on désinstalle AZERTY Global comme on l’a installé.
-        C’est la raison pour laquelle l’adoption peut se faire poste par poste, service par
-        service, sans projet d’entreprise.</p>
-        <p>Publiée au <em>Journal officiel des associations</em> du 7&nbsp;avril&nbsp;2026,
-        l’association conçoit et diffuse des dispositions de clavier libres, produit les
-        ressources pédagogiques qui les accompagnent et travaille à les faire connaître des
-        écoles, des entreprises et des institutions. Ses statuts, sa gouvernance et ses travaux
-        sont consultables sur la page qui lui est consacrée.</p>
+    <div class="hf-langues">
+      <div class="prose">
+        <p>Espagnol, italien, portugais, allemand&nbsp;: les accents et caractères courants se tapent directement.</p>
+        <p><strong>Afrique francophone&nbsp;:</strong> accès natif aux caractères du wolof, de l’éwé, du bambara et d’autres langues africaines à alphabet latin, sans logiciel supplémentaire.</p>
+        <p><a href="/afrique">Explorer les langues d’Afrique</a></p>
       </div>
-    </details>
-
-    <div class="etapes-suivantes">
-      <a href="/entreprises" class="etape-suivante">
-        <strong>En entreprise</strong>
-        <p>Kit MSIX signé, stratégies ADMX et accompagnement</p>
-      </a>
-      <a href="/administrations" class="etape-suivante">
-        <strong>En administration</strong>
-        <p>Fiche DSI v1.3.1, déploiement ADMX/Citrix et pilote gratuit</p>
-      </a>
-      <a href="/ecoles" class="etape-suivante">
-        <strong>En école</strong>
-        <p>Ressources pédagogiques et prise en main en classe</p>
-      </a>
-      <a href="/pilote" class="etape-suivante">
-        <strong>Pilote gratuit</strong>
-        <p>Tester sur quelques postes, accompagné par l’AMCF</p>
-      </a>
-      <a href="/association" class="etape-suivante">
-        <strong>L’association</strong>
-        <p>Statuts, gouvernance et travaux de l’AMCF</p>
-      </a>
+      <div class="hf-langues__specimen" aria-hidden="true">
+        <div class="hf-langues__ligne"><span>ñ</span><span>ø</span><span>ß</span><span>ç</span></div>
+        <div class="hf-langues__ligne hf-langues__ligne--af"><span>ɛ</span><span>ɔ</span><span>ŋ</span><span>ɓ</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -472,43 +317,31 @@ eleventyComputed:
   <div class="conteneur">
     <h2>Questions fréquentes</h2>
 
-    <details class="notice" id="disposition">
-      <summary>Qu’est-ce qu’une disposition de clavier&#8239;?</summary>
-      <div class="notice__contenu prose">
-        <p>Le clavier indique seulement quelle touche est enfoncée&#8239;; c’est la disposition,
-        côté logiciel, qui décide du caractère qui s’affiche. Changer de disposition change donc
-        ce que produit chaque touche, sans toucher au matériel.</p>
-      </div>
-    </details>
-
-    <details class="notice" id="combien-de-temps">
-      <summary>Combien de temps faut-il pour s’y habituer&#8239;?</summary>
-      <div class="notice__contenu prose">
-        <p>Quelques jours d’usage pour que les automatismes s’installent. Les lettres A à Z, les
-        chiffres et les repères de la rangée de repos ne changent pas&#8239;; ce qui demande un temps
-        d’adaptation, ce sont les cinq changements et l’habitude de passer par <kbd>AltGr</kbd>
-        pour les nouveaux caractères. L’aide-mémoire imprimable du
-        <a href="/guide">guide</a> tient sur une page&nbsp;A4.</p>
-      </div>
-    </details>
-
     <details class="notice" id="faut-il-un-clavier">
-      <summary>Faut-il acheter un clavier&#8239;?</summary>
+      <summary>Faut-il acheter un nouveau clavier&#8239;?</summary>
       <div class="notice__contenu prose">
-        <p>Non. AZERTY Global est une disposition logicielle&nbsp;: elle change ce que produit
-        chaque touche, pas ce qui est gravé dessus. Votre clavier actuel convient. Des
-        autocollants de touches sont possibles pour les caractères ajoutés, sans être
-        nécessaires.</p>
+        <p>Non. AZERTY Global est une disposition logicielle&nbsp;: elle change ce que produit chaque touche, pas ce qui est gravé dessus. Votre clavier actuel convient.</p>
+      </div>
+    </details>
+
+    <details class="notice" id="reapprendre">
+      <summary>Dois-je réapprendre à taper&#8239;?</summary>
+      <div class="notice__contenu prose">
+        <p>Non. Les lettres de A à Z et les raccourcis <kbd>Ctrl+C</kbd>, <kbd>Ctrl+V</kbd> et <kbd>Z Q S D</kbd> ne bougent pas. Sur les fréquences du corpus AFNOR, 99&nbsp;% des frappes d’un texte français restent identiques.</p>
       </div>
     </details>
 
     <details class="notice" id="jeux-video">
-      <summary>Est-ce compatible avec les jeux et les raccourcis&#8239;?</summary>
+      <summary>Est-ce compatible avec les jeux et les logiciels professionnels&#8239;?</summary>
       <div class="notice__contenu prose">
-        <p>Pour les déplacements <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd>, oui&nbsp;:
-        les lettres A à Z ne bougent pas, et les raccourcis <kbd>Ctrl</kbd> sont inchangés. Certains
-        jeux dépendent en revanche de la touche console, d’un raccourci ou d’un anti-triche&nbsp;:
-        <a href="/compatibilite">la page compatibilité</a> liste les cas connus.</p>
+        <p>Pour les déplacements <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> et les raccourcis <kbd>Ctrl</kbd>, oui. Certains jeux dépendent de la touche console ou d’un anti-triche&nbsp;: <a href="/compatibilite">la page compatibilité</a> liste les cas connus.</p>
+      </div>
+    </details>
+
+    <details class="notice" id="desinstaller">
+      <summary>Comment revenir à l’AZERTY traditionnel de Windows&#8239;?</summary>
+      <div class="notice__contenu prose">
+        <p>Votre AZERTY actuel reste installé à côté&nbsp;: vous basculez quand vous voulez. Pour retirer AZERTY Global sous Windows&nbsp;: <kbd>Win</kbd> + <kbd>I</kbd> → Applications → Applications installées → cherchez «&nbsp;AZERTY Global&nbsp;» → Désinstaller.</p>
       </div>
     </details>
 
@@ -518,28 +351,45 @@ eleventyComputed:
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="institutions">
   <div class="conteneur">
-    {% set encartDemandes = "installation" %}{% include "v2/encart-demandes.njk" %}
-  </div>
-</section>
+    <h2>Pour une école, une entreprise, une administration</h2>
 
-<section class="section" id="et-maintenant">
-  <div class="conteneur">
-    <h2>Et maintenant&#8239;?</h2>
-    {#- Critique pré-publication du 2026-10-11, P2 n° 3 (QCM du soir) : quatre
-        cartes égales noyaient le téléchargement. Une action principale, puis
-        trois liens texte ; les textes sont ceux des anciennes cartes. -#}
-    <div class="et-maintenant">
-      <p class="et-maintenant__principale">
-        <a href="/download" class="bouton bouton--primaire">Télécharger</a>
-        <span class="et-maintenant__detail">Windows, macOS et Linux, gratuitement</span>
+    <div class="prose">
+      <p>Kit signé, stratégies de groupe ADMX, pilote gratuit accompagné.</p>
+    </div>
+
+    <div class="etapes-suivantes">
+      <a href="/ecoles" class="etape-suivante">
+        <strong>Écoles</strong>
+        <p>Ressources pédagogiques et prise en main en classe</p>
+      </a>
+      <a href="/entreprises" class="etape-suivante">
+        <strong>Entreprises</strong>
+        <p>Kit MSIX signé, stratégies ADMX et accompagnement</p>
+      </a>
+      <a href="/administrations" class="etape-suivante">
+        <strong>Administrations</strong>
+        <p>Fiche DSI v{{ telechargements.kit('store').version }} et déploiement</p>
+      </a>
+      <a href="/pilote" class="etape-suivante">
+        <strong>Pilote gratuit</strong>
+        <p>Tester sur quelques postes, accompagné par l’AMCF</p>
+      </a>
+    </div>
+
+    <div class="bloc-amcf">
+      <p>AZERTY Global est conçu et diffusé par l’<strong>Association pour la Modernisation du Clavier Français</strong> (AMCF), association loi 1901 à but non lucratif (RNA W632015664). Code public, licence EUPL&nbsp;1.2.</p>
+      <p class="bloc-amcf__contribuer">
+        <a href="/association">L’association</a> ·
+        <a href="https://github.com/AMCF-asso">GitHub</a> ·
+        <a href="/soutien">Soutenir le projet</a>
       </p>
-      <ul class="et-maintenant__liens">
-        <li><a href="/testeur">Essayer sans rien installer</a>&nbsp;: le testeur fonctionne dans le navigateur</li>
-        <li><a href="/comparatif">Comparer les dispositions</a>&nbsp;: AZERTY Global, AZERTY traditionnel et AFNOR, face au bépo</li>
-        <li><a href="/guide">Guide de prise en main</a>&nbsp;: les cinq changements et l’aide-mémoire à imprimer</li>
-      </ul>
+    </div>
+
+    <div class="hf-actions hf-actions--final">
+      <a href="/testeur" class="bouton bouton--secondaire">Essayer en ligne</a>
+      <a href="/download" class="bouton bouton--primaire">Télécharger</a>
     </div>
   </div>
 </section>

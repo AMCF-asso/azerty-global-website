@@ -132,6 +132,13 @@
   padding-bottom: 0.2cqi;
 }
 
+/* En vue synthèse au repos, un repère bleu discret aide à repérer les touches
+   mortes sans modifier le padding-bottom des souscrites. */
+.clavier[data-couche="synthese"] .clavier__glyphe[data-morte="1"] {
+  border-bottom-color: var(--action);
+  border-bottom-width: max(1.5px, 0.16cqi);
+}
+
 /* Les souscrites d'AG Clavier, agrandies pour se distinguer (2026-10-22),
    descendent jusqu'à 0,36 em sous la ligne de base, 0,21 em plus bas que
    le bas de la ligne : le pointillé descend de 0,27 em, sinon il traverse
@@ -726,7 +733,7 @@
 }
 
 /* ——— Avant / après : la même touche sous l'AZERTY traditionnel ——— */
-.clavier:not([data-disposition="traditionnel"]) .clavier__touche .clavier__glyphe--avant {
+.clavier[data-disposition="global"] .clavier__touche .clavier__glyphe--avant {
   display: none;
 }
 
@@ -734,11 +741,191 @@
   display: none;
 }
 
+/* ——— Rideau 50/50 : AZERTY traditionnel (gauche) vs AZERTY Global (droite) ——— */
+.clavier-rideau {
+  --rideau: 50%;
+  display: grid;
+  gap: var(--e-2);
+}
+
+.clavier-rideau__pile {
+  display: grid;
+  position: relative;
+}
+
+.clavier-rideau__avant,
+.clavier-rideau__apres {
+  grid-area: 1 / 1;
+}
+
+.clavier-rideau__avant .clavier__touche .clavier__glyphe:not(.clavier__glyphe--avant) {
+  display: none;
+}
+
+.clavier-rideau__apres .clavier__touche .clavier__glyphe--avant {
+  display: none;
+}
+
+.clavier-rideau__apres {
+  clip-path: inset(0 0 0 var(--rideau, 50%));
+  z-index: 1;
+}
+
+.clavier-rideau__ligne {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--rideau, 50%);
+  width: 2px;
+  background: var(--action);
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.clavier-rideau__poignee {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--action);
+  border: 2px solid var(--action);
+  border-radius: var(--rayon-controle);
+  box-shadow: var(--ombre-flottante);
+  font-family: var(--police-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.clavier-rideau__range {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  accent-color: var(--action);
+}
+
+.clavier-rideau__range:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--rayon-controle);
+}
+
+.clavier-rideau__range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--bordure);
+}
+
+.clavier-rideau__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -9px;
+  background: var(--surface);
+  border: 2px solid var(--action);
+  border-radius: var(--rayon-controle);
+  box-shadow: var(--ombre-flottante);
+}
+
+.clavier-rideau__range::-moz-range-track {
+  height: 2px;
+  background: var(--bordure);
+}
+
+.clavier-rideau__range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--surface);
+  border: 2px solid var(--action);
+  border-radius: var(--rayon-controle);
+  box-shadow: var(--ombre-flottante);
+}
+
+.clavier-rideau__legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e-2) var(--e-4);
+  margin: 0;
+  font-size: var(--t-petit);
+  color: var(--texte-2);
+}
+
+.clavier-rideau__etiquette {
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.clavier-rideau__bascule {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .clavier-rideau__ligne,
+  .clavier-rideau__poignee,
+  .clavier-rideau__range,
+  .clavier-rideau__legende {
+    display: none;
+  }
+
+  .clavier-rideau__bascule {
+    display: flex;
+    gap: var(--e-2);
+    width: 100%;
+  }
+
+  .clavier-rideau__bascule-btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: var(--e-2) var(--e-3);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-controle);
+    background: var(--surface);
+    color: var(--encre);
+    font-family: var(--police-sans);
+    font-size: var(--t-petit);
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .clavier-rideau__bascule-btn[aria-pressed="true"] {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--bouton-primaire-texte);
+  }
+
+  .clavier-rideau__bascule-btn:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clavier-rideau__apres,
+  .clavier-rideau__ligne,
+  .clavier-rideau__poignee {
+    transition: none;
+  }
+}
+
 /* Les touches dont la gravure change, cerclées dans les deux vues : on
    compare sur place, sans mémoire (critique du 2026-10-01). */
-.clavier[data-disposition] .clavier__touche--car[data-marque="changee"] {
+.clavier[data-disposition][data-couche="base"] .clavier__touche--car[data-marque="changee"] {
   border-color: var(--action);
-  box-shadow: inset 0 0 0 1px var(--action);
 }
 
 .clavier-bascule__note {

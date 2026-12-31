@@ -39,7 +39,7 @@
 .tc .clavier__glyphe[data-slot="altgr"] { bottom:var(--e-2); right:var(--e-2); font-size:var(--t-h4); }
 .tc .clavier__glyphe[data-slot="majaltgr"] { top:var(--e-2); right:var(--e-2); font-size:var(--t-corps); }
 .tc .clavier__glyphe[data-invisible][data-slot] { font-size:var(--t-petit); }
-.tc .clavier__glyphe[data-actif] { font-weight:600; color:var(--encre); text-decoration:underline; text-underline-offset:var(--e-1); }
+.tc .clavier__glyphe[data-actif] { font-weight:700; color:var(--encre); text-decoration:none; }
 .tc .clavier__glyphe[data-exercice] { color:var(--action); font-weight:600; }
 .tc .clavier__touche[data-appuyee] { background:var(--encre); color:var(--papier); }
 .tc .clavier__touche[data-appuyee] .clavier__glyphe { color:var(--papier); }
@@ -93,7 +93,7 @@
 #testeur .clavier__touche--mod,
 #testeur .clavier__touche[data-position="A03"] { background:color-mix(in srgb,var(--bordure) 42%,var(--surface)); }
 #testeur .clavier__touche--entree::after { background:color-mix(in srgb,var(--bordure) 42%,var(--surface)); }
-#testeur .clavier__touche[data-mod-actif] { background:color-mix(in srgb,var(--action) 16%,var(--surface)); border-color:color-mix(in srgb,var(--action) 48%,var(--bordure)); color:var(--encre); }
+#testeur .clavier__touche[data-mod-actif] { background:color-mix(in srgb,var(--action) 24%,var(--surface)); border-color:var(--action); box-shadow:inset 0 0 0 1px var(--action); color:var(--encre); }
 /* Le halo des touches attendues (lot 1b, 2026-11-11) : à 2 m d'un portable, les
    touches du geste se voient avant de se lire. Un filet de 4 px en bleu d'action
    (≥ 6:1 contre la touche voisine, blanche, et contre le papier du clavier ; la
@@ -123,7 +123,7 @@
 #testeur .clavier__glyphe[data-slot="altgr"] { right:var(--e-2); bottom:var(--tc-decal); font-size:var(--t-h4); }
 #testeur .clavier__glyphe[data-slot="majaltgr"] { right:var(--e-2); top:var(--tc-decal); font-size:var(--t-corps); }
 #testeur .clavier__glyphe[data-invisible][data-slot] { font-size:var(--t-petit); }
-#testeur .clavier__glyphe[data-actif] { color:var(--encre); font-weight:600; text-decoration:underline; text-underline-offset:var(--e-1); }
+#testeur .clavier__glyphe[data-actif] { color:var(--encre); font-weight:700; text-decoration:none; }
 #testeur .clavier__glyphe[data-exercice] { font-weight:600; }
 #testeur .clavier__touche[data-appuyee] .clavier__glyphe { color:var(--papier); }
 #testeur .clavier__libelle { font-family:var(--police-sans); font-size:var(--t-petit); }
@@ -138,7 +138,7 @@
 #testeur .clavier__touche:not([data-lettre]) .clavier__glyphe[data-slot="majaltgr"] { right:var(--e-1); width:17px; text-align:center; }
 #testeur .clavier__touche[data-position="A03"] .clavier__glyphe[data-slot="altgr"],
 #testeur .clavier__touche[data-position="A03"] .clavier__glyphe[data-slot="majaltgr"] { right:var(--e-2); width:auto; white-space:nowrap; font-size:11px; text-align:right; }
-#testeur .clavier__glyphe[data-actif] { color:var(--action); font-weight:600; text-decoration:none; }
+#testeur .clavier__glyphe[data-actif] { color:var(--action); font-weight:700; text-decoration:none; }
 #testeur .clavier__touche--entree { clip-path:none; border:0; background:transparent; overflow:visible; padding-left:calc(16.667% + var(--e-2)); }
 #testeur .clavier__touche--entree::before,
 #testeur .clavier__touche--entree::after { content:""; position:absolute; pointer-events:none; }
@@ -153,8 +153,8 @@
 /* C: focus on the current question, then on typing. */
 #testeur .clavier__touche[data-lettre] .clavier__glyphe[data-slot="altgr"],
 #testeur .clavier__touche[data-lettre] .clavier__glyphe[data-slot="majaltgr"] { right:2px; width:18.7px; font-size:var(--tc-glyphe-lettre); }
-#testeur .clavier__glyphe[data-morte] { border:0; text-decoration:none; }
-#testeur .clavier__glyphe[data-morte][data-actif] { color:var(--erreur); }
+#testeur .clavier__glyphe[data-morte] { border:0; border-bottom:1px dotted var(--texte-2); text-decoration:none; }
+#testeur .clavier__glyphe[data-morte][data-actif] { color:var(--erreur); border-bottom-color:var(--erreur); }
 /* WCAG 2.2 AA : une touche enfoncée a un fond sombre (`--encre`), tous ses
    glyphes — y compris une touche morte active — passent en `--papier` (> 16:1). */
 #testeur .clavier__touche[data-appuyee] .clavier__glyphe,
@@ -249,7 +249,7 @@
 .tc__barre-gauche .tc__lien--bilan:hover { border-color:var(--action); background:var(--action); color:var(--bouton-primaire-texte); opacity:0.92; }
 
 /* Miroir temps réel contre l'AZERTY traditionnel de Windows + compteur vécu. */
-.tc__miroir { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--e-2) var(--e-4); min-height:2.1rem; margin-top:var(--e-2); padding:var(--e-1) var(--e-3); border:1px solid var(--bordure); border-radius:var(--rayon-controle); background:var(--papier); font-size:var(--t-petit); line-height:1.4; }
+.tc__miroir { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--e-1) var(--e-4); min-height:1.875rem; margin-top:var(--e-1); padding:2px var(--e-3); border:1px solid var(--bordure); border-radius:var(--rayon-controle); background:var(--papier); font-size:var(--t-petit); line-height:1.35; }
 .tc__miroir-bloc { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--e-2); min-width:0; }
 .tc__miroir-label { color:var(--texte-2); font-weight:600; white-space:nowrap; }
 .tc__miroir-texte { font-family:var(--police-mono); color:var(--texte-2); word-break:break-word; }
@@ -277,6 +277,7 @@
 .tc__tactile-entete h2 { margin:0; font-size:var(--t-h3); }
 .tc__tactile-compteur { font-size:var(--t-petit); font-weight:600; color:var(--succes); white-space:nowrap; }
 .tc__tactile-onglets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--e-2); margin-bottom:var(--e-3); }
+@media (max-width:399px) { .tc__tactile-onglets { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .tc__tactile-onglet { min-height:2.75rem; border:1px solid var(--bordure); border-bottom-width:3px; border-radius:6px; background:var(--papier); color:var(--encre); font-family:var(--police-sans); font-size:var(--t-corps); font-weight:600; cursor:pointer; }
 .tc__tactile-onglet[aria-pressed="true"] { border-color:var(--action); background:color-mix(in srgb, var(--action) 14%, var(--surface)); color:var(--action); }
 .tc__tactile-onglet[data-fait]::after { content:" ✓"; color:var(--succes); }
@@ -340,15 +341,15 @@
   --tc-titre:calc(var(--t-h1) * 1.12 + var(--e-2));  /* le h1 et sa marge ; 0 quand il est masqué */
   --tc-stand:0px;                             /* barre stand (?stand=1), 0 hors stand */
   --tc-barre:calc(var(--cible-min) + 1px);
-  --tc-defis:2.5rem;                          /* ruban des 7 micro-défis + marge basse */
+  --tc-defis:2.25rem;                         /* ruban des 7 micro-défis + marge basse */
   --tc-zone-haut:var(--e-1);
-  --tc-indice-t:var(--t-h2);                  /* corps de la consigne */
+  --tc-indice-t:var(--t-h3);                  /* corps de la consigne */
   --tc-indice-bas:var(--e-2);
-  --tc-saisie-t:var(--t-h1);                  /* corps de la phrase à taper */
+  --tc-saisie-t:var(--t-h2);                  /* corps de la phrase à taper */
   --tc-saisie-v:var(--e-2);                   /* son remplissage vertical */
-  --tc-miroir:2.75rem;                        /* bande miroir Windows + marge haute */
+  --tc-miroir:2.125rem;                       /* bande miroir Windows + marge haute */
   --tc-retour-haut:var(--e-2);
-  --tc-retour-h:3.25rem;
+  --tc-retour-h:2.125rem;
   --tc-zone-bas:var(--e-2);
   --tc-clavier-pad:var(--e-4);                /* le papier autour des touches */
   --tc-touche:var(--e-8);                     /* hauteur d'une rangée */
@@ -440,7 +441,16 @@
 .tc__liens { display:flex; flex-wrap:wrap; align-items:center; gap:var(--e-2) var(--e-5); }
 .tc__guide { display:inline-flex; align-items:center; justify-content:center; min-height:var(--cible-min); padding-inline:var(--e-4); border:1px solid var(--bordure); border-radius:var(--rayon-controle); color:var(--encre); font-weight:600; text-decoration:none; }
 .tc__guide:hover { border-color:var(--action); color:var(--action); }
-#testeur .tc__explication, #testeur .tc__legende { display:none; }
+#testeur .tc__explication { display:none; }
+#testeur .tc__legende { width:100%; max-width:var(--tc-clavier-l); margin-inline:auto; align-items:center; flex-wrap:wrap; gap:var(--e-2) var(--e-4); padding-block:var(--e-2) var(--e-3); }
+.tc__comparer { display:inline-flex; align-items:center; gap:var(--e-2); min-height:2rem; padding:0 var(--e-3); border:1px solid var(--bordure); border-bottom-width:3px; border-radius:6px; background:var(--surface); color:var(--encre); font-family:var(--police-sans); font-size:var(--t-petit); font-weight:600; line-height:1.2; text-decoration:none; cursor:pointer; transition:border-color var(--duree-controle) ease, color var(--duree-controle) ease, background var(--duree-controle) ease; }
+.tc__comparer:hover { border-color:var(--action); color:var(--action); }
+.tc__comparer[aria-pressed="true"] { border-color:var(--action); background:color-mix(in srgb,var(--action) 14%,var(--surface)); color:var(--action); text-decoration:none; }
+.tc__comparer:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.clavier__trad { display:none; }
+#testeur[data-comparer="true"] .clavier__touche[data-diff-touche="true"] { border-style:dashed; border-color:var(--erreur); }
+#testeur[data-comparer="true"] .clavier__touche[data-diff-touche="true"] .clavier__trad { display:block; position:absolute; top:2px; left:50%; transform:translateX(-50%); padding:0 3px; border-radius:var(--rayon-controle); background:color-mix(in srgb,var(--erreur) 14%,var(--surface)); color:var(--erreur); font-family:var(--police-mono); font-size:11px; font-weight:700; line-height:1.2; pointer-events:none; z-index:2; }
+#testeur[data-comparer="true"] .clavier__touche[data-diff-touche="true"][data-appuyee] .clavier__trad { background:var(--papier); color:var(--encre); }
 
 @media (max-width:1100px) { .tc__usages { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
@@ -587,7 +597,8 @@
 #testeur[data-question] .tc__methode-passer:active { transform:translateY(2px); border-bottom-width:1px; margin-bottom:2px; }
 @media (prefers-reduced-motion:reduce) {
   .tc__outils .tc__lien, #testeur[data-question] .tc__choix button,
-  .tc__barre-gauche .tc__lien, #testeur[data-question] .tc__methode-passer { transition:none; }
+  .tc__barre-gauche .tc__lien, #testeur[data-question] .tc__methode-passer,
+  .tc__comparer { transition:none; }
 }
 
 /* Pendant la question, rien d'autre à l'écran que le bravo, la question et ses
