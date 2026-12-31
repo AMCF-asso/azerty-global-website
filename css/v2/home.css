@@ -692,12 +692,12 @@
 
 .heros-accueil--fable {
   margin-top: 0;
-  padding-block: var(--e-5) var(--e-5);
+  padding-block: var(--e-3) var(--e-4);
 }
 
 @media (min-width: 1024px) {
   .heros-accueil--fable {
-    padding-block: var(--e-6) var(--e-5);
+    padding-block: var(--e-4) var(--e-4);
   }
 }
 
@@ -729,13 +729,13 @@
 
 .hf-hero {
   max-width: 100%;
-  margin-bottom: var(--e-3);
+  margin-bottom: var(--e-2);
 }
 
 .hf-titre-unique {
-  margin: 0 0 var(--e-3);
+  margin: 0 0 var(--e-2);
   max-width: none;
-  font-size: clamp(1.85rem, 3.6vw, 3.25rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.75rem);
   line-height: 1.08;
 }
 
@@ -747,15 +747,17 @@
 
 .hf-hero .hf-chapo {
   max-width: 68ch;
-  margin: 0 0 var(--e-4);
+  margin: 0 0 var(--e-3);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.38;
 }
 
 .hf-hero .hf-actions {
-  margin-bottom: var(--e-3);
+  margin-bottom: var(--e-2);
 }
 
 .hf-carte-interactive {
-  padding-top: var(--e-3);
+  padding-top: var(--e-2);
   border-top: 1px solid var(--bordure);
   min-width: 0;
   max-width: 100%;
@@ -764,6 +766,19 @@
 .hf-carte-interactive .clavier-rideau {
   max-width: 100%;
   min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .hf-carte-interactive .clavier-rideau {
+    max-width: 920px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hf-carte-interactive .clavier-rideau {
+    max-width: 820px;
+  }
 }
 
 .hf-carte-interactive .clavier-bascule {
@@ -801,14 +816,23 @@
 
 @media (max-width: 640px) {
   .hf-actions {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-2);
   }
 
   .hf-actions .bouton {
     width: 100%;
+    padding-inline: var(--e-2);
+    font-size: 15px;
+    white-space: nowrap;
     justify-content: center;
     text-align: center;
+  }
+
+  .hf-preuves {
+    font-size: 13px;
+    line-height: 1.4;
   }
 }
 

@@ -810,11 +810,17 @@
 
 .clavier-rideau__range {
   width: 100%;
-  min-height: 44px;
+  min-height: 36px;
   margin: 0;
   background: transparent;
   cursor: ew-resize;
   accent-color: var(--action);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .clavier-rideau__range {
+    min-height: 44px;
+  }
 }
 
 .clavier-rideau__range:focus-visible {
