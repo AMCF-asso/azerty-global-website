@@ -157,6 +157,7 @@
     morte: null,
     morteTrad: null,
     niveau: 0,
+    comparer: false,
     modsVirtuels: { maj: false, verrmaj: false, altgr: false },
     totalFrappes: 0,
     frappesIdentiques: 0,
@@ -408,6 +409,104 @@
     $('[data-legende]').textContent = complet
       ? 'Carte complète des légendes directes. Les caractères avec ' + (mac ? 'Option' : 'AltGr') + ' se lisent à droite.'
       : 'Les lettres gardent leur place. Tapez au clavier ou cliquez les touches.';
+
+    majComparaison(niveauForce === null ? niveauEffectif() : niveauForce);
+  }
+
+  function installerToggleComparaison() {
+    var legende = $('.tc__legende');
+    if (!legende || legende.querySelector('.tc__comparer')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tc__comparer';
+    btn.dataset.action = 'comparer';
+    btn.setAttribute('aria-pressed', etat.comparer ? 'true' : 'false');
+    btn.textContent = 'Comparer Windows';
+    var mode = legende.querySelector('[data-mode]');
+    if (mode) legende.insertBefore(btn, mode);
+    else legende.appendChild(btn);
+  }
+
+  function majComparaison(rang) {
+    racine.dataset.comparer = etat.comparer ? 'true' : 'false';
+    var btn = $('.tc__comparer');
+    if (btn) btn.setAttribute('aria-pressed', etat.comparer ? 'true' : 'false');
+
+    var legende = $('[data-legende]');
+    if (legende) {
+      legende.textContent = etat.comparer
+        ? 'Pastilles rouges : ce que produit l’AZERTY traditionnel de Windows à la place d’AZERTY Global.'
+        : (complet
+          ? 'Carte complète des légendes directes. Les caractères avec ' + (mac ? 'Option' : 'AltGr') + ' se lisent à droite.'
+          : 'Les lettres gardent leur place. Tapez au clavier ou cliquez les touches.');
+    }
+
+    var conteneurLegende = $('.tc__legende');
+    var resumeSr = conteneurLegende && conteneurLegende.querySelector('[data-comparer-resume]');
+    if (etat.comparer && conteneurLegende && !resumeSr) {
+      resumeSr = document.createElement('span');
+      resumeSr.className = 'visuellement-cache';
+      resumeSr.dataset.comparerResume = '';
+      conteneurLegende.appendChild(resumeSr);
+    }
+
+    var ecarts = [];
+
+    $$('.clavier__touche[data-position]').forEach(function (touche) {
+      var pastille = touche.querySelector('.clavier__trad');
+      if (!etat.comparer || !moteur) {
+        touche.removeAttribute('data-diff-touche');
+        if (pastille) pastille.textContent = '';
+        return;
+      }
+
+      var code = moteur.codeDePosition(touche.dataset.position);
+      if (!code) {
+        touche.removeAttribute('data-diff-touche');
+        if (pastille) pastille.textContent = '';
+        return;
+      }
+
+      var carGlobal = moteur.caractere(code, rang);
+      var sortieTrad = moteur.traduireTraditionnel(code, rang);
+      var globalMorte = Boolean(carGlobal) && moteur.estMorte(carGlobal);
+      var differe = false;
+
+      if (!carGlobal && sortieTrad.vide) {
+        differe = false;
+      } else if (globalMorte) {
+        differe = !sortieTrad.morte || sortieTrad.brut !== carGlobal;
+      } else if (sortieTrad.morte) {
+        differe = true;
+      } else if (sortieTrad.vide) {
+        differe = Boolean(carGlobal);
+      } else {
+        differe = sortieTrad.affiche !== carGlobal;
+      }
+
+      if (differe) {
+        if (!pastille) {
+          pastille = document.createElement('span');
+          pastille.className = 'clavier__trad';
+          pastille.setAttribute('aria-hidden', 'true');
+          touche.appendChild(pastille);
+        }
+        touche.dataset.diffTouche = 'true';
+        var texteTrad = sortieTrad.affiche === ' ' ? 'Espace' : (sortieTrad.affiche || '∅');
+        pastille.textContent = texteTrad;
+        var texteGlobal = carGlobal === ' ' ? 'Espace' : (carGlobal || '∅');
+        ecarts.push((sortieTrad.vide ? 'rien' : texteTrad) + ' → ' + texteGlobal);
+      } else {
+        touche.removeAttribute('data-diff-touche');
+        if (pastille) pastille.textContent = '';
+      }
+    });
+
+    if (resumeSr) {
+      resumeSr.textContent = etat.comparer && ecarts.length
+        ? 'Écarts Windows vers AZERTY Global sur la couche active : ' + ecarts.join(', ') + '.'
+        : '';
+    }
   }
 
   function niveauActif(rang) {
@@ -461,6 +560,8 @@
     $('[data-mode]').textContent = modificateurs[rang].length
       ? modificateurs[rang].join(' + ') + ' actif' + (modificateurs[rang].length > 1 ? 's' : '')
       : 'Sans modificateur';
+
+    majComparaison(rang);
 
     if (indiceTouche) consigne();
   }
@@ -582,6 +683,7 @@
     var capsAEteindre = Boolean(geste.direct) && (niveauEffectif() & 2) !== 0
       && touche.rang < 2 && minusculeAttendue();
     var immediat = forcer || capsAEteindre
+      || caractere === ' '
       || defiCourant().caracteres.indexOf(caractere) !== -1
       || etat.saisi.length === 0;
 
@@ -882,6 +984,7 @@
     eteindre();
     relacherAppuyees();
     niveauForce = null;
+    etat.modsVirtuels = { maj: false, verrmaj: false, altgr: false };
 
     etat.vue = nom;
     racine.dataset.vue = nom;
@@ -1086,6 +1189,13 @@
     if (action === 'refaire' || action === 'visiteur-suivant') recommencer();
     if (action === 'partager' || action === 'partager-mobile') await partager(actionEl);
     if (action === 'stand-complet') Testeur.profilComplet(!complet);
+    if (action === 'comparer') {
+      etat.comparer = !etat.comparer;
+      majComparaison(niveauForce === null ? niveauEffectif() : niveauForce);
+      annoncer(etat.comparer
+        ? 'Comparaison avec l’AZERTY traditionnel de Windows activée.'
+        : 'Comparaison avec l’AZERTY traditionnel de Windows désactivée.');
+    }
   });
 
   async function partager(bouton) {
@@ -1274,6 +1384,9 @@
   if (cadreClavier) {
     ['tabindex', 'role', 'aria-label'].forEach(function (nom) { cadreClavier.removeAttribute(nom); });
   }
+  /* Les touches du clavier virtuel restent présentatives (role="img" parent) :
+     elles ne doivent pas exposer de role="button" imbriqué qui entre en conflit
+     avec les bascules Maj / AltGr / Verr. Maj. de la vue libre (WCAG 4.1.2). */
 
   document.addEventListener('keyup', function (evenement) {
     if (evenement.code === 'AltRight') altRightActif = false;
@@ -1334,6 +1447,7 @@
     positionParCode = moteur.positionParCode;
     Testeur.moteur = moteur;
 
+    installerToggleComparaison();
     poserLegendes();
     niveauActif(0);
 

@@ -1156,7 +1156,9 @@
     var niveau = clavier.getAttribute("data-interaction") || "bulles";
     if (niveau === "image" || clavier.closest(".feuille-impression")) return;
 
-    var touches = Array.prototype.slice.call(clavier.querySelectorAll(".clavier__touche--car"));
+    var touches = Array.prototype.slice.call(clavier.querySelectorAll(".clavier__touche--car")).filter(function (t) {
+      return !t.closest("[inert]") && !t.closest(".clavier-rideau__avant");
+    });
     if (!touches.length) return;
 
     clavier.setAttribute("data-interactif", "");
@@ -1173,7 +1175,8 @@
 
     function toucheDe(cible) {
       var t = cible && cible.closest ? cible.closest(".clavier__touche--car") : null;
-      return t && clavier.contains(t) ? t : null;
+      if (!t || !clavier.contains(t) || t.closest("[inert]") || t.closest(".clavier-rideau__avant")) return null;
+      return t;
     }
 
     clavier.addEventListener("pointermove", function (evenement) {
@@ -2300,10 +2303,140 @@
     });
   });
 
+  /* ——— Rideau 50/50 : comparer AZERTY traditionnel (gauche) et AZERTY Global (droite) ——— */
+  function monterRideau(conteneur) {
+    var pile = conteneur.querySelector(".clavier-rideau__pile");
+    var apres = conteneur.querySelector(".clavier-rideau__apres");
+    var avant = conteneur.querySelector(".clavier-rideau__avant");
+    var range = conteneur.querySelector(".clavier-rideau__range");
+    var statut = conteneur.querySelector("[data-rideau-statut]");
+    var poignee = conteneur.querySelector(".clavier-rideau__poignee");
+    var boutons = Array.prototype.slice.call(conteneur.querySelectorAll("[data-rideau-cible]"));
+    var mobileMq = window.matchMedia ? window.matchMedia("(max-width: 639px)") : null;
+    var pctCourant = 50;
+    if (!pile || !range) return;
+
+    function texteValeur(pct) {
+      return EN
+        ? pct + "% Windows, " + (100 - pct) + "% AZERTY Global"
+        : pct + " % Windows, " + (100 - pct) + " % AZERTY Global";
+    }
+
+    function majBoutons(mode) {
+      boutons.forEach(function (btn) {
+        var actif = btn.getAttribute("data-rideau-cible") === mode;
+        btn.setAttribute("aria-pressed", actif ? "true" : "false");
+      });
+    }
+
+    function appliquer(valeur) {
+      var pct = Math.max(0, Math.min(100, Math.round(Number(valeur))));
+      if (isNaN(pct)) pct = 50;
+      pctCourant = pct;
+      conteneur.style.setProperty("--rideau", pct + "%");
+      range.value = String(pct);
+      var libelle = texteValeur(pct);
+      range.setAttribute("aria-valuetext", libelle);
+      if (statut) statut.textContent = libelle;
+      if (boutons.length) majBoutons(pct >= 50 ? "traditionnel" : "global");
+    }
+
+    function appliquerModeMobile(mode) {
+      if (mode === "traditionnel") {
+        if (avant) { avant.removeAttribute("aria-hidden"); avant.removeAttribute("inert"); }
+        if (apres) { apres.setAttribute("aria-hidden", "true"); apres.setAttribute("inert", ""); }
+        appliquer(100);
+      } else {
+        if (avant) { avant.setAttribute("aria-hidden", "true"); avant.setAttribute("inert", ""); }
+        if (apres) { apres.removeAttribute("aria-hidden"); apres.removeAttribute("inert"); }
+        appliquer(0);
+      }
+      majBoutons(mode);
+    }
+
+    function syncViewport() {
+      if (mobileMq && mobileMq.matches) {
+        appliquerModeMobile("global");
+      } else {
+        if (avant) { avant.setAttribute("aria-hidden", "true"); avant.setAttribute("inert", ""); }
+        if (apres) { apres.removeAttribute("aria-hidden"); apres.removeAttribute("inert"); }
+        appliquer(50);
+      }
+    }
+
+    syncViewport();
+    if (mobileMq && mobileMq.addEventListener) {
+      mobileMq.addEventListener("change", syncViewport);
+    }
+
+    boutons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        fermer();
+        appliquerModeMobile(btn.getAttribute("data-rideau-cible"));
+      });
+    });
+
+    if (apres) {
+      apres.addEventListener("focusin", function (evenement) {
+        if (mobileMq && mobileMq.matches) return;
+        var touche = evenement.target.closest ? evenement.target.closest(".clavier__touche") : null;
+        if (!touche) return;
+        var rectPile = pile.getBoundingClientRect();
+        if (!rectPile.width) return;
+        var rectTouche = touche.getBoundingClientRect();
+        var debutPct = ((rectTouche.left - rectPile.left) / rectPile.width) * 100;
+        if (debutPct < pctCourant) {
+          appliquer(Math.floor(debutPct));
+        }
+      });
+    }
+
+    range.addEventListener("input", function () {
+      fermer();
+      appliquer(range.value);
+    });
+    range.addEventListener("change", function () {
+      appliquer(range.value);
+    });
+
+    var glisse = false;
+    function depuisPointeur(evenement) {
+      var rect = pile.getBoundingClientRect();
+      if (!rect.width) return;
+      var pct = ((evenement.clientX - rect.left) / rect.width) * 100;
+      appliquer(pct);
+    }
+
+    var cibleDepart = poignee || pile;
+    cibleDepart.addEventListener("pointerdown", function (evenement) {
+      glisse = true;
+      fermer();
+      evenement.preventDefault();
+      if (cibleDepart.setPointerCapture) {
+        try { cibleDepart.setPointerCapture(evenement.pointerId); } catch (e) { /* noop */ }
+      }
+      depuisPointeur(evenement);
+    });
+
+    conteneur.addEventListener("pointermove", function (evenement) {
+      if (!glisse) return;
+      fermer();
+      depuisPointeur(evenement);
+    });
+
+    function arreter() {
+      glisse = false;
+    }
+
+    conteneur.addEventListener("pointerup", arreter);
+    conteneur.addEventListener("pointercancel", arreter);
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll(".clavier-plein"), monterPleinEcran);
   Array.prototype.forEach.call(document.querySelectorAll("[data-parcours]"), monterParcours);
   Array.prototype.forEach.call(document.querySelectorAll("[data-clavier-onglets]"), monterOngletsEnPage);
   Array.prototype.forEach.call(document.querySelectorAll(".clavier"), rendreInteractif);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rideau-conteneur]"), monterRideau);
   /* Chargé à la demande (pages caractère, js/v2/essai-a-la-demande.js), ce
      script passe après le premier réglage de shell.js : un cadre qui défilait
      alors, clavier inerte, est devenu une région focalisable. Le clavier

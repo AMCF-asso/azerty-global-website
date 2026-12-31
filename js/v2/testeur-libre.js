@@ -370,7 +370,8 @@
       }
       morte = null;
       montage.dataset.pret = 'true';
-      zone.focus({ preventScroll: true });
+      var surTactile = Boolean(document.querySelector('#testeur[data-tactile="true"]')) || window.innerWidth < 768;
+      if (!surTactile) zone.focus({ preventScroll: true });
     },
     sortir: function () {
       montage.removeAttribute('data-pret');

@@ -185,14 +185,14 @@
 {%- set zone = etape or reglage -%}
 {%- set coucheVue = (etape.couche or 'base') if etape else ((reglage.couche if reglage else null) or couche | default('synthese')) -%}
 {%- set interaction = (options.interaction if options and options.interaction else null) or (reglage.interaction if reglage else null) or 'bulles' -%}
-{%- if options and options.avantApres %}
+{%- if options and options.avantApres and not (options and options.rideau) %}
 <div class="selecteur-os clavier-bascule" role="tablist" aria-label="{% if en %}Layout engraved{% else %}Disposition gravée{% endif %}" data-clavier-disposition="{{ id }}">
   <button type="button" class="selecteur-os__onglet" role="tab" aria-controls="{{ id }}" aria-selected="true" tabindex="0" data-disposition-cible="global">AZERTY Global</button>
   <button type="button" class="selecteur-os__onglet" role="tab" aria-controls="{{ id }}" aria-selected="false" tabindex="-1" data-disposition-cible="traditionnel">{% if en %}Traditional AZERTY{% else %}AZERTY traditionnel{% endif %}</button>
 </div>
-<p class="clavier-bascule__note">{% if en %}Circled in blue: the keys that differ between the two layouts.{% else %}Cerclées de bleu&nbsp;: les touches qui changent d’une disposition à l’autre.{% endif %}</p>
+<p class="clavier-bascule__note">{% if en %}On the Base layer, blue-bordered keys differ between the two layouts.{% else %}Sur la couche Base, les touches bordées de bleu changent d’une disposition à l’autre.{% endif %}</p>
 {%- endif %}
-{%- if interaction == 'onglets' or interaction == 'essai' %}
+{%- if (interaction == 'onglets' or interaction == 'essai') and not (options and options.rideau) %}
 <div class="selecteur-os clavier-onglets" role="tablist" aria-label="{% if en %}Layer shown{% else %}Couche affichée{% endif %}" data-clavier-onglets="{{ id }}">
   {%- for c in donnees.couches %}
   <button type="button" class="selecteur-os__onglet" role="tab" data-couche-cible="{{ c.id }}" aria-controls="{{ id }}"
@@ -200,6 +200,44 @@
   {%- endfor %}
 </div>
 {%- endif %}
+{%- if options and options.rideau %}
+<div class="clavier-rideau" data-rideau-conteneur>
+<div class="clavier-rideau__bascule" role="group" aria-label="{% if en %}Layout shown{% else %}Disposition affichée{% endif %}">
+  <button type="button" class="clavier-rideau__bascule-btn" data-rideau-cible="traditionnel" aria-pressed="false">{% if en %}Traditional Windows{% else %}Windows traditionnel{% endif %}</button>
+  <button type="button" class="clavier-rideau__bascule-btn" data-rideau-cible="global" aria-pressed="true">AZERTY Global</button>
+</div>
+<p class="clavier-rideau__legende">
+  <span class="clavier-rideau__etiquette">{% if en %}← Traditional AZERTY (Windows){% else %}← AZERTY traditionnel (Windows){% endif %}</span>
+  <span class="visuellement-cache" data-rideau-statut>{% if en %}50% Windows, 50% AZERTY Global{% else %}50 % Windows, 50 % AZERTY Global{% endif %}</span>
+  <span class="clavier-rideau__etiquette">{% if en %}AZERTY Global →{% else %}AZERTY Global →{% endif %}</span>
+</p>
+<div class="clavier-defilement" tabindex="0" role="region" aria-label="{% if en %}Keyboard, horizontal scrolling{% else %}Clavier, défilement horizontal{% endif %}">
+<div class="clavier" id="{{ id }}" data-couche="{{ coucheVue }}" data-interaction="{{ interaction }}"
+     {%- if reglage and not etape %} data-couche-reglage="{{ coucheVue }}"{% endif %}
+     {%- if etape and etape.distinguerTouchesMortes %} data-mortes="distinguees"{% endif %}
+     {%- if options and options.survolTouche %} data-survol="touche" data-bulle-lignes="3"{% endif %}
+     {%- if options and options.survolTout %} data-survol-tout{% endif %}
+     role="img"
+     aria-label="{% if libelle %}{{ libelle }}{% elif en %}AZERTY Global keyboard, full ISO block. The details are in the legend, the explanations and the memo that come with this image.{% else %}{{ libelle | default('Clavier AZERTY Global, bloc ISO complet. Le détail se lit dans la légende, les explications et le mémo qui accompagnent cette image.') }}{% endif %}">
+  <div class="clavier-rideau__pile">
+    <div class="clavier__cadre clavier-rideau__avant" data-disposition="traditionnel" aria-hidden="true" inert>
+      {%- for t in donnees.touches %}{{ touche(t, zone, { avantApres: true }) }}{% endfor -%}
+    </div>
+    <div class="clavier__cadre clavier-rideau__apres" data-disposition="global">
+      {%- for t in donnees.touches %}{{ touche(t, zone, options) }}{% endfor -%}
+    </div>
+    <div class="clavier-rideau__ligne" aria-hidden="true">
+      <span class="clavier-rideau__poignee" aria-hidden="true">↔</span>
+    </div>
+  </div>
+</div>
+</div>
+<input type="range" class="clavier-rideau__range" min="0" max="100" value="50"
+       aria-label="{% if en %}Compare traditional Windows AZERTY and AZERTY Global{% else %}Comparer AZERTY traditionnel de Windows et AZERTY Global{% endif %}"
+       aria-valuetext="{% if en %}50% Windows, 50% AZERTY Global{% else %}50 % Windows, 50 % AZERTY Global{% endif %}">
+</div>
+<p class="clavier-defilement__indice" aria-hidden="true">{% if en %}Swipe to see the whole keyboard →{% else %}Faites glisser pour voir tout le clavier →{% endif %}</p>
+{%- else %}
 <div class="clavier-defilement" tabindex="0" role="region" aria-label="{% if en %}Keyboard, horizontal scrolling{% else %}Clavier, défilement horizontal{% endif %}">
 <div class="clavier" id="{{ id }}" data-couche="{{ coucheVue }}" data-interaction="{{ interaction }}"
      {%- if reglage and not etape %} data-couche-reglage="{{ coucheVue }}"{% endif %}
@@ -225,6 +263,7 @@
 <p class="clavier-defilement__indice" aria-hidden="true">{% if en %}Swipe to see the whole keyboard →{% else %}Faites glisser pour voir tout le clavier →{% endif %}</p>
 {%- if (options and options.recherche) or (reglage and reglage.recherche) %}
 {{ recherche(id, en) }}
+{%- endif %}
 {%- endif %}
 {%- if interaction == 'essai' %}
 <div class="clavier-essai" data-clavier-essai="{{ id }}">
