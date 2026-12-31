@@ -103,7 +103,7 @@ test('arrivée : Défi 1 prêt sans sondage bloquant, ruban des 7 défis et halo
   await expect(page.locator('[data-etape-numero]')).toHaveText('Défi 1 sur 7');
   await expect(page.locator('[data-defi]')).toHaveCount(7);
   await expect(page.locator('[data-defi="majuscules"]')).toHaveAttribute('aria-current', 'step');
-  await expect(zoneFrappe(page)).toHaveAttribute('aria-label', 'À écrire : É È À Ç — État et Ça. Saisi : rien');
+  await expect(zoneFrappe(page)).toHaveAttribute('aria-label', 'À écrire : É @ « ». Saisi : rien');
 
   /* Touche attendue (é) et modificateur attendu (Verr. Maj.) allumés dès l'ouverture. */
   await expect(page.locator('[data-attendue]')).toHaveCount(1);
@@ -117,14 +117,15 @@ test('clavier virtuel cliquable + miroir Windows temps réel + compteur vécu de
   await page.setViewportSize({ width: 1440, height: 900 });
   await ouvrir(page);
 
-  /* Clic Verr. Maj. puis é -> É, Espace -> ' ', puis è -> È (tout au clic). */
+  /* Clic Verr. Maj. puis é -> É, Espace -> ' ', puis @ en direct (E00, tout au clic). */
   await page.locator('[data-mod="verrmaj"]').click();
   await page.locator('[data-position="E02"]').click();
   await page.locator('[data-position="A03"]').click();
-  await page.locator('[data-position="E07"]').click();
+  await page.locator('[data-mod="verrmaj"]').click();
+  await page.locator('[data-position="E00"]').click();
 
-  await expect(zoneFrappe(page)).toHaveAttribute('aria-label', 'À écrire : É È À Ç — État et Ça. Saisi : É È');
-  await expect(page.locator('[data-miroir]')).toHaveText('2 7');
+  await expect(zoneFrappe(page)).toHaveAttribute('aria-label', 'À écrire : É @ « ». Saisi : É @');
+  await expect(page.locator('[data-miroir]')).toHaveText('2 ²');
   await expect(page.locator('[data-miroir] [data-diff="ecart"]')).toHaveCount(2);
   await expect(page.locator('[data-habitudes]')).toBeVisible();
   await expect(page.locator('[data-habitudes]')).toContainText('1/3 touches identiques');

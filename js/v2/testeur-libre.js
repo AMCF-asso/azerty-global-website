@@ -118,7 +118,8 @@
     var boutonComparer = creer('button', 'tl__bascule tl__bascule--comparer', 'Comparer Windows');
     boutonComparer.type = 'button';
     boutonComparer.dataset.action = 'comparer';
-    boutonComparer.setAttribute('aria-pressed', racine.dataset.comparer === 'true' ? 'true' : 'false');
+    var racineTesteur = document.getElementById('testeur');
+    boutonComparer.setAttribute('aria-pressed', racineTesteur && racineTesteur.dataset.comparer === 'true' ? 'true' : 'false');
     liste.appendChild(boutonComparer);
     niveaux.appendChild(liste);
 
