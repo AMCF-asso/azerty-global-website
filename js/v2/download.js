@@ -41,17 +41,26 @@
     });
   });
 
-  /* Anciennes ancres conservées (plan §13) : #os-macos, #os-linux, #smartscreen-details… */
+  /* Anciennes ancres conservées (plan §13) : #os-macos, #os-linux, #smartscreen-details…
+     Le choix explicite par ancre gagne toujours sur la détection automatique d'OS. */
+  var ancreExplicite = false;
   function appliquerFragment() {
     var fragment = window.location.hash.replace("#", "");
-    if (!fragment) return;
+    if (!fragment) return false;
     var correspondance = fragment.match(/^os-(windows|macos|linux)$/);
-    if (correspondance) activerOnglet(correspondance[1], false);
+    if (correspondance) {
+      activerOnglet(correspondance[1], false);
+      ancreExplicite = true;
+      return true;
+    }
     if (fragment === "smartscreen-details" || fragment === "exe-classique") {
       activerOnglet("windows", false);
       var details = document.getElementById(fragment);
       if (details) details.open = true;
+      ancreExplicite = true;
+      return true;
     }
+    return false;
   }
   window.addEventListener("hashchange", appliquerFragment);
   appliquerFragment();
@@ -82,24 +91,24 @@
   if (ligneReco) {
     if (estMobile) {
       ligneReco.textContent = EN
-        ? "AZERTY Global installs from a computer — send yourself the link below."
-        : "AZERTY Global s’installe depuis un ordinateur — envoyez-vous le lien ou essayez 4 gestes au doigt.";
+        ? "AZERTY Global installs from a computer — send yourself the link above."
+        : "AZERTY Global s’installe depuis un ordinateur — envoyez-vous le lien ci-dessus.";
     } else if (systeme === "windows") {
       ligneReco.textContent = EN
-        ? "Windows detected. The Microsoft Store app is recommended."
-        : "Windows détecté — l’application Microsoft Store est recommandée.";
+        ? "Windows detected — Microsoft Store app recommended."
+        : "Windows détecté — application Microsoft Store recommandée.";
     } else if (systeme === "macos") {
       ligneReco.textContent = EN
-        ? "macOS detected. Installation uses a .keylayout file, explained below."
-        : "macOS détecté — l’installation passe par un fichier .keylayout, expliquée plus bas.";
+        ? "macOS detected — .keylayout file ready below."
+        : "macOS détecté — fichier .keylayout prêt ci-dessous.";
     } else if (systeme === "linux") {
       ligneReco.textContent = EN
-        ? "Linux detected. An installation script is provided, explained below."
-        : "Linux détecté — un script d’installation est fourni, expliqué plus bas.";
+        ? "Linux detected — XKB install script ready below."
+        : "Linux détecté — script d’installation XKB prêt ci-dessous.";
     }
   }
 
-  if (!estMobile && (systeme === "macos" || systeme === "linux")) {
+  if (!ancreExplicite && !estMobile && (systeme === "macos" || systeme === "linux")) {
     activerOnglet(systeme, false);
     if (ctaPrincipal) {
       if (EN) {

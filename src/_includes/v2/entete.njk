@@ -84,10 +84,10 @@
     {#- Au tactile, le CTA FR vise le relais mobile de /download (« Copier le
         lien ») : AZERTY Global s'installe depuis un ordinateur. /en/download
         n'a pas de relais. #}
-    {%- set relaisTactile = pageLocale != "en" and not surTelechargement %}
+    {%- set relaisTactile = not surTelechargement %}
     <a href="{{ cibleTelechargement }}" class="bouton {% if surTelechargement %}bouton--secondaire{% else %}bouton--primaire{% endif %} entete__cta{% if relaisTactile %} entete__cta--bureau{% endif %}"{% if surTelechargement %} aria-current="page"{% endif %}>{% if pageLocale == "en" %}Download{% else %}Télécharger{% endif %}</a>
     {%- if relaisTactile %}
-    <a href="/download#installation" class="bouton bouton--primaire entete__cta entete__cta--tactile">Télécharger</a>
+    <a href="{{ cibleTelechargement }}#installation" class="bouton bouton--primaire entete__cta entete__cta--tactile">{% if pageLocale == "en" %}Download{% else %}Télécharger{% endif %}</a>
     {%- endif %}
 
     <div class="entete__outils">
