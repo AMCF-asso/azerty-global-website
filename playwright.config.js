@@ -3,7 +3,7 @@ const { defineConfig, devices } = require('@playwright/test');
 const port = Number(process.env.TEST_SERVER_PORT || 4173);
 const host = process.env.TEST_SERVER_HOST || process.env.HOST || '127.0.0.1';
 const baseURL = `http://${host}:${port}`;
-const siteRoot = process.env.TEST_SITE_ROOT || '.';
+const siteRoot = process.env.TEST_SITE_ROOT || 'dist';
 const desktopBrowser = process.env.TEST_BROWSER || '';
 // No default channel: Edge/Chrome in headless leave ghost windows in Windows
 // Alt+Tab; Playwright's bundled chromium runs as chrome-headless-shell and
@@ -66,7 +66,7 @@ module.exports = defineConfig({
   webServer: {
     command: `node scripts/serve-static.js ${siteRoot} ${port}`,
     url: `${baseURL}/index.html`,
-    reuseExistingServer: true,
+    reuseExistingServer: !isCI,
     timeout: 30000
   },
   projects: [

@@ -52,8 +52,13 @@ jobs:
           AVANT: ${{ github.event.before }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/avant" "$AVANT"
-          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/avant/node_modules"
-          cd "$RUNNER_TEMP/avant"
+          if git diff --quiet "$AVANT" HEAD -- package-lock.json; then
+            ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/avant/node_modules"
+            cd "$RUNNER_TEMP/avant"
+          else
+            cd "$RUNNER_TEMP/avant"
+            npm ci
+          fi
           npm run build
           cp dist/sitemap.xml "$RUNNER_TEMP/avant.xml"
 
