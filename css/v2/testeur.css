@@ -361,12 +361,13 @@
     + var(--tc-indice-t) * 1.25 + var(--tc-indice-bas)
     + var(--tc-saisie-t) * 1.2 + 2 * var(--tc-saisie-v) + 2px
     + var(--tc-miroir)
-    + var(--tc-retour-haut) + var(--tc-retour-h) + var(--tc-zone-bas));
+    + var(--tc-retour-haut) + var(--tc-retour-h) + var(--tc-zone-bas) + 4px);
   /* Tout ce qui précède le bas du clavier, pour la hauteur des touches des
      fenêtres basses : site, haut de page, papier et filets du clavier, écarts,
-     et 8 px de marge sous lui. */
+     légende + bouton Comparer Windows, et 8 px de marge sous lui. */
+  --tc-legende:3.5rem;
   --tc-pris:calc(var(--tc-entete-site) + var(--tc-marge-haut) + var(--tc-haut)
-    + 2 * (var(--tc-clavier-pad) + 1px) + 4 * var(--tc-ecart) + var(--e-2));
+    + 2 * (var(--tc-clavier-pad) + 1px) + 4 * var(--tc-ecart) + var(--tc-legende) + var(--e-2));
 }
 #testeur[data-stand="true"] { --tc-stand:3.125rem; }
 .tc__haut { display:flex; flex-direction:column; min-height:var(--tc-haut); }

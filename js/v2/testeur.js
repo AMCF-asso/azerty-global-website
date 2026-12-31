@@ -1384,18 +1384,9 @@
   if (cadreClavier) {
     ['tabindex', 'role', 'aria-label'].forEach(function (nom) { cadreClavier.removeAttribute(nom); });
   }
-  $$('.tc__instrument .clavier__touche').forEach(function (touche) {
-    touche.setAttribute('role', 'button');
-    if (!touche.hasAttribute('tabindex')) touche.setAttribute('tabindex', '-1');
-    if (touche.dataset.aria) {
-      touche.setAttribute('aria-label', touche.dataset.aria);
-    } else if (touche.dataset.mod) {
-      var libelleMod = touche.querySelector('.clavier__libelle');
-      if (libelleMod && libelleMod.textContent.trim()) {
-        touche.setAttribute('aria-label', libelleMod.textContent.trim());
-      }
-    }
-  });
+  /* Les touches du clavier virtuel restent présentatives (role="img" parent) :
+     elles ne doivent pas exposer de role="button" imbriqué qui entre en conflit
+     avec les bascules Maj / AltGr / Verr. Maj. de la vue libre (WCAG 4.1.2). */
 
   document.addEventListener('keyup', function (evenement) {
     if (evenement.code === 'AltRight') altRightActif = false;
