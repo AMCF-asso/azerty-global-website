@@ -289,16 +289,33 @@
   }
 }
 
-.download-notices .notice {
+/* ——— 1b. Notices Windows (scope .page-download) ——— */
+
+.page-download .download-notices .notice {
+  margin-top: 0;
   margin-bottom: 0;
 }
 
-.download-notices summary {
+.page-download .download-notices summary {
+  min-height: var(--cible-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: var(--t-petit);
-  padding-block: var(--e-3);
+  padding-block: var(--e-2);
 }
 
-/* ——— 2. Cinq changements (5 cartes plates pleine largeur, scannables en 2 s) ——— */
+.page-download .download-notices code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .page-download .download-notices {
+    gap: 0.25rem;
+  }
+}
+
+/* ——— 2. Cinq changements (5 col desktop, 3+2 tablette, lignes horizontales mobile) ——— */
 
 .dl-changements-intro {
   max-width: 72ch;
@@ -310,18 +327,26 @@
   padding: 0;
   margin: 0;
   display: grid;
-  gap: var(--e-3);
+  gap: var(--e-2);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (max-width: 1079px) {
   .dl-changements-grille {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--e-3);
+  }
+  .dl-changements-grille li:nth-child(-n+3) {
+    grid-column: span 2;
+  }
+  .dl-changements-grille li:nth-child(n+4) {
+    grid-column: span 3;
   }
 }
 
 @media (min-width: 1080px) {
   .dl-changements-grille {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--e-3);
   }
 }
 
@@ -382,23 +407,60 @@
   border-top: 1px solid var(--bordure);
 }
 
-/* ——— 3. Familles de caractères (grille compacte, 11 liens SEO conservés) ——— */
+/* Mobile : 5 lignes horizontales compactes (gain ~300–400 px) */
+@media (max-width: 639px) {
+  .dl-changements-grille li {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.15rem var(--e-3);
+    padding: var(--e-3);
+    align-items: baseline;
+  }
+  .dl-changements-symbole {
+    grid-row: 1 / span 3;
+    font-size: 1.35rem;
+    margin: 0;
+    align-self: center;
+  }
+  .dl-changements-grille h3,
+  .dl-changements-avant {
+    margin: 0;
+  }
+  .dl-changements-apres {
+    margin: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* ——— 3. Familles de caractères (4 col dès 1080, 2 col dès 640, hybride mobile) ——— */
 
 .familles {
   list-style: none;
   padding: 0;
   margin: var(--e-3) 0 var(--e-3);
   display: grid;
-  gap: var(--e-3) var(--e-5);
+  gap: var(--e-3) var(--e-4);
 }
 
-@media (min-width: 768px) {
+@media (max-width: 639px) {
   .familles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-2) var(--e-3);
+  }
+  .familles li:nth-child(-n+4) {
+    grid-column: 1 / -1;
   }
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 640px) {
+  .familles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-3) var(--e-4);
+  }
+}
+
+@media (min-width: 1080px) {
   .familles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--e-4) var(--e-5);
@@ -408,6 +470,12 @@
 .familles li {
   border-top: 1px solid var(--bordure);
   padding-top: var(--e-3);
+}
+
+@media (max-width: 639px) {
+  .familles li {
+    padding-top: var(--e-2);
+  }
 }
 
 .familles strong {
@@ -433,10 +501,18 @@
 .familles__exemples a {
   display: inline-flex;
   justify-content: center;
+  align-items: center;
   min-width: var(--e-5);
   color: var(--action);
   text-decoration: none;
   border-bottom: 1px solid transparent;
+}
+
+@media (pointer: coarse) {
+  .familles__exemples a {
+    min-height: var(--cible-min);
+    min-width: 36px;
+  }
 }
 
 .familles__exemples a:hover,
@@ -444,12 +520,37 @@
   border-bottom-color: var(--action);
 }
 
-/* ——— 4. Preuves & AMCF ——— */
+/* ——— 4. Preuves & AMCF (scope .page-download) ——— */
 
 .dl-preuve-chiffre {
   font-size: var(--t-corps);
   color: var(--texte-1);
   margin: 0 0 var(--e-3);
+}
+
+@media (min-width: 640px) and (max-width: 1079px) {
+  .page-download .temoignages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-3);
+  }
+  .page-download .temoignage {
+    padding: var(--e-4);
+  }
+}
+
+@media (max-width: 639px) {
+  .page-download .temoignages {
+    gap: var(--e-3);
+  }
+  .page-download .temoignage {
+    padding: var(--e-3) var(--e-4);
+  }
+  .page-download .temoignage p {
+    font-size: var(--t-corps);
+    line-height: 1.45;
+    margin-bottom: var(--e-2);
+  }
 }
 
 .dl-amcf {
@@ -464,10 +565,79 @@
   max-width: none;
 }
 
+/* ——— 5. Encart autocollants & claviers (scope .page-download) ——— */
+
+@media (max-width: 639px) {
+  .page-download .encart-demandes {
+    padding: var(--e-4);
+    gap: var(--e-3);
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+  }
+  .page-download .encart-demandes .ac-touche {
+    --cote: 48px;
+  }
+  .page-download .encart-demandes > div {
+    display: contents;
+  }
+  .page-download .encart-demandes__titre {
+    font-size: var(--t-corps);
+    margin: 0;
+  }
+  .page-download .encart-demandes__texte {
+    grid-column: 1 / -1;
+    font-size: var(--t-petit);
+    margin: 0;
+  }
+  .page-download .encart-demandes .bouton {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ——— 6. Et maintenant ? (4 col desktop, 2x2 tablette & mobile >= 360px) ——— */
+
+@media (min-width: 360px) and (max-width: 1079px) {
+  .page-download .etapes-suivantes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-2);
+  }
+  .page-download .etape-suivante {
+    padding: var(--e-3);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1079px) {
+  .page-download .etapes-suivantes {
+    gap: var(--e-3);
+  }
+  .page-download .etape-suivante {
+    padding: var(--e-4);
+  }
+}
+
 /* ——— Espacement global allégé sur /download ——— */
 
 .page-download .section {
   padding-block: var(--e-5);
+}
+
+@media (max-width: 639px) {
+  .page-download .section,
+  .page-download .hero-download {
+    padding-block: var(--e-4);
+  }
+  .page-download .relais-mobile,
+  .page-download .canal--compact {
+    padding: var(--e-3) var(--e-4);
+  }
+  .page-download .canal {
+    padding: var(--e-4);
+  }
+  .page-download .canaux,
+  .page-download .canaux__pile {
+    gap: var(--e-3);
+  }
 }
 
 .page-download .selecteur-os {
