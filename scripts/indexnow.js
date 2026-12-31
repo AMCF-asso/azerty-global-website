@@ -34,6 +34,7 @@ function options(argv) {
     else throw new Error(`option inconnue : ${a}`);
   }
   if (!o.avant || !o.apres) throw new Error('--avant et --apres sont requis');
+  if (!Number.isFinite(o.attente) || o.attente < 0) throw new Error('--attente doit être un nombre >= 0');
   return o;
 }
 
@@ -43,19 +44,27 @@ function avertir(message) {
 }
 
 async function lire(url) {
-  const reponse = await fetch(url, { headers: { 'Cache-Control': 'no-cache' } });
+  const reponse = await fetch(url, {
+    headers: { 'Cache-Control': 'no-cache' },
+    signal: AbortSignal.timeout(15000)
+  });
   if (!reponse.ok) throw new Error(`${url} : HTTP ${reponse.status}`);
   return reponse.text();
 }
 
-/* Vrai quand le site en ligne sert la clé et porte tous les changements. */
-async function deploye(site, cle, liste) {
+/* Raison de non-déploiement, ou null quand le site sert la clé et tous les changements. */
+async function ecartDeploiement(site, cle, liste) {
   try {
-    if ((await lire(`${site}/${cle}.txt`)).trim() !== cle) return false;
+    const cleEnLigne = (await lire(`${site}/${cle}.txt`)).trim();
+    if (cleEnLigne !== cle) return `clé en ligne différente (${site}/${cle}.txt)`;
     const enLigne = ix.lireSitemap(await lire(`${site}/sitemap.xml?indexnow=${Date.now()}`));
-    return liste.every((c) => ix.estEnLigne(c, enLigne));
-  } catch {
-    return false;
+    const manquants = liste.filter((c) => !ix.estEnLigne(c, enLigne));
+    if (manquants.length > 0) {
+      return `${manquants.length} page(s) pas encore à jour (ex. ${manquants[0].loc})`;
+    }
+    return null;
+  } catch (e) {
+    return e && e.message ? e.message : String(e);
   }
 }
 
@@ -74,12 +83,14 @@ async function main() {
   console.log(`IndexNow : ${liste.length} page(s) changée(s).`);
 
   const limite = Date.now() + o.attente * 1000;
-  while (!(await deploye(o.site, cle, liste))) {
+  let raison = await ecartDeploiement(o.site, cle, liste);
+  while (raison !== null) {
     if (Date.now() >= limite) {
-      avertir(`déploiement non vu sur ${o.site} après ${o.attente} s : ${liste.length} page(s) non envoyée(s).`);
+      avertir(`déploiement non vu sur ${o.site} après ${o.attente} s (${raison}) : ${liste.length} page(s) non envoyée(s).`);
       return 0;
     }
     await new Promise((r) => setTimeout(r, PAUSE_MS));
+    raison = await ecartDeploiement(o.site, cle, liste);
   }
   console.log(`IndexNow : ${o.site} porte les changements et sert la clé.`);
 
@@ -91,7 +102,8 @@ async function main() {
   const reponse = await fetch(API, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify(corps)
+    body: JSON.stringify(corps),
+    signal: AbortSignal.timeout(30000)
   });
   // 200 reçu ; 202 reçu, clé en cours de validation par les moteurs.
   if (reponse.status === 200 || reponse.status === 202) {

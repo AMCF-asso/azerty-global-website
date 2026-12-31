@@ -2,6 +2,7 @@ name: Tester AZERTY Global
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches:
       - main
@@ -21,6 +22,7 @@ jobs:
   actionlint:
     name: actionlint
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -28,12 +30,35 @@ jobs:
       # .githooks/pre-push; bump both together.
       - name: Lint workflows
         run: |
-          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/914e7df21a07ef503a81201c76d2b11c789d3fca/scripts/download-actionlint.bash) 1.7.12
+          curl -sSfL -o "$RUNNER_TEMP/download-actionlint.bash" https://raw.githubusercontent.com/rhysd/actionlint/914e7df21a07ef503a81201c76d2b11c789d3fca/scripts/download-actionlint.bash
+          bash "$RUNNER_TEMP/download-actionlint.bash" 1.7.12
           ./actionlint -color
 
+  gate:
+    name: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npm run verify:11ty
+      - run: npm run check:links
+
+  # Note: combining macOS chromium+webkit into 1 VM requires updating branch
+  # protection ruleset #25068028 to match the new required check names.
   tester:
     name: ${{ matrix.os }} / ${{ matrix.browser }}
+    needs: [actionlint, gate]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -59,14 +84,39 @@ jobs:
 
       - name: Install Playwright browser
         if: runner.os != 'Linux'
-        run: npx playwright install ${{ matrix.browser }}
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install "${{ matrix.browser }}" && exit 0
+            echo "Playwright install failed (attempt ${attempt}/3), retrying..."
+            sleep 5
+          done
+          exit 1
 
       - name: Install Playwright browser and Linux dependencies
         if: runner.os == 'Linux'
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps "${{ matrix.browser }}" && exit 0
+            echo "Playwright install failed (attempt ${attempt}/3), retrying..."
+            sleep 5
+          done
+          exit 1
 
       # Same command as .githooks/pre-push (retries=1 only on GitHub Actions).
       - name: Run tester E2E
-        run: npm run verify
+        run: npm run test:tester
         env:
           TEST_BROWSER: ${{ matrix.browser }}
+
+      - name: Print Playwright failure context
+        if: failure()
+        shell: bash
+        run: |
+          if [ -d test-results ]; then
+            echo "test-results contents:"
+            find test-results -maxdepth 3 -ls
+          else
+            echo "No test-results directory found."
+          fi

@@ -32,7 +32,10 @@
   fetch('/data/keyboard-hotspots.json?v=4')
     .then(function (r) { return r.json(); })
     .then(function (data) { render(container, data.hotspots); })
-    .catch(function (err) { console.error('Hotspots load failed:', err); });
+    .catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      console.error('Hotspots load failed:', err);
+    });
 
   function render(el, hotspots) {
     var rendered = [];
