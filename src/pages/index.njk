@@ -138,7 +138,7 @@ eleventyComputed:
             }
           }
 ---
-{% from "v2/clavier.njk" import dessin, parcours %}
+{% from "v2/clavier.njk" import dessin %}
 
 {#- Home v2 — variante B retenue par Antoine le 2026-09-16 sur maquettes rendues,
     avec ses quatre affinements : titre sur une ligne et hors grille, colonnes
@@ -161,18 +161,19 @@ eleventyComputed:
   <div class="conteneur">
     <div class="hf-hero">
       <h1 class="hf-titre-unique">L’AZERTY amélioré, pas réinventé</h1>
-      <p class="hf-chapo">Sur l’AZERTY traditionnel de Windows, <strong>É</strong> et <strong>Ç</strong> n’ont aucune séquence et il faut étirer la main pour coder. AZERTY Global est un logiciel gratuit et libre qui s’ajoute à côté de votre AZERTY actuel&nbsp;: aucun clavier à acheter, les lettres A à Z ne bougent pas.</p>
-
-      <div class="hf-actions">
-        <a href="/testeur" class="bouton bouton--primaire">Essayer en ligne</a>
-        <a href="/download" class="bouton bouton--secondaire">Télécharger</a>
-      </div>
-
-      <p class="hf-preuves">{% if adoption.store.total %}<strong>{{ adoption.nombreLisible(adoption.store.total) }}&nbsp;installations</strong> sur le Microsoft Store (au {{ adoption.dateLisible(adoption.store.jusquau) }}) · {% endif %}<a href="/comparatif#methode-comparatif">99&nbsp;% des frappes d’un texte français inchangées</a> · A–Z, <span class="insecable"><kbd>Ctrl+C</kbd>,</span> <span class="insecable"><kbd>Ctrl+V</kbd></span> et <span class="insecable"><kbd>Z Q S D</kbd></span> inchangés · Gratuit, libre EUPL&nbsp;1.2</p>
+      <p class="hf-chapo"><strong>É</strong>, <strong>Ç</strong>, guillemets, code, langues d’Europe et d’Afrique. <strong>99&nbsp;% des frappes</strong> restent identiques.</p>
     </div>
 
     <div class="hf-carte-interactive" id="explorer-clavier">
       {{ dessin(clavier, "accueil-carte", "synthese", options={ rideau: true }) }}
+    </div>
+
+    <div class="hf-pied-heros">
+      <div class="hf-actions">
+        <a href="/testeur" class="bouton bouton--primaire">Essayer en ligne</a>
+        <a href="/download" class="bouton bouton--secondaire">Télécharger</a>
+      </div>
+      <p class="hf-preuves">{% if adoption.store.total %}<strong>{{ adoption.nombreLisible(adoption.store.total) }}&nbsp;installs</strong> Store ({{ adoption.dateLisible(adoption.store.jusquau) }}) · {% endif %}S’ajoute à votre AZERTY · Réversible · EUPL&nbsp;1.2 · <a href="/comparatif#methode-comparatif">Méthode</a></p>
     </div>
   </div>
 </section>
@@ -210,22 +211,41 @@ eleventyComputed:
   <div class="conteneur">
     <h2>Cinq changements. Tout le reste est à sa place.</h2>
 
-    <ul class="hf-changements">
-      <li><strong>Verrouillage majuscule intelligent</strong>&nbsp;: <kbd>Verr.&nbsp;Maj.</kbd> puis <kbd>é</kbd>, <kbd>è</kbd>, <kbd>à</kbd>, <kbd>ç</kbd> pour <strong>É</strong>, <strong>È</strong>, <strong>À</strong>, <strong>Ç</strong>.</li>
-      <li><strong>Point sans Maj</strong>&nbsp;: accès direct au point&nbsp;; <strong>;</strong> passe en <kbd>Maj</kbd> + <kbd>.</kbd>.</li>
-      <li><strong>@ et # en haut à gauche</strong>&nbsp;: <strong>@</strong> en accès direct sur la touche <kbd>²</kbd>.</li>
-      <li><strong>Symboles de programmation sur la rangée de repos</strong>&nbsp;: <strong>{&nbsp;}</strong>, <strong>[&nbsp;]</strong>, <strong>\</strong> et <strong>|</strong> avec <kbd>AltGr</kbd>.</li>
-      <li><strong>Accents internationaux sur <kbd>ù</kbd></strong>&nbsp;: <strong>ù</strong> passe en <kbd>AltGr</kbd> + <kbd>U</kbd>, <strong>%</strong> en <kbd>Maj</kbd> + <kbd>)</kbd>.</li>
-    </ul>
-
-    <div class="prose">
-      <p><strong>1,01&nbsp;% des frappes touchées</strong> sur les fréquences du corpus AFNOR (texte à moitié formel, à moitié informel, <a href="/comparatif#methode-comparatif">méthode</a>).</p>
+    <div class="hf-changements-tableau" role="region" aria-label="Avant et après : les cinq changements">
+      <div class="hf-chg-entete" aria-hidden="true">
+        <span>Changement</span>
+        <span>AZERTY Windows</span>
+        <span>AZERTY Global</span>
+      </div>
+      <div class="hf-chg-ligne">
+        <strong>Verrouillage majuscule intelligent</strong>
+        <span><kbd>Verr.&nbsp;Maj.</kbd> + <kbd>é</kbd> → 2</span>
+        <span><kbd>Verr.&nbsp;Maj.</kbd> + <kbd>é</kbd> → <strong>É</strong></span>
+      </div>
+      <div class="hf-chg-ligne">
+        <strong>Point sans Maj</strong>
+        <span><kbd>Maj</kbd> + <kbd>;</kbd> → .</span>
+        <span>Accès direct → <strong>.</strong></span>
+      </div>
+      <div class="hf-chg-ligne">
+        <strong>@ et # en haut à gauche</strong>
+        <span><kbd>AltGr</kbd> + <kbd>à</kbd> → @</span>
+        <span>Touche <kbd>²</kbd> → <strong>@</strong></span>
+      </div>
+      <div class="hf-chg-ligne">
+        <strong>Symboles de code au centre</strong>
+        <span><kbd>AltGr</kbd> sur les chiffres</span>
+        <span><kbd>AltGr</kbd> + <kbd>D</kbd>/<kbd>F</kbd>/<kbd>J</kbd>/<kbd>K</kbd> → <strong>{&nbsp;} [&nbsp;]</strong></span>
+      </div>
+      <div class="hf-chg-ligne">
+        <strong>Accents internationaux sur <kbd>ù</kbd></strong>
+        <span>Codes Alt ou absents</span>
+        <span><strong>ù</strong> en <kbd>AltGr</kbd> + <kbd>U</kbd>, <strong>%</strong> en <kbd>Maj</kbd> + <kbd>)</kbd></span>
+      </div>
     </div>
 
-    {{ parcours(clavier, "accueil-parcours") }}
-
     <div class="prose">
-      <p><a href="/guide">Voir le guide</a></p>
+      <p><strong>1,01&nbsp;% des frappes touchées</strong> sur les fréquences du corpus AFNOR (texte à moitié formel, à moitié informel, <a href="/comparatif#methode-comparatif">méthode</a>). <a href="/guide">Explorer le guide complet</a></p>
     </div>
   </div>
 </section>

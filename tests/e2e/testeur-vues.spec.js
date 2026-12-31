@@ -195,11 +195,11 @@ test('changer de vue puis revenir : le parcours reprend là où il était', asyn
   /* Défi 1 entamé avec É : aucun sondage bloquant, la suite attend la frappe suivante. */
   await envoyer(zone, 'keydown', { code: 'Digit2', key: 'é', verrmaj: true });
   await envoyer(zone, 'keyup', { code: 'Digit2', key: 'é', verrmaj: true });
-  await expect(zone).toHaveAttribute('aria-label', 'À écrire : É È À Ç — État et Ça. Saisi : É');
+  await expect(zone).toHaveAttribute('aria-label', 'À écrire : É @ « ». Saisi : É');
 
   await page.getByRole('button', { name: 'Chercher un caractère' }).click();
   await page.getByRole('button', { name: 'Revenir aux défis' }).click();
-  await expect(zone).toHaveAttribute('aria-label', 'À écrire : É È À Ç — État et Ça. Saisi : É');
+  await expect(zone).toHaveAttribute('aria-label', 'À écrire : É @ « ». Saisi : É');
   await expect(page.locator('[data-etape-numero]')).toHaveText('Défi 1 sur 7');
   /* Le guidage reprend sur le caractère suivant, la zone reprend la frappe. */
   await expect(zone).toBeFocused();
@@ -284,7 +284,7 @@ test('Testeur.enregistrerVue : entrer, sortir et frappe, avec le détail de chaq
   expect(journal[journal.length - 1]).toEqual(['sortir']);
 
   /* Le parcours n'a rien compté de tout cela. */
-  await expect(page.locator('#tc-frappe')).toHaveAttribute('aria-label', 'À écrire : É È À Ç — État et Ça. Saisi : rien');
+  await expect(page.locator('#tc-frappe')).toHaveAttribute('aria-label', 'À écrire : É @ « ». Saisi : rien');
   expect(await page.evaluate(() => window.AGMesure.journal.length)).toBe(0);
 });
 

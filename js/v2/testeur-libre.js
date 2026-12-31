@@ -115,6 +115,12 @@
       boutonComplet.setAttribute('aria-pressed', Testeur.profilComplet() ? 'true' : 'false');
       liste.appendChild(boutonComplet);
     }
+    var boutonComparer = creer('button', 'tl__bascule tl__bascule--comparer', 'Comparer Windows');
+    boutonComparer.type = 'button';
+    boutonComparer.dataset.action = 'comparer';
+    var racineTesteur = document.getElementById('testeur');
+    boutonComparer.setAttribute('aria-pressed', racineTesteur && racineTesteur.dataset.comparer === 'true' ? 'true' : 'false');
+    liste.appendChild(boutonComparer);
     niveaux.appendChild(liste);
 
     /* La zone de texte : deux lignes, pleine largeur, nommée par le titre. */
@@ -164,7 +170,7 @@
     });
     niveaux.addEventListener('click', function (evenement) {
       var bouton = evenement.target.closest('button');
-      if (!bouton) return;
+      if (!bouton || bouton.dataset.action === 'comparer') return;
       var actif = bouton.getAttribute('aria-pressed') === 'true';
       bouton.setAttribute('aria-pressed', actif ? 'false' : 'true');
       if (bouton.dataset.carteComplete) {

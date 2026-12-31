@@ -692,12 +692,12 @@
 
 .heros-accueil--fable {
   margin-top: 0;
-  padding-block: var(--e-5) var(--e-5);
+  padding-block: var(--e-3) var(--e-4);
 }
 
 @media (min-width: 1024px) {
   .heros-accueil--fable {
-    padding-block: var(--e-6) var(--e-5);
+    padding-block: var(--e-4) var(--e-4);
   }
 }
 
@@ -729,13 +729,13 @@
 
 .hf-hero {
   max-width: 100%;
-  margin-bottom: var(--e-3);
+  margin-bottom: var(--e-2);
 }
 
 .hf-titre-unique {
-  margin: 0 0 var(--e-3);
+  margin: 0 0 var(--e-2);
   max-width: none;
-  font-size: clamp(1.85rem, 3.6vw, 3.25rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.75rem);
   line-height: 1.08;
 }
 
@@ -746,16 +746,40 @@
 }
 
 .hf-hero .hf-chapo {
-  max-width: 68ch;
-  margin: 0 0 var(--e-4);
+  max-width: none;
+  margin: 0 0 var(--e-2);
+  font-size: clamp(0.98rem, 1.3vw, 1.125rem);
+  line-height: 1.38;
 }
 
-.hf-hero .hf-actions {
-  margin-bottom: var(--e-3);
+.hf-pied-heros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3) var(--e-5);
+  margin-top: var(--e-3);
+}
+
+.hf-pied-heros .hf-actions {
+  margin: 0;
+}
+
+.hf-pied-heros .hf-preuves {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .hf-pied-heros {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--e-2);
+    margin-top: var(--e-3);
+  }
 }
 
 .hf-carte-interactive {
-  padding-top: var(--e-3);
+  padding-top: var(--e-2);
   border-top: 1px solid var(--bordure);
   min-width: 0;
   max-width: 100%;
@@ -764,6 +788,19 @@
 .hf-carte-interactive .clavier-rideau {
   max-width: 100%;
   min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .hf-carte-interactive .clavier-rideau {
+    max-width: 920px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hf-carte-interactive .clavier-rideau {
+    max-width: 820px;
+  }
 }
 
 .hf-carte-interactive .clavier-bascule {
@@ -801,14 +838,23 @@
 
 @media (max-width: 640px) {
   .hf-actions {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-2);
   }
 
   .hf-actions .bouton {
     width: 100%;
+    padding-inline: var(--e-2);
+    font-size: 15px;
+    white-space: nowrap;
     justify-content: center;
     text-align: center;
+  }
+
+  .hf-preuves {
+    font-size: 13px;
+    line-height: 1.4;
   }
 }
 
@@ -1023,6 +1069,55 @@
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1.1;
   color: var(--encre);
+}
+
+/* Cinq changements en 5 rangées plates Avant -> Après (DESIGN.md : 0 px, filet 1 px, ferré à gauche) */
+.hf-changements-tableau {
+  margin: var(--e-4) 0 var(--e-5);
+  border-top: 2px solid var(--encre);
+  background: var(--surface);
+}
+
+.hf-chg-entete,
+.hf-chg-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--e-3) var(--e-5);
+  padding: var(--e-3) var(--e-4);
+  border-bottom: 1px solid var(--bordure);
+  align-items: baseline;
+  font-size: var(--t-petit);
+  line-height: 1.45;
+}
+
+.hf-chg-entete {
+  font-family: var(--police-mono);
+  font-size: 13px;
+  color: var(--texte-2);
+}
+
+.hf-chg-ligne strong {
+  color: var(--encre);
+}
+
+.hf-chg-ligne > span:nth-child(2) {
+  color: var(--texte-2);
+}
+
+.hf-chg-ligne > span:nth-child(3) strong {
+  color: var(--action);
+}
+
+@media (max-width: 640px) {
+  .hf-chg-entete {
+    display: none;
+  }
+
+  .hf-chg-ligne {
+    grid-template-columns: 1fr;
+    gap: var(--e-1);
+    padding: var(--e-3);
+  }
 }
 
 .hf-changements {
