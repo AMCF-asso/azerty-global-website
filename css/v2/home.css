@@ -746,14 +746,36 @@
 }
 
 .hf-hero .hf-chapo {
-  max-width: 68ch;
-  margin: 0 0 var(--e-3);
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  max-width: none;
+  margin: 0 0 var(--e-2);
+  font-size: clamp(0.98rem, 1.3vw, 1.125rem);
   line-height: 1.38;
 }
 
-.hf-hero .hf-actions {
-  margin-bottom: var(--e-2);
+.hf-pied-heros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3) var(--e-5);
+  margin-top: var(--e-3);
+}
+
+.hf-pied-heros .hf-actions {
+  margin: 0;
+}
+
+.hf-pied-heros .hf-preuves {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .hf-pied-heros {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--e-2);
+    margin-top: var(--e-3);
+  }
 }
 
 .hf-carte-interactive {
