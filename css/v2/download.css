@@ -571,26 +571,24 @@
   .page-download .encart-demandes {
     padding: var(--e-4);
     gap: var(--e-3);
-    grid-template-columns: 48px minmax(0, 1fr);
-    align-items: center;
-  }
-  .page-download .encart-demandes .ac-touche {
-    --cote: 48px;
-  }
-  .page-download .encart-demandes > div {
-    display: contents;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
   .page-download .encart-demandes__titre {
     font-size: var(--t-corps);
-    margin: 0;
+    margin: 0 0 var(--e-1);
   }
   .page-download .encart-demandes__texte {
-    grid-column: 1 / -1;
     font-size: var(--t-petit);
     margin: 0;
   }
-  .page-download .encart-demandes .bouton {
-    grid-column: 1 / -1;
+  .page-download .encart-demandes__action {
+    margin: 0;
+    width: 100%;
+  }
+  .page-download .encart-demandes__action .bouton {
+    width: 100%;
   }
 }
 
