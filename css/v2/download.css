@@ -22,7 +22,7 @@
 
 @media (min-width: 1024px) {
   .hero-download__tete {
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: 6fr 6fr;
     gap: var(--e-5);
   }
 }
@@ -30,7 +30,7 @@
 .hero-download__echantillon {
   border: 1px solid var(--bordure);
   background: var(--surface);
-  padding: var(--e-3) var(--e-4);
+  padding: var(--e-2) var(--e-4) var(--e-3);
 }
 
 .hero-download__echantillon-titre {
@@ -38,26 +38,42 @@
   font-size: 0.78rem;
   letter-spacing: 0.02em;
   color: var(--texte-2);
-  margin-bottom: var(--e-2);
+  margin-bottom: var(--e-1);
 }
 
 .hero-download__glyphes {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.45rem 0.25rem;
-  align-items: center;
-  justify-items: center;
+  position: relative;
+  height: 112px;
   font-family: var(--police-titre, "Literata", Georgia, serif);
-  font-size: 1.5rem;
-  line-height: 1.15;
-  color: var(--encre);
+  line-height: 1;
+  overflow: hidden;
+}
+
+.hero-download__glyphes span {
+  position: absolute;
+  transform: translate(-50%, -50%);
   white-space: nowrap;
 }
 
-.hero-download__glyphes .glyphe-accent {
-  color: var(--action);
-  font-weight: 700;
-}
+.hero-download__glyphes .glyphe-encre  { color: var(--encre); }
+.hero-download__glyphes .glyphe-action { color: var(--action); font-weight: 700; }
+.hero-download__glyphes .glyphe-doux   { color: var(--texte-2); }
+
+/* Constellation asymétrique (14 glyphes, ni lignes ni colonnes alignées) */
+.hero-download__glyphes .ech-1  { left: 6%;  top: 28%; font-size: 2.05rem; }
+.hero-download__glyphes .ech-2  { left: 16%; top: 72%; font-size: 1.45rem; }
+.hero-download__glyphes .ech-3  { left: 25%; top: 22%; font-size: 1.35rem; }
+.hero-download__glyphes .ech-4  { left: 34%; top: 64%; font-size: 1.95rem; }
+.hero-download__glyphes .ech-5  { left: 45%; top: 29%; font-size: 1.6rem; }
+.hero-download__glyphes .ech-6  { left: 53%; top: 78%; font-size: 1.3rem; }
+.hero-download__glyphes .ech-7  { left: 62%; top: 21%; font-size: 1.5rem; }
+.hero-download__glyphes .ech-8  { left: 71%; top: 61%; font-size: 1.9rem; }
+.hero-download__glyphes .ech-9  { left: 79%; top: 26%; font-size: 1.4rem; }
+.hero-download__glyphes .ech-10 { left: 88%; top: 70%; font-size: 1.55rem; }
+.hero-download__glyphes .ech-11 { left: 95%; top: 30%; font-size: 1.75rem; }
+.hero-download__glyphes .ech-12 { left: 11%; top: 52%; font-size: 1.25rem; }
+.hero-download__glyphes .ech-13 { left: 49%; top: 51%; font-size: 1.4rem; }
+.hero-download__glyphes .ech-14 { left: 83%; top: 47%; font-size: 1.3rem; }
 
 @media (max-width: 1023px) {
   .hero-download__echantillon {
@@ -66,7 +82,7 @@
 }
 
 .hero-download h1 {
-  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
   line-height: 1.08;
   max-width: none;
   margin-bottom: var(--e-2);
