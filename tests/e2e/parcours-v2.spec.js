@@ -138,15 +138,11 @@ for (const route of ['/download', '/en/download']) {
     };
     for (const [id, href] of Object.entries(attendu)) await expect(page.locator(`#${id}`)).toHaveAttribute('href', href);
     const urlStore = telechargements.kit('store').url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    /* Le CTA principal (#btn-download-store, [data-cta-principal]) est réécrit
-       par js/v2/download.js quand le système détecté est macOS ou Linux
-       (WebKit se présente comme macOS) : il pointe alors vers #installation, par
-       conception. L'URL du Store est donc vérifiée sur la carte du panneau
-       Windows, présente dans le HTML pour tous les systèmes, et, pour le CTA
-       principal, dans le HTML servi (avant tout script). */
+    /* Le bouton Store unique (#btn-download-store-carte) vit dans le panneau
+       Windows, présent dans le HTML pour tous les systèmes. */
     await expect(page.locator('#btn-download-store-carte')).toHaveAttribute('href', new RegExp(`^${urlStore}\\?`));
     const html = await (await page.request.get(route)).text();
-    expect(html).toMatch(new RegExp(`<a href="${urlStore}\\?[^"]*"\\s+id="btn-download-store"`));
+    expect(html).toMatch(new RegExp(`<a href="${urlStore}\\?[^"]*"\\s+id="btn-download-store-carte"`));
     await expect(page.locator(`a[href="${telechargements.kit('msixbundle').url}"]`)).toHaveCount(1);
     expect(network.externalRequests.filter(request => /download\.azerty\.global|sourceforge\.net|apps\.microsoft\.com/.test(request.url))).toEqual([]);
   });
@@ -171,7 +167,7 @@ for (const route of ['/download', '/en/download']) {
   });
 }
 
-test('/download sur mobile Android : le CTA principal bascule sur le relais ordinateur', async ({ browser }) => {
+test('/download sur mobile Android : le relais ordinateur est visible dès le haut', async ({ browser }) => {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -180,9 +176,7 @@ test('/download sur mobile Android : le CTA principal bascule sur le relais ordi
   });
   const page = await ctx.newPage();
   await page.goto('/download');
-  const cta = page.locator('[data-cta-principal]');
-  await expect(cta).toHaveText('Envoyer le lien à mon ordinateur');
-  await expect(cta).toHaveAttribute('href', '#relais-mobile');
   await expect(page.locator('#relais-mobile')).toBeVisible();
+  await expect(page.locator('[data-relais-copie]')).toBeVisible();
   await ctx.close();
 });

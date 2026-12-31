@@ -2,11 +2,11 @@
 layout: v2/base.njk
 permalink: "download.html"
 title: "Télécharger le clavier AZERTY amélioré – AZERTY Global"
-description: "Téléchargez gratuitement le clavier français AZERTY Global : É Ç À majuscules, œ et guillemets « » faciles à taper. Windows, macOS et Linux."
+description: "Téléchargez gratuitement le clavier français AZERTY Global : É Ç À majuscules, œ et guillemets « » faciles à taper. Windows, macOS et Linux."
 canonicalPath: "/download"
 enPath: "/en/download"
 ogType: "website"
-ogDescription: "Téléchargez gratuitement le clavier français AZERTY Global : É Ç À majuscules, œ et guillemets « » faciles à taper. Windows, macOS et Linux."
+ogDescription: "Téléchargez gratuitement le clavier français AZERTY Global : É Ç À majuscules, œ et guillemets « » faciles à taper. Windows, macOS et Linux."
 bodyClass: "page-download"
 robots: "index, follow"
 extraStyles:
@@ -71,577 +71,401 @@ eleventyComputed:
         }
 ---
 
-  {# Héro (plan §6.2) : contenu à gauche, signature typographique à droite #}
-  <section class="hero-download" data-mesure-emplacement="heros">
+  {# 1. Héro-installateur fusionné : choix d'OS et bouton Store visibles dès le 1er écran #}
+  <section class="hero-download" id="installation" data-mesure-emplacement="installation">
     <div class="conteneur">
-      <div class="hero-download__grille">
-        <div>
-          <h1>Télécharger AZERTY Global</h1>
-          <p class="hero-download__definition">
-            Le clavier AZERTY amélioré, gratuit et open source. Il change ce que vos touches
-            produisent&nbsp;: les lettres de A à Z ne bougent pas, et cinq changements donnent un accès
-            plus simple à la ponctuation, aux majuscules accentuées et aux symboles de programmation.
-          </p>
-          <p class="hero-download__reco" data-os-reco>Disponible pour Windows, macOS et Linux.</p>
-          <div class="hero-download__actions">
-            <a href="https://apps.microsoft.com/detail/9n4bts43sssz?hl=fr-FR&amp;gl=FR&amp;cid=website_download"
-              id="btn-download-store"
-              class="bouton bouton--primaire" data-cta-principal>Télécharger depuis le Microsoft Store</a>
-            <a href="/testeur" class="bouton bouton--secondaire">Essayer en ligne</a>
-          </div>
-          <p class="hero-download__systemes">
-            <a href="#installation" data-os-target="macos">macOS</a> ·
-            <a href="#installation" data-os-target="linux">Linux</a> ·
-            <a href="/administrations">Administrations</a> ·
-            <a href="/entreprises">Entreprises</a>
-          </p>
-          {# Bandeau AMCF remonté du bas de page le 2026-08-28 (QCM Antoine) :
-               il remplace la ligne de confiance, sans « gratuit et open source »
-               (déjà dans le sous-titre). #}
-          <div class="bloc-amcf hero-download__amcf">
-            <p>
-              AZERTY Global est porté par l’<strong>Association pour la Modernisation du
-              Clavier Français</strong> (AMCF), qui signe les paquets d’installation
-              destinés aux organisations.
-              <a href="/association">Découvrir l’association</a> ·
-              <a href="https://github.com/AMCF-asso">Code public sur GitHub</a> ·
-              <a href="/soutien">Soutenir le projet</a>.
-            </p>
-          </div>
-        </div>
-        {# Constellation composée depuis le 2026-08-28 (QCM Antoine) : positions
-             et tailles fixées dans css/v2/download.css, ni rangées ni colonnes.
-             É, « », @, { } non négociables ; Ç, œ, — cochés ; ñ et π choisis sur
-             ses critères (étrangère accentuée la plus connue, scientifique le
-             plus reconnaissable). #}
-        <div class="hero-download__signature" aria-hidden="true">
-          <span class="caractere-signature sig-eacute">É</span>
-          <span class="caractere-signature sig-cedille">Ç</span>
-          <span class="caractere-signature sig-guillemets">«&nbsp;»</span>
-          <span class="caractere-signature sig-arobase">@</span>
-          <span class="caractere-signature sig-accolades">{&nbsp;}</span>
-          <span class="caractere-signature sig-oe">œ</span>
-          <span class="caractere-signature sig-ntilde">ñ</span>
-          <span class="caractere-signature sig-cadratin">—</span>
-          <span class="caractere-signature sig-pi">π</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  {# Encart « autocollants et claviers », sous les boutons de téléchargement
-       (QCM d'Antoine du 2026-10-15, boutique.md § 4). #}
-  <section class="section">
-    <div class="conteneur">
-      {% set encartDemandes = "installation" %}{% include "v2/encart-demandes.njk" %}
-    </div>
-  </section>
-
-  {# Installation (plan §6.5) #}
-  <section class="section" id="installation">
-    <div class="conteneur">
-      <h2>Installer sur votre ordinateur</h2>
-
-      {# Relais mobile : rendu visible par download.js sur mobile #}
+      {# Relais mobile : affiché tout en haut par download.js sur mobile #}
       <div class="relais-mobile" id="relais-mobile" data-relais-mobile hidden>
-        <h3 class="texte-corps">Vous êtes sur mobile&#8239;?</h3>
+        <h2 class="texte-corps">Vous êtes sur mobile&#8239;?</h2>
         <p class="texte-petit texte-2">
           AZERTY Global s’installe depuis un ordinateur. Envoyez-vous le lien de cette page,
-          puis ouvrez-le depuis votre PC Windows, votre Mac ou votre poste Linux.
+          puis ouvrez-le sur Windows, macOS ou Linux.
         </p>
         <div class="relais-mobile__actions">
-          <button type="button" class="bouton bouton--secondaire" data-relais-copie>Copier le lien</button>
+          <button type="button" class="bouton bouton--primaire" data-relais-copie>Copier le lien</button>
           <button type="button" class="bouton bouton--secondaire" data-relais-partage hidden>Envoyer sur mon ordinateur</button>
+          <a href="/testeur" class="bouton bouton--secondaire">Essayer en ligne</a>
           <span class="texte-petit texte-2" role="status" data-relais-confirmation></span>
         </div>
       </div>
 
-      {# Réassurance validée le 2026-08-27 : juste avant le sélecteur d'OS #}
-      <div class="message message--succes prose">
-        <span class="message__titre">Compatible avec votre clavier actuel</span>
-        <p>AZERTY Global est une disposition logicielle&nbsp;: pas besoin d’acheter un nouveau clavier.
-        Votre clavier AZERTY actuel fonctionne parfaitement.</p>
+      <div class="hero-download__tete">
+        <h1>Télécharger AZERTY Global</h1>
+        <p class="hero-download__definition">
+          Un clavier AZERTY complet pour votre ordinateur. Les lettres A à Z ne bougent pas,
+          99&nbsp;% des frappes restent identiques — É, Ç, «&nbsp;» et @ deviennent simples.
+        </p>
+        <p class="hero-download__meta">
+          Fonctionne sur tout clavier physique (sur QWERTY, les touches gravées restent décalées) ·
+          Gratuit, libre EUPL&nbsp;1.2 · Sans compte · Réversible ·
+          <a href="/comparatif#methode-comparatif">Méthode</a>
+        </p>
       </div>
 
-      <div class="selecteur-os" role="tablist" aria-label="Système d'exploitation">
+      <p class="hero-download__reco" data-os-reco>Disponible pour Windows, macOS et Linux.</p>
+
+      <div class="selecteur-os" role="tablist" aria-label="Système d’exploitation">
         <button class="selecteur-os__onglet" id="tab-windows" role="tab" aria-controls="os-windows" aria-selected="true" data-os="windows">Windows</button>
         <button class="selecteur-os__onglet" id="tab-macos" role="tab" aria-controls="os-macos" aria-selected="false" tabindex="-1" data-os="macos">macOS</button>
         <button class="selecteur-os__onglet" id="tab-linux" role="tab" aria-controls="os-linux" aria-selected="false" tabindex="-1" data-os="linux">Linux</button>
       </div>
 
-      {# Windows : trois canaux en cartes à notices intégrées (décision du 2026-08-27,
-           l'EXE promu de l'accordéon à la carte le 2026-09-01 — QCM Antoine). Colonne
-           gauche : le canal recommandé. Colonne droite : les deux canaux de repli
-           empilés. Le CSS étire la carte Store à la hauteur de la pile pour que les bas
-           s'alignent. #}
+      {# Windows : carte Store principale + colonne secondaire visible (Entreprise + EXE) #}
       <div id="os-windows" role="tabpanel" aria-labelledby="tab-windows" tabindex="0">
         <div class="canaux canaux--deux">
 
-          <article class="canal">
-            <h3>Application Microsoft Store</h3>
+          <article class="canal canal--principal">
+            <h2>Application Microsoft Store</h2>
             <p class="canal__contexte">Recommandée pour un ordinateur personnel.</p>
-            {# Liste étoffée le 2026-09-01 : la carte du canal recommandé est étirée à la
-                 hauteur de la pile de droite, et cinq faits y laissaient 264 px de vide
-                 mesurés. Les quatre ajouts sont repris du mode d'emploi et de l'encart
-                 SmartScreen plus bas — aucun fait nouveau. #}
             <ul class="canal__faits">
               <li>Aucun droit administrateur requis</li>
-              <li>Windows 10 (1809 ou plus récent) et Windows 11, x64 et ARM64</li>
-              <li>Clavier virtuel intégré <span class="insecable">(<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Q</kbd>)</span></li>
-              <li>Recherche de caractères intégrée <span class="insecable">(<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>W</kbd>)</span></li>
-              <li>Leçons de prise en main dans l’application</li>
-              <li>Activation et suspension instantanées <span class="insecable">(<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+</span><wbr><span class="insecable"><kbd>Verr.&nbsp;Maj.</kbd>)</span></li>
-              <li>Ne touche à aucun fichier système</li>
-              <li>Mises à jour automatiques</li>
-              <li>Aucun avertissement SmartScreen</li>
-              <li>Aucun compte, aucune télémétrie</li>
+              <li>Windows&nbsp;10 (1809 ou plus récent) et Windows&nbsp;11, x64 et ARM64</li>
+              <li>Mises à jour automatiques et aucun avertissement SmartScreen</li>
+              <li>Aucun compte, aucune télémétrie — ne touche à aucun fichier système</li>
             </ul>
-            <a href="https://apps.microsoft.com/detail/9n4bts43sssz?hl=fr-FR&amp;gl=FR&amp;cid=website_download"
-              id="btn-download-store-carte"
-              class="bouton bouton--primaire">Télécharger depuis le Microsoft Store</a>
+            <div class="canal__actions">
+              <a href="https://apps.microsoft.com/detail/9n4bts43sssz?hl=fr-FR&amp;gl=FR&amp;cid=website_download"
+                id="btn-download-store-carte"
+                class="bouton bouton--primaire">Télécharger depuis le Microsoft Store</a>
+              <a href="/testeur" class="bouton bouton--secondaire">Essayer en ligne</a>
+            </div>
             <p class="canal__note">
-              Après l’installation, cliquez sur «&nbsp;Ouvrir&nbsp;»&nbsp;: une fenêtre de bienvenue vous
-              guide, et l’icône AG apparaît dans la barre des tâches, près de l’horloge (si elle n’y est
-              pas, cliquez sur la flèche&nbsp;^). Pour retrouver AZERTY Global plus tard, tapez
-              <strong>AZERTY</strong> dans le menu Démarrer.
+              Après l’installation, cliquez sur «&nbsp;Ouvrir&nbsp;»&nbsp;: l’icône <strong>AG</strong> apparaît
+              dans la barre des tâches, près de l’horloge.
             </p>
-            <p class="canal__note">
+            <p class="canal__note canal__note--bas">
               Version {{ telechargements.kit('store').version }} — <a href="/nouveautes">notes de version</a>.
             </p>
           </article>
 
           <div class="canaux__pile">
 
-          <article class="canal">
-            <h3>Kit entreprise — MSIX signé</h3>
-            <p class="canal__contexte">Microsoft Store bloqué, poste géré ou déploiement en parc informatique.</p>
-            <ul class="canal__faits">
-              <li>Installation directe pour Windows 10 et 11 (x64 et ARM64)</li>
-              <li>Signé par l’Association pour la Modernisation du Clavier Français</li>
-              <li>Kit ZIP ({{ telechargements.tailleLisible(telechargements.kit('entreprise').octets) }})&nbsp;: MSIX signé, modèles GPO <strong>ADMX/ADML</strong> (8&nbsp;stratégies), fiche DSI et supports</li>
-            </ul>
-            <a href="{{ telechargements.kit('entreprise').url }}"
-              id="btn-download-msix"
-              class="bouton bouton--secondaire">Télécharger le kit entreprise (ZIP)</a>
-            <p class="canal__note">
-              Vous ne voulez que le paquet&#8239;?
-              <a href="{{ telechargements.kit('msixbundle').url }}">MSIX signé seul (.msixbundle)</a>.
-              En entreprise, demandez à votre service informatique d’autoriser
-              <strong>download.azerty.global</strong>.
-            </p>
-            {# Pilote (lot 7, A326, décision d'Antoine du 2026-09-25) : l'appel v1
-                 « Testez en conditions réelles » avait disparu de /download ; il
-                 revient ici, auprès du canal des organisations. #}
-            <p class="canal__note">
-              Vous voulez d’abord essayer sur quelques postes&#8239;?
-              <a href="/pilote">Demandez un pilote gratuit</a>, accompagné par l’AMCF.
-            </p>
-            {# Version, liens, nom de fichier et empreinte de ce canal sortent du
-                 registre src/_data/telechargements.js (D32, T1 du 2026-09-02) : la page
-                 dit ce que le kit servi est. Mise en ligne du kit 2.0.0 = session T4,
-                 qui ne touche que le registre. #}
-            <p class="canal__note">
-              Version {{ telechargements.kit('entreprise').version }} — <a href="/nouveautes">notes de version</a>.
-            </p>
-          </article>
+            <article class="canal canal--compact">
+              <h3>Kit entreprise — MSIX signé</h3>
+              <p class="canal__contexte">Microsoft Store bloqué, poste géré ou parc informatique.</p>
+              <a href="{{ telechargements.kit('entreprise').url }}"
+                id="btn-download-msix"
+                class="bouton bouton--secondaire">Télécharger le kit entreprise (ZIP)</a>
+              <p class="canal__note">
+                {{ telechargements.tailleLisible(telechargements.kit('entreprise').octets) }} · Signé AMCF · GPO ADMX/ADML ·
+                <a href="{{ telechargements.kit('msixbundle').url }}">MSIX seul</a> ·
+                <a href="/pilote">Pilote gratuit</a>
+              </p>
+            </article>
 
-          {# Installateur EXE : sorti de l'accordéon « Autre option » le 2026-09-01
-               (QCM Antoine) — il y était trop caché. Reste un canal de repli : bouton
-               accent (jamais primaire), sous le kit entreprise, jamais au niveau du Store. #}
-          <article class="canal">
-            <h3>Installateur EXE classique</h3>
-            <p class="canal__contexte">Postes sans Store, ou intégration aux paramètres de langue de Windows.</p>
-            <ul class="canal__faits">
-              <li>Installation classique dans les paramètres de langue et de clavier</li>
-              <li>Droits administrateur requis</li>
-              <li>SmartScreen peut afficher un avertissement (<a href="#smartscreen-details">pourquoi&#8239;?</a>)</li>
-            </ul>
-            {# Bouton accent depuis le 2026-09-25 (lot 7, A188) : DESIGN.md en fait
-                 le cas fondateur de la variante — téléchargement réel, déprioritisé. #}
-            <a href="{{ telechargements.kit('windows').url }}"
-              id="btn-download-exe"
-              data-mesure="telechargement" data-mesure-os="windows" data-mesure-canal="r2"
-              class="bouton bouton--accent">Télécharger l’installateur EXE (ZIP)</a>
-            {% if telechargements.dispositionAncienne('windows') %}
-            <p class="canal__note">Ce fichier installe encore la disposition 2026. La 2026.1 arrive avec l’application 1.3.0.</p>
-            {% endif %}
-            {# Pas de ligne de version : ce kit ne contient pas l'application, et
-                 l'installateur EXE n'a pas encore de version publiée (QCM Antoine,
-                 T1 du 2026-09-02). La ligne revient avec l'installateur EXE 1.0.0. #}
-          </article>
+            <article class="canal canal--compact">
+              <h3>Installateur EXE classique</h3>
+              <p class="canal__contexte">Postes sans Store. Droits administrateur requis.</p>
+              <a href="{{ telechargements.kit('windows').url }}"
+                id="btn-download-exe"
+                data-mesure="telechargement" data-mesure-os="windows" data-mesure-canal="r2"
+                class="bouton bouton--accent">Télécharger l’installateur EXE (ZIP)</a>
+              {% if telechargements.dispositionAncienne('windows') %}
+              <p class="canal__note">Ce fichier installe encore la disposition 2026. La 2026.1 arrive avec l’application 1.3.0.</p>
+              {% endif %}
+              <p class="canal__note">
+                SmartScreen peut afficher un avertissement (<a href="#smartscreen-details">pourquoi&#8239;?</a>).
+              </p>
+            </article>
 
           </div>
 
         </div>
 
-        {# Modes d'emploi sortis des cartes le 2026-08-27 : dans la carte ils
-             tenaient sur une demi-largeur pendant que la colonne voisine restait
-             vide (retour d'Antoine). Le texte garde sa mesure de lecture, les
-             captures gagnent la largeur. #}
-        <details class="notice notice--pleine">
-          <summary>Mode d’emploi pas à pas&nbsp;— application Microsoft Store</summary>
-          <div class="notice__contenu prose">
-            <p><strong>1. Installez depuis le Store.</strong> L’application s’installe sans avertissement
-            SmartScreen et sans droits administrateur.</p>
-            {# Sous 480 px, la page Store plein écran tombait à 18 % : on sert un
-                 recadrage sur la fiche et le bouton « Ouvrir » (lot 7, A189). La
-                 visionneuse ouvre toujours la capture entière (data-grand). #}
-            <picture>
-              <source media="(max-width: 479px)" srcset="/images/AZERTY%20Global%20Microsoft%20Store%20mobile.webp" type="image/webp" width="700" height="292">
-              <source media="(max-width: 479px)" srcset="/images/AZERTY%20Global%20Microsoft%20Store%20mobile.png" width="700" height="292">
-              <source srcset="/images/AZERTY%20Global%20Microsoft%20Store.webp" type="image/webp">
-              <img src="/images/AZERTY%20Global%20Microsoft%20Store.png" data-grand="/images/AZERTY%20Global%20Microsoft%20Store.webp" alt="AZERTY Global sur le Microsoft Store" width="1920" height="1080" loading="lazy">
-            </picture>
-            <p><strong>2. Lancez l’application.</strong> Ouvrez AZERTY Global depuis le menu Démarrer.
-            Au premier lancement, la fenêtre de bienvenue s’affiche.</p>
-            <picture><source srcset="/images/Fen%C3%AAtre%20de%20bienvenue%20Application%20Microsoft%20Store.webp" type="image/webp"><img src="/images/Fen%C3%AAtre%20de%20bienvenue%20Application%20Microsoft%20Store.png" alt="Fenêtre de bienvenue d'AZERTY Global au premier lancement" width="528" height="670" loading="lazy"></picture>
-            <p><strong>3. L’icône AG apparaît dans la barre des tâches.</strong> Clic droit pour le clavier
-            virtuel, la recherche de caractères, les leçons et les options.</p>
-            <picture><source srcset="/images/Menu%20contextuel%20ic%C3%B4ne%20AG%20Microsoft%20Store.webp" type="image/webp"><img src="/images/Menu%20contextuel%20ic%C3%B4ne%20AG%20Microsoft%20Store.png" alt="Icône AZERTY Global dans la barre des tâches avec menu contextuel" width="544" height="564" loading="lazy"></picture>
-            <p><strong>4. Activez ou suspendez à tout moment</strong> avec
-            <span class="insecable"><kbd>Ctrl</kbd> + <kbd>Maj</kbd> +</span> <span class="insecable"><kbd>Verr.&nbsp;Maj.</kbd></span>, ou clic droit sur l’icône AG.</p>
-            <p><strong>Vérifier&nbsp;:</strong> appuyez sur la touche marquée <kbd>;</kbd>&nbsp;— elle doit écrire un point. <a href="/guide">Vérification en une frappe dans le guide</a>.</p>
-          </div>
-        </details>
+        <div class="download-liens-bas">
+          <p>
+            Vous voulez uniquement l’AZERTY traditionnel de Windows&#8239;?
+            <a href="https://support.microsoft.com/fr-fr/windows/g%C3%A9rer-la-langue-et-les-param%C3%A8tres-de-clavier-ou-d-entr%C3%A9e-dans-windows-12a10cb4-8626-9b77-0ccb-5013e0c7c7a2" rel="noopener">Ajouter une disposition Windows</a>.
+          </p>
+          <p>
+            <a href="/administrations">Administrations</a> ·
+            <a href="/entreprises">Entreprises</a> ·
+            <a href="/guide">Guide</a> ·
+            <a href="/faq">FAQ</a>
+          </p>
+        </div>
 
-        <details class="notice notice--pleine">
-          <summary>Mode d’emploi et vérification&nbsp;— kit entreprise</summary>
-          <div class="notice__contenu prose">
-            <p><strong>1. Téléchargez et décompressez le kit.</strong> {{ telechargements.kit('entreprise').fichier }}
-            ({{ telechargements.tailleLisible(telechargements.kit('entreprise').octets) }}) contient
-            <strong>{{ telechargements.kit('msixbundle').fichier }}</strong>
-            ({{ telechargements.tailleLisible(telechargements.kit('msixbundle').octets) }}), son empreinte
-            <code>.sha256</code>, les modèles <strong>ADMX/ADML</strong> (8&nbsp;stratégies GPO/Intune),
-            une fiche DSI et les supports imprimables.</p>
-            <p><strong>2. Ouvrez {{ telechargements.kit('msixbundle').fichier }}, extrait du kit.</strong>
-            Windows affiche l’installateur d’application. Vérifiez que l’éditeur indiqué est
-            <strong>Association pour la Modernisation du Clavier Français</strong>, puis cliquez sur
-            «&nbsp;Installer&nbsp;».</p>
-            <p>Pour une vérification renforcée, comparez les empreintes SHA-256 (PowerShell&nbsp;:
-            <code>Get-FileHash .\{{ telechargements.kit('msixbundle').fichier }}</code>)&nbsp;:<br>
-            MSIX&nbsp;: <code>{{ telechargements.kit('msixbundle').sha256 }}</code><br>
-            Kit ZIP&nbsp;: <code>{{ telechargements.kit('entreprise').sha256 }}</code></p>
-            <p><strong>3. Comprendre la permission affichée.</strong> Si Windows mentionne
-            «&nbsp;<span lang="en">Uses all system resources</span>&nbsp;», c’est le libellé standard des applications desktop
-            complètes&nbsp;: il couvre le clavier, l’icône de la barre des tâches et les raccourcis
-            globaux. AZERTY Global ne collecte pas le texte tapé et n’envoie pas vos frappes.</p>
-            <p><strong>Vérifier&nbsp;:</strong> appuyez sur la touche marquée <kbd>;</kbd>&nbsp;— elle doit écrire un point. <a href="/guide">Vérification en une frappe dans le guide</a>.</p>
-          </div>
-        </details>
+        {# 3. Activer : notices pas à pas, captures Store, désinstallation et SmartScreen repliés #}
+        <div class="download-notices">
+          <details class="notice notice--pleine">
+            <summary>Mode d’emploi pas à pas — application Microsoft Store</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1. Installez depuis le Store.</strong> L’application s’installe sans avertissement
+              SmartScreen et sans droits administrateur.</p>
+              <picture>
+                <source media="(max-width: 479px)" srcset="/images/AZERTY%20Global%20Microsoft%20Store%20mobile.webp" type="image/webp" width="700" height="292">
+                <source media="(max-width: 479px)" srcset="/images/AZERTY%20Global%20Microsoft%20Store%20mobile.png" width="700" height="292">
+                <source srcset="/images/AZERTY%20Global%20Microsoft%20Store.webp" type="image/webp">
+                <img src="/images/AZERTY%20Global%20Microsoft%20Store.png" data-grand="/images/AZERTY%20Global%20Microsoft%20Store.webp" alt="AZERTY Global sur le Microsoft Store" width="1920" height="1080" loading="lazy">
+              </picture>
+              <p><strong>2. Lancez l’application.</strong> Ouvrez AZERTY Global depuis le menu Démarrer.
+              Au premier lancement, la fenêtre de bienvenue s’affiche.</p>
+              <picture><source srcset="/images/Fen%C3%AAtre%20de%20bienvenue%20Application%20Microsoft%20Store.webp" type="image/webp"><img src="/images/Fen%C3%AAtre%20de%20bienvenue%20Application%20Microsoft%20Store.png" alt="Fenêtre de bienvenue d'AZERTY Global au premier lancement" width="528" height="670" loading="lazy"></picture>
+              <p><strong>3. L’icône AG apparaît dans la barre des tâches, près de l’horloge.</strong> Clic droit
+              pour le clavier virtuel, la recherche de caractères, les leçons et les options.</p>
+              <picture><source srcset="/images/Menu%20contextuel%20ic%C3%B4ne%20AG%20Microsoft%20Store.webp" type="image/webp"><img src="/images/Menu%20contextuel%20ic%C3%B4ne%20AG%20Microsoft%20Store.png" alt="Icône AZERTY Global dans la barre des tâches avec menu contextuel" width="544" height="564" loading="lazy"></picture>
+              <p><strong>4. Activez ou suspendez à tout moment</strong> avec
+              <span class="insecable"><kbd>Ctrl</kbd> + <kbd>Maj</kbd> +</span> <span class="insecable"><kbd>Verr.&nbsp;Maj.</kbd></span>, ou clic droit sur l’icône AG.</p>
+              <p><strong>Vérifier&nbsp;:</strong> appuyez sur la touche à droite de la virgule (marquée <kbd>;</kbd> sur AZERTY) — elle doit écrire un point.</p>
+            </div>
+          </details>
 
+          <details class="notice notice--pleine">
+            <summary>Mode d’emploi et vérification SHA-256 — kit entreprise</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1. Téléchargez et décompressez le kit.</strong> {{ telechargements.kit('entreprise').fichier }}
+              ({{ telechargements.tailleLisible(telechargements.kit('entreprise').octets) }}) contient
+              <strong>{{ telechargements.kit('msixbundle').fichier }}</strong>
+              ({{ telechargements.tailleLisible(telechargements.kit('msixbundle').octets) }}), son empreinte
+              <code>.sha256</code>, les modèles <strong>ADMX/ADML</strong> (8&nbsp;stratégies GPO/Intune),
+              une fiche DSI et les supports imprimables.</p>
+              <p><strong>2. Ouvrez {{ telechargements.kit('msixbundle').fichier }}.</strong>
+              Vérifiez que l’éditeur indiqué est <strong>Association pour la Modernisation du Clavier Français</strong>,
+              puis cliquez sur «&nbsp;Installer&nbsp;». En entreprise, autorisez <strong>download.azerty.global</strong>.</p>
+              <p><strong>Empreintes SHA-256</strong> (PowerShell&nbsp;: <code>Get-FileHash .\{{ telechargements.kit('msixbundle').fichier }}</code>)&nbsp;:<br>
+              MSIX&nbsp;: <code>{{ telechargements.kit('msixbundle').sha256 }}</code><br>
+              Kit ZIP&nbsp;: <code>{{ telechargements.kit('entreprise').sha256 }}</code></p>
+              <p><strong>Permission affichée&nbsp;:</strong> «&nbsp;<span lang="en">Uses all system resources</span>&nbsp;» est le libellé standard des applications desktop complètes (clavier, barre des tâches, raccourcis globaux). Aucun texte tapé n’est collecté ni envoyé.</p>
+              <p>Version {{ telechargements.kit('entreprise').version }} — <a href="/nouveautes">notes de version</a>.</p>
+            </div>
+          </details>
 
-        {# Mode d'emploi EXE : l'accordéon « Autre option » du 2026-08-27 a cédé son
-             bouton de téléchargement à la carte le 2026-09-01 (QCM Antoine) et ne garde
-             que les étapes, traitées comme les deux autres canaux. Il conserve l'ancre
-             #exe-classique : cible du lien de /guide et du fragment géré par
-             js/v2/download.js. #}
-        <details class="notice notice--pleine" id="exe-classique">
-          <summary>Mode d’emploi&nbsp;— installateur EXE classique</summary>
-          <div class="notice__contenu prose">
-            <p><strong>1. Dézippez le fichier</strong> — clic droit sur {{ telechargements.kit('windows').fichier }} →
-            «&nbsp;Extraire tout&nbsp;».</p>
-            <p><strong>2. Lancez l’installateur.</strong> Double-cliquez sur AZERTY_Global.exe, vérifiez que
-            «&nbsp;<span lang="en">Add to language bar list</span>&nbsp;» est coché, puis cliquez sur «&nbsp;<span lang="en">Install</span>&nbsp;».</p>
-            <p><strong>3. Vérifiez que c’est actif.</strong> Cliquez sur <strong>FRA</strong> dans la barre
-            des tâches&nbsp;: si «&nbsp;AZERTY Global&nbsp;» apparaît, sélectionnez-le. S’il n’apparaît pas,
-            ajoutez-le via Paramètres → Heure et langue → Langue et région → Français (…) → Options de
-            langue → Ajouter un clavier. Si rien ne se passe, redémarrez l’ordinateur puis réessayez.</p>
-            <p><strong>4. Changez de clavier</strong> avec <span class="insecable"><kbd>Win</kbd> + <kbd>Espace</kbd></span>, ou en
-            cliquant sur <strong>FRA</strong> dans la barre des tâches.</p>
-            <p><strong>Garder AZERTY Global par défaut&nbsp;:</strong> supprimez les anciens claviers
-            devenus inutiles (Paramètres → Heure et langue → Langue et région → Français (…) → Options
-            de langue → Claviers), ou définissez AZERTY Global comme méthode d’entrée par défaut dans
-            Paramètres → Heure et langue → Saisie → Paramètres de clavier avancés →
-            «&nbsp;Remplacer la méthode d’entrée par défaut&nbsp;».</p>
-            <p><strong>Vérifier&nbsp;:</strong> appuyez sur la touche marquée <kbd>;</kbd>&nbsp;— elle doit écrire un point. <a href="/guide">Vérification en une frappe dans le guide</a>.</p>
-            <p><strong>Empreinte SHA-256</strong> ({{ telechargements.kit('windows').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('windows').octets) }})&nbsp;: <code>{{ telechargements.kit('windows').sha256 }}</code></p>
-          </div>
-        </details>
+          <details class="notice notice--pleine" id="exe-classique">
+            <summary>Mode d’emploi et SHA-256 — installateur EXE classique</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1. Dézippez</strong> {{ telechargements.kit('windows').fichier }} → «&nbsp;Extraire tout&nbsp;».</p>
+              <p><strong>2. Lancez AZERTY_Global.exe.</strong> Vérifiez que «&nbsp;<span lang="en">Add to language bar list</span>&nbsp;» est coché, puis cliquez sur «&nbsp;<span lang="en">Install</span>&nbsp;».</p>
+              <p><strong>3. Activez.</strong> Cliquez sur <strong>FRA</strong> dans la barre des tâches et sélectionnez «&nbsp;AZERTY Global&nbsp;» (ou ajoutez-le dans Paramètres → Heure et langue → Langue et région → Français → Options de langue → Ajouter un clavier). Basculez avec <span class="insecable"><kbd>Win</kbd> + <kbd>Espace</kbd></span>.</p>
+              <p><strong>Empreinte SHA-256</strong> ({{ telechargements.kit('windows').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('windows').octets) }})&nbsp;: <code>{{ telechargements.kit('windows').sha256 }}</code></p>
+            </div>
+          </details>
 
-        <details class="notice">
-          <summary>Désinstallation</summary>
-          <div class="notice__contenu prose">
-            <h4>Application Microsoft Store</h4>
-            <p><span class="insecable"><kbd>Win</kbd> + <kbd>I</kbd></span> →
-            Applications → Applications installées → cherchez «&nbsp;AZERTY Global&nbsp;» → Désinstaller
-            (Windows 10&nbsp;: Applications → Applications et fonctionnalités).</p>
-            <h4>Installateur EXE</h4>
-            <p><span class="insecable"><kbd>Win</kbd> + <kbd>I</kbd></span> → Heure et langue →
-            Langue et région → Français (…) → Options de langue → AZERTY Global → Supprimer. Puis relancez
-            l’installateur EXE pour désinstaller complètement.</p>
-          </div>
-        </details>
+          <details class="notice">
+            <summary>Désinstallation</summary>
+            <div class="notice__contenu prose">
+              <h4>Application Microsoft Store</h4>
+              <p><span class="insecable"><kbd>Win</kbd> + <kbd>I</kbd></span> → Applications → Applications installées → «&nbsp;AZERTY Global&nbsp;» → Désinstaller.</p>
+              <h4>Installateur EXE</h4>
+              <p><span class="insecable"><kbd>Win</kbd> + <kbd>I</kbd></span> → Heure et langue → Langue et région → Français (…) → Options de langue → AZERTY Global → Supprimer, puis relancez l’installateur EXE.</p>
+            </div>
+          </details>
 
-        <details class="notice" id="smartscreen-details">
-          <summary>Pourquoi l’installateur EXE peut-il déclencher un avertissement SmartScreen&#8239;?</summary>
-          <div class="notice__contenu prose">
-            <p>
-              SmartScreen peut s’afficher sur l’installateur EXE classique, surtout pour les fichiers
-              récents ou peu diffusés. AZERTY Global est open source et vérifiable sur
-              <a href="https://github.com/AMCF-asso">GitHub</a>,
-              mais la réputation SmartScreen dépend aussi du canal de téléchargement et du volume
-              d’installations.
-            </p>
-            <p>
-              L’installateur EXE copie la disposition dans <code>C:\Windows\System32</code>, là où
-              Windows range ses dispositions de clavier&nbsp;: d’où les droits administrateur.
-            </p>
-            <p>
-              L’application Microsoft Store, elle, ne touche à aucun fichier système, ne demande aucun
-              droit administrateur et ne déclenche aucun avertissement SmartScreen. Si le Store est bloqué,
-              utilisez le MSIX signé ci-dessus.
-            </p>
-            <p><strong>Pour passer l’avertissement&nbsp;:</strong> cliquez sur
-            «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;».</p>
-          </div>
-        </details>
+          <details class="notice" id="smartscreen-details">
+            <summary>Pourquoi l’installateur EXE peut-il déclencher un avertissement SmartScreen&#8239;?</summary>
+            <div class="notice__contenu prose">
+              <p>
+                SmartScreen peut s’afficher sur l’installateur EXE classique, surtout pour les fichiers récents
+                ou peu diffusés. AZERTY Global est libre et vérifiable sur <a href="https://github.com/AMCF-asso">GitHub</a>.
+              </p>
+              <p>
+                L’EXE copie la disposition dans <code>C:\Windows\System32</code> (droits administrateur).
+                L’application Microsoft Store ne touche à aucun fichier système et ne déclenche aucun avertissement.
+                Si le Store est bloqué, utilisez le MSIX signé ci-dessus.
+              </p>
+              <p><strong>Pour passer l’avertissement&nbsp;:</strong> cliquez sur «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;».</p>
+            </div>
+          </details>
+        </div>
       </div>
 
       {# macOS #}
       <div id="os-macos" role="tabpanel" aria-labelledby="tab-macos" tabindex="0" hidden>
         <div class="canaux">
-          <article class="canal">
-            <h3>Installateur macOS</h3>
-            <p class="canal__contexte">macOS 10.12 ou plus récent. Fichier .keylayout à installer manuellement.</p>
-            <a href="{{ telechargements.kit('macos').url }}"
-              id="btn-download-macos"
-              data-mesure="telechargement" data-mesure-os="macos" data-mesure-canal="r2"
-              class="bouton bouton--primaire">Télécharger pour macOS</a>
+          <article class="canal canal--principal">
+            <h2>Installateur macOS</h2>
+            <p class="canal__contexte">macOS&nbsp;10.12 ou plus récent. Fichier .keylayout natif.</p>
+            <ul class="canal__faits">
+              <li>Disposition native <strong>.keylayout</strong> (aucune application résidente)</li>
+              <li>Archive {{ telechargements.tailleLisible(telechargements.kit('macos').octets) }}, sans compte ni télémétrie</li>
+              <li>Bascule rapide depuis la barre des menus (<span class="insecable"><kbd>Ctrl</kbd>+<kbd>Espace</kbd></span>)</li>
+            </ul>
+            <div class="canal__actions">
+              <a href="{{ telechargements.kit('macos').url }}"
+                id="btn-download-macos"
+                data-mesure="telechargement" data-mesure-os="macos" data-mesure-canal="r2"
+                class="bouton bouton--primaire">Télécharger pour macOS</a>
+              <a href="/testeur" class="bouton bouton--secondaire">Essayer en ligne</a>
+            </div>
             {% if telechargements.dispositionAncienne('macos') %}
             <p class="canal__note">Ce fichier installe encore la disposition 2026. La 2026.1 arrive avec l’application 1.3.0.</p>
             {% endif %}
-            <details class="notice">
-              <summary>Instructions d’installation</summary>
-              <div class="notice__contenu prose">
-                <p><strong>1. Ouvrez le Finder.</strong> Dans le menu «&nbsp;Aller&nbsp;», maintenez la touche
-                <kbd>Option</kbd> (Alt) enfoncée, puis cliquez sur «&nbsp;Bibliothèque&nbsp;».</p>
-                <p><strong>2. Accédez au dossier Keyboard Layouts</strong> (créez-le s’il n’existe pas).
-                Chemin complet&nbsp;: <code>~/Library/Keyboard Layouts/</code></p>
-                <p><strong>3. Copiez le fichier AZERTY Global.keylayout</strong> dans ce dossier. Pour tous
-                les utilisateurs&nbsp;: <code>/Library/Keyboard Layouts/</code> (mot de passe administrateur
-                requis).</p>
-                <p><strong>4. Redémarrez votre session</strong> — obligatoire pour que macOS détecte le
-                fichier.</p>
-                <p><strong>5. Activez le clavier&nbsp;:</strong> Réglages Système → Clavier → Entrée de
-                texte → Modifier… → «&nbsp;+&nbsp;» → cherchez dans «&nbsp;Autres&nbsp;» ou
-                «&nbsp;Français&nbsp;» → AZERTY Global → Ajouter (avant macOS 13&nbsp;: Préférences
-                Système → Clavier → Méthodes de saisie).</p>
-                <p><strong>Utilisation&nbsp;:</strong> cliquez sur l’icône de clavier dans la barre des
-                menus et sélectionnez AZERTY Global. Basculez entre claviers avec
-                <kbd>Ctrl</kbd> + <kbd>Espace</kbd> (ou <kbd>Cmd</kbd> + <kbd>Espace</kbd> selon vos
-                réglages).</p>
-                <p><strong>Vérifier&nbsp;:</strong> appuyez sur la touche marquée <kbd>;</kbd>&nbsp;— elle doit écrire un point. <a href="/guide">Vérification en une frappe dans le guide</a>.</p>
-                <p><strong>Empreinte SHA-256</strong> ({{ telechargements.kit('macos').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('macos').octets) }})&nbsp;: <code>{{ telechargements.kit('macos').sha256 }}</code></p>
-              </div>
-            </details>
-            <details class="notice">
-              <summary>Désinstallation</summary>
-              <div class="notice__contenu prose">
-                <p>Réglages Système → Clavier → Entrée de texte → sélectionnez AZERTY Global →
-                «&nbsp;−&nbsp;» (avant macOS 13&nbsp;: Préférences Système → Clavier → Méthodes de
-                saisie). Supprimez ensuite le fichier <code>AZERTY Global.keylayout</code> de
-                <code>~/Library/Keyboard Layouts/</code>, puis redémarrez votre session.</p>
-              </div>
-            </details>
           </article>
+        </div>
+
+        <div class="download-notices">
+          <details class="notice">
+            <summary>Instructions d’installation et SHA-256</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1.</strong> Dans le Finder, menu «&nbsp;Aller&nbsp;» + touche <kbd>Option</kbd> → «&nbsp;Bibliothèque&nbsp;» → dossier <code>~/Library/Keyboard Layouts/</code>.</p>
+              <p><strong>2.</strong> Copiez <code>AZERTY Global.keylayout</code> dans ce dossier (ou <code>/Library/Keyboard Layouts/</code> pour tous les utilisateurs).</p>
+              <p><strong>3.</strong> Redémarrez votre session, puis ajoutez «&nbsp;AZERTY Global&nbsp;» dans Réglages Système → Clavier → Entrée de texte → Modifier… → «&nbsp;+&nbsp;».</p>
+              <p><strong>Empreinte SHA-256</strong> ({{ telechargements.kit('macos').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('macos').octets) }})&nbsp;: <code>{{ telechargements.kit('macos').sha256 }}</code></p>
+            </div>
+          </details>
+          <details class="notice">
+            <summary>Désinstallation</summary>
+            <div class="notice__contenu prose">
+              <p>Retirez AZERTY Global dans Réglages Système → Clavier → Entrée de texte, supprimez <code>AZERTY Global.keylayout</code> de <code>~/Library/Keyboard Layouts/</code>, puis redémarrez votre session.</p>
+            </div>
+          </details>
         </div>
       </div>
 
       {# Linux #}
       <div id="os-linux" role="tabpanel" aria-labelledby="tab-linux" tabindex="0" hidden>
         <div class="canaux">
-          <article class="canal">
-            <h3>Installateur Linux</h3>
+          <article class="canal canal--principal">
+            <h2>Installateur Linux</h2>
             <p class="canal__contexte">Ubuntu, Debian, Fedora, Arch et dérivés — Wayland et X11.</p>
             <ul class="canal__faits">
-              <li>Disposition native <strong>XKB</strong> + <code>~/.XCompose</code> (toutes les touches mortes incluses)</li>
+              <li>Disposition native <strong>XKB</strong> + <code>~/.XCompose</code> (touches mortes incluses)</li>
               <li>Compatible GNOME, KDE Plasma et environnements standards</li>
               <li>Archive {{ telechargements.tailleLisible(telechargements.kit('linux').octets) }}, script d’installation auditable inclus</li>
             </ul>
-            <a href="{{ telechargements.kit('linux').url }}"
-              id="btn-download-linux"
-              data-mesure="telechargement" data-mesure-os="linux" data-mesure-canal="r2"
-              class="bouton bouton--primaire">Télécharger pour Linux</a>
+            <div class="canal__actions">
+              <a href="{{ telechargements.kit('linux').url }}"
+                id="btn-download-linux"
+                data-mesure="telechargement" data-mesure-os="linux" data-mesure-canal="r2"
+                class="bouton bouton--primaire">Télécharger pour Linux</a>
+              <a href="/testeur" class="bouton bouton--secondaire">Essayer en ligne</a>
+            </div>
             {% if telechargements.dispositionAncienne('linux') %}
             <p class="canal__note">Ce fichier installe encore la disposition 2026. La 2026.1 arrive avec l’application 1.3.0.</p>
             {% endif %}
-            <details class="notice">
-              <summary>Instructions d’installation et vérification</summary>
-              <div class="notice__contenu prose">
-                <p><strong>1. Dézippez et ouvrez un terminal</strong> dans le dossier extrait.</p>
-                <p><strong>2. Lancez le script&nbsp;:</strong></p>
-                <p><code>chmod +x install.sh</code><br><code>sudo ./install.sh</code></p>
-                <p><strong>3. Redémarrez votre session</strong> — déconnectez-vous puis reconnectez-vous.</p>
-                <p><strong>4. Activez le clavier.</strong> GNOME / Fedora / Ubuntu&nbsp;: Paramètres →
-                Clavier → Sources de saisie → «&nbsp;+&nbsp;» → trois points en bas de liste → tapez
-                «&nbsp;azerty global&nbsp;» → «&nbsp;Autre&nbsp;» → French (AZERTY Global).
-                KDE / Plasma&nbsp;: Configuration système → Clavier → Dispositions → Ajouter →
-                French (AZERTY Global).</p>
-                <p><strong>Vérifier&nbsp;:</strong> appuyez sur la touche marquée <kbd>;</kbd>&nbsp;— elle doit écrire un point. <a href="/guide">Vérification en une frappe dans le guide</a>.</p>
-                <p><strong>Empreinte SHA-256</strong> ({{ telechargements.kit('linux').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('linux').octets) }})&nbsp;: <code>{{ telechargements.kit('linux').sha256 }}</code></p>
-              </div>
-            </details>
-            <details class="notice">
-              <summary>Désinstallation</summary>
-              <div class="notice__contenu prose">
-                <p>Retirez AZERTY Global de vos sources de saisie, puis supprimez le fichier de la
-                disposition avec <code>sudo rm /usr/share/X11/xkb/symbols/azerty_global</code>. Si
-                besoin, restaurez votre ancien <code>~/.XCompose</code>&nbsp;: l’installation l’a
-                sauvegardé sous <code>~/.XCompose.backup.</code> suivi de la date et de l’heure. Redémarrez
-                ensuite votre session.</p>
-              </div>
-            </details>
           </article>
+        </div>
+
+        <div class="download-notices">
+          <details class="notice">
+            <summary>Instructions d’installation et SHA-256</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1.</strong> Dézippez, ouvrez un terminal dans le dossier extrait et lancez&nbsp;:</p>
+              <p><code>chmod +x install.sh</code><br><code>sudo ./install.sh</code></p>
+              <p><strong>2.</strong> Déconnectez-vous puis reconnectez-vous.</p>
+              <p><strong>3.</strong> Ajoutez «&nbsp;French (AZERTY Global)&nbsp;» dans les paramètres de sources de saisie (GNOME ou KDE).</p>
+              <p><strong>Empreinte SHA-256</strong> ({{ telechargements.kit('linux').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('linux').octets) }})&nbsp;: <code>{{ telechargements.kit('linux').sha256 }}</code></p>
+            </div>
+          </details>
+          <details class="notice">
+            <summary>Désinstallation</summary>
+            <div class="notice__contenu prose">
+              <p>Retirez AZERTY Global de vos sources de saisie, lancez <code>sudo rm /usr/share/X11/xkb/symbols/azerty_global</code>, restaurez si besoin votre sauvegarde <code>~/.XCompose.backup.*</code>, puis redémarrez votre session.</p>
+            </div>
+          </details>
         </div>
       </div>
 
-      {# Aide commune aux trois systèmes (QCM Antoine 2026-08-28) : le bloc a
-           quitté l'onglet Windows ; Désinstallation et SmartScreen, contenus
-           Windows, restent dans l'onglet. #}
-      <h3 class="aide-transverse">Besoin d’aide&#8239;?</h3>
-      <p class="aide-transverse__liens">
-        <a href="/guide">Guide de prise en main</a> ·
-        <a href="/faq">FAQ et dépannage</a> ·
-        <a href="/contact">Contact</a>
+    </div>
+  </section>
+
+  {# 2. Les cinq changements (format plat Avant → Après, cohérent avec l'accueil) #}
+  <section class="section" id="ce-qui-change">
+    <div class="conteneur">
+      <h2>Ce qui change concrètement</h2>
+      <p class="texte-2">
+        Les lettres A à Z ne bougent pas et quelques jours d’usage suffisent pour que les automatismes
+        s’installent. Voici les cinq changements par rapport à l’AZERTY traditionnel de Windows.
+      </p>
+      <ul class="dl-changements-tableau">
+        <li>
+          <span class="dl-changements-avant">Majuscules accentuées impossibles au verrouillage</span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong><a href="/e-aigu-majuscule">É, È, À, Ç</a></strong> avec <kbd>Verr.&nbsp;Maj.</kbd></span>
+        </li>
+        <li>
+          <span class="dl-changements-avant">Point accessible uniquement avec <kbd>Maj</kbd></span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong>Point en accès direct</strong> (<kbd>;</kbd> passe avec <kbd>Maj</kbd>)</span>
+        </li>
+        <li>
+          <span class="dl-changements-avant">Touche <kbd>²</kbd> peu utilisée, <kbd>@</kbd> en bas</span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong><a href="/arobase">@ et #</a></strong> en haut à gauche</span>
+        </li>
+        <li>
+          <span class="dl-changements-avant">Accolades et crochets dispersés</span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong><a href="/dev">{ } [ ] \ |</a></strong> sur la rangée de repos (<kbd>AltGr</kbd>)</span>
+        </li>
+        <li>
+          <span class="dl-changements-avant">Accents étrangers absents</span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong>´ ` ~</strong> sur la touche ù (espagnol, italien, portugais, etc.)</span>
+        </li>
+      </ul>
+      <p class="texte-petit texte-2 canal__note">
+        <a href="/comparatif#methode-comparatif">Méthode du comparatif (99&nbsp;% des frappes inchangées)</a> ·
+        <a href="/testeur">Tester les cinq changements en ligne</a>
       </p>
     </div>
   </section>
 
-  {# Les 5 changements (plan §6.4) — contenu du guide, accordéon accessible #}
-  <section class="section">
-    <div class="conteneur">
-      <h2>Ce qui change concrètement</h2>
-      <div class="prose texte-2">
-        <p>Les lettres A à Z, les lettres accentuées (sauf le ù) et la très grande majorité des symboles
-        ne bougent pas. Voici les cinq changements.</p>
-      </div>
-      <div class="changements">
-        <details class="changement" open>
-          <summary><span class="changement__caracteres" aria-hidden="true">É Ç</span>Verrouillage majuscule intelligent</summary>
-          <div class="changement__contenu prose">
-            <p>Avec <kbd>Verr.&nbsp;Maj.</kbd> activé, les lettres accentuées deviennent majuscules&nbsp;:
-            <span class="insecable"><kbd>é</kbd> → É,</span> <span class="insecable"><kbd>è</kbd> → È,</span>
-            <span class="insecable"><kbd>à</kbd> → À,</span> <span class="insecable"><kbd>ç</kbd> → Ç.</span> La ponctuation et les
-            chiffres ne sont pas affectés. <a href="/e-aigu-majuscule">En savoir plus sur le É</a>.</p>
-          </div>
-        </details>
-        <details class="changement">
-          <summary><span class="changement__caracteres changement__caracteres--grand changement__caracteres--point" aria-hidden="true">.</span>Le point sans Majuscule</summary>
-          <div class="changement__contenu prose">
-            <p>Le point s’écrit sans Majuscule. Le point-virgule passe
-            en <span class="insecable"><kbd>Maj</kbd> + <kbd>;</kbd>.</span></p>
-          </div>
-        </details>
-        <details class="changement">
-          <summary><span class="changement__caracteres" aria-hidden="true">@ <span class="caractere-renforce">#</span></span>Arobase et dièse en haut à gauche</summary>
-          <div class="changement__contenu prose">
-            <p>L’arobase et le dièse prennent l’ancienne touche <kbd>²</kbd>, à gauche du
-            <kbd>1</kbd> — comme sur l’AZERTY de macOS. Le dièse est aussi disponible avec
-            <span class="insecable"><kbd>AltGr</kbd> + <kbd>:</kbd>.</span> <a href="/arobase">La page arobase</a>.</p>
-          </div>
-        </details>
-        <details class="changement">
-          <summary><span class="changement__caracteres" aria-hidden="true">{ }</span>Symboles de programmation sur la rangée de repos</summary>
-          <div class="changement__contenu prose">
-            <p>Sur la rangée de repos avec <kbd>AltGr</kbd>&nbsp;: <kbd>{</kbd> <kbd>}</kbd> sous le majeur
-            et l’index gauche (D, F), <kbd>\</kbd> <kbd>|</kbd> au centre (G, H),
-            <kbd>[</kbd> <kbd>]</kbd> sous l’index et le majeur droit (J, K). Et des accès confortables
-            pour <kbd>~</kbd>, <kbd>`</kbd>, <kbd>^</kbd> et <kbd>#</kbd>.
-            <a href="/dev">La page développeurs</a>.</p>
-          </div>
-        </details>
-        <details class="changement">
-          <summary><span class="changement__caracteres changement__caracteres--grand changement__caracteres--accents" aria-hidden="true">´ ` ~</span>Accents internationaux sur la touche ù</summary>
-          <div class="changement__contenu prose">
-            <p>Le <kbd>ù</kbd> et le <kbd>%</kbd> sont déplacés pour laisser place à l’accent aigu
-            (á, é, í, ó, ú&nbsp;: espagnol, hongrois, etc.), à l’accent grave (à, è, ì, ò, ù — italien,
-            français…) et au tilde (ã, ñ, õ&nbsp;: portugais, espagnol, etc.). Le ù reste accessible via
-            <span class="insecable"><kbd>AltGr</kbd> + <kbd>U</kbd>,</span> le % passe en <span class="insecable"><kbd>Maj</kbd> + <kbd>)</kbd>.</span></p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  {# Familles de caractères : section autonome depuis le 2026-08-28 (QCM Antoine),
-       dans le prolongement des 5 changements ; « Et maintenant ? » ferme la page.
-       Échantillons ramenés à 7 caractères maximum, mêmes critères (QCM du même jour). #}
+  {# 3. Caractères accessibles (grille compacte toujours visible, 11 liens SEO préservés) #}
   <section class="section">
     <div class="conteneur">
       <h2>Les caractères accessibles avec AZERTY&nbsp;Global</h2>
-      <div class="prose texte-2">
-        <p>Au-delà des cinq changements, des familles entières de caractères deviennent accessibles,
-        sans que les lettres de A à Z bougent.</p>
-      </div>
-      {# Glyphes liés à leur page caractère (lot 7, A413) : la grille v1 « Ce que
-           vous pourrez enfin taper » en liait onze. Le nom accessible dit la page. #}
       <ul class="familles">
         <li>
           <strong>Caractères français</strong>
-          <span class="familles__exemples"><a href="/e-aigu-majuscule" aria-label="É majuscule">É</a> <a href="/e-grave-majuscule" aria-label="È majuscule">È</a> <a href="/a-grave-majuscule" aria-label="À majuscule">À</a> Ù <a href="/c-cedille-majuscule" aria-label="Ç majuscule">Ç</a> <a href="/e-dans-l-o" aria-label="Œ, e dans l'o">Œ</a> <a href="/e-dans-l-a" aria-label="Æ, e dans l'a">Æ</a> …</span>
-          <span>Les majuscules accentuées arrivent avec <kbd>Verr.&nbsp;Maj.</kbd>&#8239;;
-          œ et æ sans touche morte.</span>
+          <span class="familles__exemples"><a href="/e-aigu-majuscule" aria-label="É majuscule">É</a> <a href="/e-grave-majuscule" aria-label="È majuscule">È</a> <a href="/a-grave-majuscule" aria-label="À majuscule">À</a> Ù <a href="/c-cedille-majuscule" aria-label="Ç majuscule">Ç</a> <a href="/e-dans-l-o" aria-label="Œ, e dans l'o">Œ</a> <a href="/e-dans-l-a" aria-label="Æ, e dans l'a">Æ</a></span>
+          <span>Majuscules accentuées, œ et æ sans touche morte.</span>
         </li>
         <li>
           <strong>Symboles de programmation</strong>
-          <span class="familles__exemples"><a href="/arobase" aria-label="Arobase @">@</a> # <a href="/accolades" aria-label="Accolades { }">{&nbsp;}</a> <a href="/crochets" aria-label="Crochets [ ]">[&nbsp;]</a> \ …</span>
-          <span>@ et # en haut à gauche&#8239;; le reste sur la rangée de repos,
-          avec <kbd>AltGr</kbd>.</span>
+          <span class="familles__exemples"><a href="/arobase" aria-label="Arobase @">@</a> # <a href="/accolades" aria-label="Accolades { }">{&nbsp;}</a> <a href="/crochets" aria-label="Crochets [ ]">[&nbsp;]</a> \</span>
+          <span>@ et # en haut à gauche&#8239;; rangée de repos avec <kbd>AltGr</kbd>.</span>
         </li>
         <li>
           <strong>Ponctuation française et étrangère</strong>
-          <span class="familles__exemples">. <a href="/guillemets" aria-label="Guillemets « »">«&nbsp;»</a> “ ” <a href="/tiret-cadratin" aria-label="Tiret cadratin —">—</a> ¿ …</span>
-          <span>Guillemets, tirets et ponctuation espagnole avec <kbd>AltGr</kbd>&#8239;; le point
-          en accès direct, sans <kbd>Maj</kbd>.</span>
+          <span class="familles__exemples">. <a href="/guillemets" aria-label="Guillemets « »">«&nbsp;»</a> “ ” <a href="/tiret-cadratin" aria-label="Tiret cadratin —">—</a> ¿</span>
+          <span>Guillemets, tirets et point en accès direct.</span>
         </li>
         <li>
           <strong>Langues européennes et africaines</strong>
-          <span class="familles__exemples">ñ ø č ß å ŋ ɔ …</span>
-          <span>Espagnol, danois, polonais, tchèque, allemand, suédois, roumain,
-          et des langues africaines&nbsp;: plus de 300&nbsp;langues au total avec le grec
-          et le cyrillique.</span>
+          <span class="familles__exemples">ñ ø č ß å ŋ ɔ</span>
+          <span>Plus de 300&nbsp;langues couvertes avec grec et cyrillique.</span>
         </li>
         <li>
           <strong>Alphabet grec</strong>
-          <span class="familles__exemples">α β γ δ π σ Ω …</span>
-          <span>Pour les maths et la physique, du lycée à la recherche. La statistique,
-          l’ingénierie et la finance s’en servent aussi.</span>
+          <span class="familles__exemples">α β γ δ π σ Ω</span>
+          <span>Maths, physique, ingénierie et recherche.</span>
         </li>
         <li>
           <strong>Alphabet cyrillique</strong>
-          <span class="familles__exemples">а б в г д е ж …</span>
-          <span>Russe, ukrainien, biélorusse, bulgare, serbe, macédonien&nbsp;; une seconde touche morte ajoute le kazakh, le mongol, le tatar, le bachkir et le tadjik.</span>
+          <span class="familles__exemples">а б в г д е ж</span>
+          <span>Russe, ukrainien, bulgare, serbe, kazakh, etc.</span>
         </li>
         <li>
-          <strong>Symboles scientifiques, monétaires et divers</strong>
-          <span class="familles__exemples familles__exemples--symboles">∑ ∫ ≠ ∞ ₿ ★ ✈ …</span>
-          <span>Par touches mortes&nbsp;: <span class="insecable"><kbd>AltGr</kbd> + <kbd>=</kbd></span>
-          pour les sciences, <span class="insecable"><kbd>AltGr</kbd> + <kbd>Maj</kbd> + <kbd>$</kbd></span>
-          pour les monnaies, <span class="insecable"><kbd>AltGr</kbd> + <kbd>@</kbd></span> pour les
-          symboles divers.</span>
+          <strong>Sciences, monnaies et divers</strong>
+          <span class="familles__exemples">∑ ∫ ≠ ∞ ₿ ★ ✈</span>
+          <span>Via touches mortes <kbd>AltGr</kbd> + <kbd>=</kbd>, <kbd>$</kbd>, <kbd>@</kbd>.</span>
         </li>
         <li>
           <strong>Alphabet phonétique international</strong>
-          <span class="familles__exemples">ɑ ʃ ʒ ʁ ɥ ɪ ʏ …</span>
-          <span>Par la touche morte <span class="insecable"><kbd>AltGr</kbd> + <kbd>Maj</kbd> + <kbd>à</kbd></span>,
-          pour noter la prononciation.</span>
+          <span class="familles__exemples">ɑ ʃ ʒ ʁ ɥ ɪ ʏ</span>
+          <span>Via <span class="insecable"><kbd>AltGr</kbd> + <kbd>Maj</kbd> + <kbd>à</kbd></span>.</span>
         </li>
       </ul>
       <p class="texte-petit texte-2">
-        Détail par usage&nbsp;: <a href="/dev">développeurs</a>,
-        <a href="/francais-correct">typographie française</a>,
-        <a href="/afrique">langues africaines</a>,
+        Par usage&nbsp;: <a href="/dev">développeurs</a> ·
+        <a href="/francais-correct">typographie française</a> ·
+        <a href="/afrique">langues africaines</a> ·
         <a href="/francais-etranger">français hors de France</a>.
       </p>
     </div>
   </section>
 
-  {# Le bloc AMCF (plan §6.3) vit dans le héros depuis le 2026-08-28 (QCM Antoine). #}
-
-  {# Témoignages (plan §6.6) : deux citations statiques, sources publiques datées #}
+  {# 4. Preuves & gouvernance #}
   <section class="section">
     <div class="conteneur">
-      <h2>Des retours publics</h2>
+      <h2>Preuves et retours publics</h2>
+      {% if adoption.store.total %}
+      <p class="dl-preuve-chiffre">
+        <strong>{{ adoption.nombreLisible(adoption.store.total) }}&nbsp;installations réussies sur le Microsoft Store</strong>
+        du {{ adoption.dateLisible(adoption.store.depuis) }} au {{ adoption.dateLisible(adoption.store.jusquau) }}.
+      </p>
+      {% endif %}
       <div class="temoignages">
         <figure class="temoignage">
           <blockquote>
@@ -659,13 +483,23 @@ eleventyComputed:
           <figcaption>Gelth, informaticien — Twitter, 2023</figcaption>
         </figure>
       </div>
+      <div class="bloc-amcf dl-amcf">
+        <p>
+          AZERTY Global est porté par l’<strong>Association pour la Modernisation du Clavier Français</strong>
+          (AMCF), qui signe les paquets d’installation destinés aux organisations.
+          <a href="/association">Découvrir l’association</a> ·
+          <a href="https://github.com/AMCF-asso">Code public sur GitHub</a> ·
+          <a href="/soutien">Soutenir le projet</a>.
+        </p>
+      </div>
     </div>
   </section>
 
-  {# Aide et suite (plan §6.7) #}
+  {# 5. Matériel & suite #}
   <section class="section">
     <div class="conteneur">
-      <h2>Et maintenant&#8239;?</h2>
+      {% set encartDemandes = "installation" %}{% include "v2/encart-demandes.njk" %}
+      <h2 class="aide-transverse">Et maintenant&#8239;?</h2>
       <div class="etapes-suivantes">
         <a href="/guide" class="etape-suivante">
           <strong>Guide rapide</strong>
@@ -673,7 +507,7 @@ eleventyComputed:
         </a>
         <a href="/testeur" class="etape-suivante">
           <strong>Essayer dans le navigateur</strong>
-          <p>7 défis à la carte avec comparaison en direct, sans rien installer</p>
+          <p>7 défis à la carte avec comparaison en direct</p>
         </a>
         <a href="/faq" class="etape-suivante">
           <strong>Aide et FAQ</strong>

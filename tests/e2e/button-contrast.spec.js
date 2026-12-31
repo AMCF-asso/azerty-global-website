@@ -25,11 +25,9 @@ const pages = [
     { selector: 'main a.bouton--primaire[href="/download"]', label: 'Télécharger', count: 2 }
   ] },
   { route: '/download', themes: ['light', 'dark'], buttons: [
-    { selector: '#btn-download-store', label: 'Télécharger depuis le Microsoft Store', labelsSysteme: { macos: 'Voir l’installation macOS', linux: 'Voir l’installation Linux' } },
     { selector: '#btn-download-store-carte', label: 'Télécharger depuis le Microsoft Store' }
   ] },
   { route: '/en/download', themes: ['light', 'dark'], buttons: [
-    { selector: '#btn-download-store', label: 'Download from the Microsoft Store', labelsSysteme: { macos: 'See macOS installation', linux: 'See Linux installation' } },
     { selector: '#btn-download-store-carte', label: 'Download from the Microsoft Store' }
   ] },
   { route: '/bienvenue', themes: ['light', 'dark'], buttons: [
@@ -91,10 +89,9 @@ for (const viewport of viewports) {
             await page.locator('#tab-windows').click();
             await expect(page.locator('#tab-windows')).toHaveAttribute('aria-selected', 'true');
           }
-          // Some mobile entries expose the desktop relay instead of the Store.
-          // Assert its actual CTA in that case; desktop always requires Store.
-          if (config.route === '/download' && viewport.name === 'mobile' && !await page.locator('#btn-download-store').isVisible()) {
-            targets = [{ selector: '[data-relais-copie]', label: 'Copier le lien' }, ...config.buttons.slice(1)];
+          // On mobile, the relay card appears above the installer. Check it too.
+          if (config.route === '/download' && viewport.name === 'mobile' && await page.locator('[data-relais-copie]').isVisible()) {
+            targets = [{ selector: '[data-relais-copie]', label: 'Copier le lien' }, ...config.buttons];
           }
           expect(targets.length, 'At least one known CTA must be checked').toBeGreaterThan(0);
 

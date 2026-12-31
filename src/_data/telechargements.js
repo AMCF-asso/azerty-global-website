@@ -115,13 +115,14 @@ function kit(id) {
   return trouve;
 }
 
-/* 12923344 → « 12,9 Mo » (décimal, comme les navigateurs et Windows 11 l'affichent
-   au téléchargement ; virgule française, espace insécable avant l'unité). */
-function tailleLisible(octets) {
+/* 12923344 → « 12,9 Mo » (fr) ou « 12.9 MB » (en), décimal comme les
+   navigateurs et Windows 11 l'affichent au téléchargement. */
+function tailleLisible(octets, langue) {
   if (octets === null || octets === undefined) return "";
   const mo = octets / 1e6;
   const texte = mo >= 10 ? mo.toFixed(1) : mo.toFixed(2);
-  return `${texte.replace(".", ",")} Mo`;
+  if (langue === "en") return `${texte}\u00A0MB`;
+  return `${texte.replace(".", ",")}\u00A0Mo`;
 }
 
 /* « La version du kit est-elle au moins X ? » Compare numero par numero

@@ -73,82 +73,38 @@ eleventyComputed:
         }
 ---
 
-  {# English twin of src/pages/download.njk (E1 phase). Same structure, same
-     hooks (ids, data-os, data-mesure-emplacement) so js/v2/download.js and
-     css/v2/download.css serve both languages. Pages without an /en/ version
-     are linked in French with hreflang="fr" and "(in French)" for screen
-     readers (decision of 2026-10-01). #}
-
-  <section class="hero-download" data-mesure-emplacement="heros">
+  {# English twin of src/pages/download.njk — full parity (MB sizes, macOS facts, SHA-256 checksums) #}
+  <section class="hero-download" id="installation" data-mesure-emplacement="installation">
     <div class="conteneur">
-      <div class="hero-download__grille">
-        <div>
-          <h1>Download AZERTY Global</h1>
-          <p class="hero-download__definition">
-            The improved AZERTY keyboard, free and open source. It changes what your keys
-            produce: the letters A to Z stay where they are, and five changes give easier access to
-            punctuation, accented capitals and programming symbols.
-          </p>
-          <p class="hero-download__reco" data-os-reco>Available for Windows, macOS and Linux.</p>
-          <div class="hero-download__actions">
-            <a href="https://apps.microsoft.com/detail/9n4bts43sssz?hl=en-US&amp;gl=FR&amp;cid=website_download_en"
-              id="btn-download-store"
-              class="bouton bouton--primaire" data-cta-principal>Download from the Microsoft Store</a>
-            <a href="/testeur" hreflang="fr" class="bouton bouton--secondaire">Try it online<span class="visuellement-cache"> (in French)</span></a>
-          </div>
-          <p class="hero-download__systemes">
-            <a href="#installation" data-os-target="macos">macOS</a> ·
-            <a href="#installation" data-os-target="linux">Linux</a> ·
-            <a href="/entreprises" hreflang="fr">Install for a business<span class="visuellement-cache"> (in French)</span></a>
-          </p>
-          <div class="bloc-amcf hero-download__amcf">
-            <p>
-              AZERTY Global is backed by the <strong>Association pour la Modernisation du
-              Clavier Français</strong> (AMCF), which signs the installation packages
-              intended for businesses.
-              <a href="/en/association">About the association</a> ·
-              <a href="https://github.com/AMCF-asso">Public code on GitHub</a> ·
-              <a href="/en/support">Support the project</a>.
-            </p>
-          </div>
-        </div>
-        <div class="hero-download__signature" aria-hidden="true">
-          <span class="caractere-signature sig-eacute">É</span>
-          <span class="caractere-signature sig-cedille">Ç</span>
-          <span class="caractere-signature sig-guillemets">«&nbsp;»</span>
-          <span class="caractere-signature sig-arobase">@</span>
-          <span class="caractere-signature sig-accolades">{&nbsp;}</span>
-          <span class="caractere-signature sig-oe">œ</span>
-          <span class="caractere-signature sig-ntilde">ñ</span>
-          <span class="caractere-signature sig-cadratin">—</span>
-          <span class="caractere-signature sig-pi">π</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="installation">
-    <div class="conteneur">
-      <h2>Install on your computer</h2>
-
+      {# Mobile relay: shown at top by download.js on phones #}
       <div class="relais-mobile" id="relais-mobile" data-relais-mobile hidden>
-        <h3 class="texte-corps">On a phone or tablet?</h3>
+        <h2 class="texte-corps">On a phone?</h2>
         <p class="texte-petit texte-2">
-          AZERTY Global installs from a computer. Send yourself the link to this page,
-          then open it from your Windows PC, your Mac or your Linux computer.
+          AZERTY Global installs on a computer. Send yourself this page link and open it on Windows, macOS or Linux.
         </p>
         <div class="relais-mobile__actions">
-          <button type="button" class="bouton bouton--secondaire" data-relais-copie>Copy the link</button>
+          <button type="button" class="bouton bouton--primaire" data-relais-copie>Copy link</button>
           <button type="button" class="bouton bouton--secondaire" data-relais-partage hidden>Send to my computer</button>
+          <a href="/testeur" hreflang="fr" class="bouton bouton--secondaire">Try online<span class="visuellement-cache"> (in French)</span></a>
           <span class="texte-petit texte-2" role="status" data-relais-confirmation></span>
         </div>
       </div>
 
-      <div class="message message--succes prose">
-        <span class="message__titre">Works with your current keyboard</span>
-        <p>AZERTY Global is a software keyboard layout: there is no need to buy a new keyboard.
-        Your current AZERTY keyboard works perfectly.</p>
+      <div class="hero-download__tete">
+        <h1>Download AZERTY Global</h1>
+        <p class="hero-download__definition">
+          A complete French AZERTY layout for your computer. Letters A to Z stay put,
+          99% of keystrokes remain identical — É, Ç, «&nbsp;» and @ become simple.
+        </p>
+        <p class="hero-download__meta">
+          Works on any physical keyboard (on QWERTY, printed keycaps stay unchanged) ·
+          Free, open source EUPL&nbsp;1.2 · No account · Reversible ·
+          <a href="/comparatif#methode-comparatif" hreflang="fr">Method<span class="visuellement-cache"> (in French)</span></a>
+        </p>
       </div>
+
+      <p class="hero-download__reco" data-os-reco>Available for Windows, macOS and Linux.</p>
 
       <div class="selecteur-os" role="tablist" aria-label="Operating system">
         <button class="selecteur-os__onglet" id="tab-windows" role="tab" aria-controls="os-windows" aria-selected="true" data-os="windows">Windows</button>
@@ -156,454 +112,362 @@ eleventyComputed:
         <button class="selecteur-os__onglet" id="tab-linux" role="tab" aria-controls="os-linux" aria-selected="false" tabindex="-1" data-os="linux">Linux</button>
       </div>
 
+      {# Windows #}
       <div id="os-windows" role="tabpanel" aria-labelledby="tab-windows" tabindex="0">
         <div class="canaux canaux--deux">
 
-          <article class="canal">
-            <h3>Microsoft Store app</h3>
+          <article class="canal canal--principal">
+            <h2>Microsoft Store app</h2>
             <p class="canal__contexte">Recommended for a personal computer.</p>
             <ul class="canal__faits">
-              <li>No admin rights required</li>
-              <li>Windows 10 (1809 or later) and Windows 11, x64 and ARM64</li>
-              <li>Interface available in English</li>
-              <li>Built-in virtual keyboard <span class="insecable">(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd>)</span></li>
-              <li>Built-in character search <span class="insecable">(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>)</span></li>
-              <li>Getting-started lessons in the app</li>
-              <li>Instant on and off <span class="insecable">(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+</span><wbr><span class="insecable"><kbd>Caps&nbsp;Lock</kbd>)</span></li>
-              <li>Touches no system files</li>
-              <li>Automatic updates</li>
-              <li>No SmartScreen warning</li>
-              <li>No account, no telemetry</li>
+              <li>No administrator rights required</li>
+              <li>Windows&nbsp;10 (1809 or newer) and Windows&nbsp;11, x64 and ARM64</li>
+              <li>Automatic updates and no SmartScreen warning</li>
+              <li>No account, no telemetry — touches no system files</li>
             </ul>
-            <a href="https://apps.microsoft.com/detail/9n4bts43sssz?hl=en-US&amp;gl=FR&amp;cid=website_download_en"
-              id="btn-download-store-carte"
-              class="bouton bouton--primaire">Download from the Microsoft Store</a>
+            <div class="canal__actions">
+              <a href="https://apps.microsoft.com/detail/9n4bts43sssz?hl=en-US&amp;gl=FR&amp;cid=website_download_en"
+                id="btn-download-store-carte"
+                class="bouton bouton--primaire">Download from the Microsoft Store</a>
+              <a href="/testeur" hreflang="fr" class="bouton bouton--secondaire">Try online<span class="visuellement-cache"> (in French)</span></a>
+            </div>
             <p class="canal__note">
-              After installing, click “Open”: a welcome window guides you, and the AG icon appears
-              in the taskbar, near the clock (if it isn’t there, click the ^ arrow). To find AZERTY Global
-              later, type <strong>AZERTY</strong> in the Start menu.
+              After installing, click “Open”: the <strong>AG</strong> icon appears in the taskbar near the clock.
             </p>
-            <p class="canal__note">
-              Version {{ telechargements.kit('store').version }}: <a href="/nouveautes" hreflang="fr">release notes<span class="visuellement-cache"> (in French)</span></a>.
+            <p class="canal__note canal__note--bas">
+              Version {{ telechargements.kit('store').version }} — <a href="/nouveautes" hreflang="fr">release notes<span class="visuellement-cache"> (in French)</span></a>.
             </p>
           </article>
 
           <div class="canaux__pile">
 
-          <article class="canal">
-            <h3>Business kit: signed MSIX</h3>
-            <p class="canal__contexte">Microsoft Store blocked, managed computer or deployment across a fleet.</p>
-            <ul class="canal__faits">
-              <li>Direct installation for Windows 10 and 11 (x64 and ARM64)</li>
-              <li>Signed by the Association pour la Modernisation du Clavier Français</li>
-              <li>ZIP kit ({{ telechargements.tailleLisible(telechargements.kit('entreprise').octets) }}): signed MSIX, <strong>ADMX/ADML</strong> Group Policy templates (8&nbsp;settings), IT deployment sheet (in French), printable materials</li>
-            </ul>
-            <a href="{{ telechargements.kit('entreprise').url }}"
-              id="btn-download-msix"
-              class="bouton bouton--secondaire">Download the business kit (ZIP)</a>
-            <p class="canal__note">
-              Just want the package itself?
-              <a href="{{ telechargements.kit('msixbundle').url }}">Signed MSIX only (.msixbundle)</a>.
-              On a company computer, ask your IT department to allow
-              <strong>download.azerty.global</strong>.
-            </p>
-            <p class="canal__note">
-              Want to try it on a few computers first?
-              <a href="/pilote" hreflang="fr">Ask for a free pilot<span class="visuellement-cache"> (in French)</span></a>, supported by the AMCF.
-            </p>
-            <p class="canal__note">
-              Version {{ telechargements.kit('entreprise').version }}: <a href="/nouveautes" hreflang="fr">release notes<span class="visuellement-cache"> (in French)</span></a>.
-            </p>
-          </article>
+            <article class="canal canal--compact">
+              <h3>Enterprise kit — signed MSIX</h3>
+              <p class="canal__contexte">Store blocked, managed device or fleet deployment.</p>
+              <a href="{{ telechargements.kit('entreprise').url }}"
+                id="btn-download-msix"
+                class="bouton bouton--secondaire">Download enterprise kit (ZIP)</a>
+              <p class="canal__note">
+                {{ telechargements.tailleLisible(telechargements.kit('entreprise').octets, 'en') }} · Signed by AMCF · GPO ADMX/ADML ·
+                <a href="{{ telechargements.kit('msixbundle').url }}">MSIX only</a> ·
+                <a href="/pilote" hreflang="fr">Free pilot<span class="visuellement-cache"> (in French)</span></a>
+              </p>
+            </article>
 
-          <article class="canal">
-            <h3>Classic EXE installer</h3>
-            <p class="canal__contexte">Computers without the Store, or integration into the Windows language settings.</p>
-            <ul class="canal__faits">
-              <li>Classic installation in the language and keyboard settings</li>
-              <li>Admin rights required</li>
-              <li>SmartScreen may display a warning (<a href="#smartscreen-details">why?</a>)</li>
-            </ul>
-            <a href="{{ telechargements.kit('windows').url }}"
-              id="btn-download-exe"
-              data-mesure="telechargement" data-mesure-os="windows" data-mesure-canal="r2"
-              class="bouton bouton--accent">Download the EXE installer (ZIP)</a>
-            {% if telechargements.dispositionAncienne('windows') %}
-            <p class="canal__note">This file still installs the 2026 layout. 2026.1 arrives with version 1.3.0 of the app.</p>
-            {% endif %}
-          </article>
+            <article class="canal canal--compact">
+              <h3>Classic EXE installer</h3>
+              <p class="canal__contexte">Computers without the Store. Admin rights required.</p>
+              <a href="{{ telechargements.kit('windows').url }}"
+                id="btn-download-exe"
+                data-mesure="telechargement" data-mesure-os="windows" data-mesure-canal="r2"
+                class="bouton bouton--accent">Download EXE installer (ZIP)</a>
+              {% if telechargements.dispositionAncienne('windows') %}
+              <p class="canal__note">This file still installs layout 2026. Layout 2026.1 ships with app 1.3.0.</p>
+              {% endif %}
+              <p class="canal__note">
+                SmartScreen may show a warning (<a href="#smartscreen-details">why?</a>).
+              </p>
+            </article>
 
           </div>
 
         </div>
 
-        <details class="notice notice--pleine">
-          <summary>Step-by-step guide: Microsoft Store app</summary>
-          <div class="notice__contenu prose">
-            <p><strong>1. Install from the Store.</strong> The app installs without a SmartScreen
-            warning and without admin rights.</p>
-            <picture>
-              <source media="(max-width: 479px)" srcset="/images/AZERTY%20Global%20Microsoft%20Store%20mobile.webp" type="image/webp" width="700" height="292">
-              <source media="(max-width: 479px)" srcset="/images/AZERTY%20Global%20Microsoft%20Store%20mobile.png" width="700" height="292">
-              <source srcset="/images/AZERTY%20Global%20Microsoft%20Store.webp" type="image/webp">
-              <img src="/images/AZERTY%20Global%20Microsoft%20Store.png" data-grand="/images/AZERTY%20Global%20Microsoft%20Store.webp" alt="AZERTY Global on the Microsoft Store" width="1920" height="1080" loading="lazy">
-            </picture>
-            <p><strong>2. Launch the app.</strong> Open AZERTY Global from the Start menu.
-            The welcome window appears the first time you launch it. The screenshots show the French interface; the app also comes in English, and you can switch the language in the welcome window or in Settings.</p>
-            <picture><source srcset="/images/Fen%C3%AAtre%20de%20bienvenue%20Application%20Microsoft%20Store.webp" type="image/webp"><img src="/images/Fen%C3%AAtre%20de%20bienvenue%20Application%20Microsoft%20Store.png" alt="AZERTY Global welcome window at first launch (French interface)" width="528" height="670" loading="lazy"></picture>
-            <p><strong>3. The AG icon appears in the taskbar.</strong> Right-click it for the virtual
-            keyboard, character search, lessons and options.</p>
-            <picture><source srcset="/images/Menu%20contextuel%20ic%C3%B4ne%20AG%20Microsoft%20Store.webp" type="image/webp"><img src="/images/Menu%20contextuel%20ic%C3%B4ne%20AG%20Microsoft%20Store.png" alt="AZERTY Global icon in the taskbar with its context menu (French interface)" width="544" height="564" loading="lazy"></picture>
-            <p><strong>4. Turn it on or off at any time</strong> with
-            <span class="insecable"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> +</span> <span class="insecable"><kbd>Caps&nbsp;Lock</kbd></span>, or right-click the AG icon.</p>
-            <p><strong>Check:</strong> press the key marked <kbd>;</kbd>. It should type a period. <a href="/en/guide">One-keystroke check in the guide</a>.</p>
-          </div>
-        </details>
+        <div class="download-liens-bas">
+          <p>
+            Only need standard Windows AZERTY?
+            <a href="https://support.microsoft.com/en-us/windows/manage-the-language-and-keyboard-input-layout-settings-in-windows-12a10cb4-8626-9b77-0ccb-5013e0c7c7a2" rel="noopener">Add a Windows keyboard layout</a>.
+          </p>
+          <p>
+            <a href="/entreprises" hreflang="fr">Businesses<span class="visuellement-cache"> (in French)</span></a> ·
+            <a href="/en/guide">Guide</a> ·
+            <a href="/en/faq">FAQ</a>
+          </p>
+        </div>
 
-        <details class="notice notice--pleine">
-          <summary>Step-by-step guide and verification: business kit</summary>
-          <div class="notice__contenu prose">
-            <p><strong>1. Download and unzip the kit.</strong> {{ telechargements.kit('entreprise').fichier }}
-            contains <strong>{{ telechargements.kit('msixbundle').fichier }}</strong>, a deployment sheet for IT departments (in French) and the
-            printable materials.</p>
-            <p><strong>2. Open {{ telechargements.kit('msixbundle').fichier }}, extracted from the kit.</strong>
-            Windows shows the app installer. Check that the publisher shown is
-            <strong>Association pour la Modernisation du Clavier Français</strong>, then click
-            “Install”.</p>
-            <p>For a stronger check, compare the SHA-256 checksum of the file
-            {{ telechargements.kit('msixbundle').fichier }} (PowerShell:
-            <code>Get-FileHash .\{{ telechargements.kit('msixbundle').fichier }}</code>):
-            <code>{{ telechargements.kit('msixbundle').sha256 }}</code></p>
-            <p><strong>3. Understand the permission shown.</strong> If Windows displays
-            “Uses all system resources”, this is the standard label for full desktop
-            applications: it covers the keyboard, the taskbar icon and the global
-            shortcuts. AZERTY Global does not collect what you type and never transmits your keystrokes.</p>
-            <p><strong>Check:</strong> press the key marked <kbd>;</kbd>. It should type a period. <a href="/en/guide">One-keystroke check in the guide</a>.</p>
-          </div>
-        </details>
+        <div class="download-notices">
+          <details class="notice notice--pleine">
+            <summary>Step-by-step instructions — Microsoft Store app</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1. Install from the Store.</strong> No SmartScreen warning and no admin rights needed.</p>
+              <picture>
+                <source media="(max-width: 479px)" srcset="/images/AZERTY%20Global%20Microsoft%20Store%20mobile.webp" type="image/webp" width="700" height="292">
+                <source media="(max-width: 479px)" srcset="/images/AZERTY%20Global%20Microsoft%20Store%20mobile.png" width="700" height="292">
+                <source srcset="/images/AZERTY%20Global%20Microsoft%20Store.webp" type="image/webp">
+                <img src="/images/AZERTY%20Global%20Microsoft%20Store.png" data-grand="/images/AZERTY%20Global%20Microsoft%20Store.webp" alt="AZERTY Global on the Microsoft Store" width="1920" height="1080" loading="lazy">
+              </picture>
+              <p><strong>2. Open the app</strong> from the Start menu to see the welcome window.</p>
+              <picture><source srcset="/images/Fen%C3%AAtre%20de%20bienvenue%20Application%20Microsoft%20Store.webp" type="image/webp"><img src="/images/Fen%C3%AAtre%20de%20bienvenue%20Application%20Microsoft%20Store.png" alt="AZERTY Global welcome window on first launch" width="528" height="670" loading="lazy"></picture>
+              <p><strong>3. The AG icon appears in the taskbar near the clock.</strong> Right-click for the on-screen keyboard, character finder, lessons and options.</p>
+              <picture><source srcset="/images/Menu%20contextuel%20ic%C3%B4ne%20AG%20Microsoft%20Store.webp" type="image/webp"><img src="/images/Menu%20contextuel%20ic%C3%B4ne%20AG%20Microsoft%20Store.png" alt="AZERTY Global taskbar icon with context menu" width="544" height="564" loading="lazy"></picture>
+              <p><strong>4. Toggle anytime</strong> with <span class="insecable"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> +</span> <span class="insecable"><kbd>Caps&nbsp;Lock</kbd></span>.</p>
+            </div>
+          </details>
 
-        <details class="notice notice--pleine" id="exe-classique">
-          <summary>Step-by-step guide: classic EXE installer</summary>
-          <div class="notice__contenu prose">
-            <p><strong>1. Unzip the file.</strong> Right-click {{ telechargements.kit('windows').fichier }} →
-            “Extract All…”.</p>
-            <p><strong>2. Run the installer.</strong> Double-click AZERTY_Global.exe, make sure
-            “Add to language bar list” is checked, then click “Install”.</p>
-            <p><strong>3. Check that it’s active.</strong> Click <strong>FRA</strong> in the taskbar:
-            if “AZERTY Global” appears, select it. If it doesn’t appear,
-            add it through Settings → Time &amp; language → Language &amp; region → French (…) → Language
-            options → Add a keyboard. If nothing happens, restart the computer and try again.</p>
-            <p><strong>4. Switch keyboards</strong> with <span class="insecable"><kbd>Win</kbd> + <kbd>Space</kbd></span>, or by
-            clicking <strong>FRA</strong> in the taskbar.</p>
-            <p><strong>Keep AZERTY Global as the default:</strong> remove the old keyboards you no longer
-            need (Settings → Time &amp; language → Language &amp; region → French (…) → Language options →
-            Keyboards), or set AZERTY Global as the default input method in
-            Settings → Time &amp; language → Typing → Advanced keyboard settings →
-            “Override for default input method”.</p>
-            <p><strong>Check:</strong> press the key marked <kbd>;</kbd>. It should type a period. <a href="/en/guide">One-keystroke check in the guide</a>.</p>
-          </div>
-        </details>
+          <details class="notice notice--pleine">
+            <summary>Instructions and SHA-256 verification — enterprise kit</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1. Download and unzip.</strong> {{ telechargements.kit('entreprise').fichier }}
+              ({{ telechargements.tailleLisible(telechargements.kit('entreprise').octets, 'en') }}) contains
+              <strong>{{ telechargements.kit('msixbundle').fichier }}</strong>
+              ({{ telechargements.tailleLisible(telechargements.kit('msixbundle').octets, 'en') }}), its
+              <code>.sha256</code> file, <strong>ADMX/ADML</strong> policies (8&nbsp;GPO/Intune settings),
+              an IT brief and printable guides.</p>
+              <p><strong>2. Open {{ telechargements.kit('msixbundle').fichier }}.</strong>
+              Confirm the publisher is <strong>Association pour la Modernisation du Clavier Français</strong>, then click “Install”.
+              In managed networks, allow <strong>download.azerty.global</strong>.</p>
+              <p><strong>SHA-256 checksums</strong> (PowerShell: <code>Get-FileHash .\{{ telechargements.kit('msixbundle').fichier }}</code>):<br>
+              MSIX: <code>{{ telechargements.kit('msixbundle').sha256 }}</code><br>
+              Enterprise ZIP: <code>{{ telechargements.kit('entreprise').sha256 }}</code></p>
+              <p>Version {{ telechargements.kit('entreprise').version }} — <a href="/nouveautes" hreflang="fr">release notes<span class="visuellement-cache"> (in French)</span></a>.</p>
+            </div>
+          </details>
 
-        <details class="notice">
-          <summary>Uninstall</summary>
-          <div class="notice__contenu prose">
-            <h4>Microsoft Store app</h4>
-            <p><span class="insecable"><kbd>Win</kbd> + <kbd>I</kbd></span> →
-            Apps → Installed apps → search for “AZERTY Global” → Uninstall
-            (Windows 10: Apps → Apps &amp; features).</p>
-            <h4>EXE installer</h4>
-            <p><span class="insecable"><kbd>Win</kbd> + <kbd>I</kbd></span> → Time &amp; language →
-            Language &amp; region → French (…) → Language options → AZERTY Global → Remove. Then run
-            the EXE installer again to uninstall completely.</p>
-          </div>
-        </details>
+          <details class="notice notice--pleine" id="exe-classique">
+            <summary>Instructions and SHA-256 — classic EXE installer</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1. Unzip</strong> {{ telechargements.kit('windows').fichier }} → “Extract all”.</p>
+              <p><strong>2. Run AZERTY_Global.exe.</strong> Ensure “Add to language bar list” is checked, then click “Install”.</p>
+              <p><strong>3. Activate.</strong> Select “AZERTY Global” from the taskbar language switcher (or Settings → Time &amp; language → Language &amp; region → French → Language options → Add a keyboard). Switch with <span class="insecable"><kbd>Win</kbd> + <kbd>Space</kbd></span>.</p>
+              <p><strong>SHA-256 checksum</strong> ({{ telechargements.kit('windows').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('windows').octets, 'en') }}): <code>{{ telechargements.kit('windows').sha256 }}</code></p>
+            </div>
+          </details>
 
-        <details class="notice" id="smartscreen-details">
-          <summary>Why can the EXE installer trigger a SmartScreen warning?</summary>
-          <div class="notice__contenu prose">
-            <p>
-              SmartScreen can appear on the classic EXE installer, especially for recent or
-              rarely downloaded files. AZERTY Global is open source and can be checked on
-              <a href="https://github.com/AMCF-asso">GitHub</a>,
-              but SmartScreen reputation also depends on the download channel and the number
-              of installations.
-            </p>
-            <p>
-              The EXE installer copies the layout into <code>C:\Windows\System32</code>, where
-              Windows stores its keyboard layouts: that is why it needs admin rights.
-            </p>
-            <p>
-              The Microsoft Store app touches no system files, asks for no admin rights and triggers
-              no SmartScreen warning. If the Store is blocked, use the signed MSIX above.
-            </p>
-            <p><strong>To get past the warning:</strong> click
-            “More info”, then “Run anyway”.</p>
-          </div>
-        </details>
+          <details class="notice">
+            <summary>Uninstalling</summary>
+            <div class="notice__contenu prose">
+              <h4>Microsoft Store app</h4>
+              <p><span class="insecable"><kbd>Win</kbd> + <kbd>I</kbd></span> → Apps → Installed apps → “AZERTY Global” → Uninstall.</p>
+              <h4>Classic EXE installer</h4>
+              <p><span class="insecable"><kbd>Win</kbd> + <kbd>I</kbd></span> → Time &amp; language → Language &amp; region → French (…) → Language options → AZERTY Global → Remove, then rerun the EXE installer.</p>
+            </div>
+          </details>
+
+          <details class="notice" id="smartscreen-details">
+            <summary>Why may the EXE installer show a SmartScreen warning?</summary>
+            <div class="notice__contenu prose">
+              <p>SmartScreen can trigger on classic EXE installers with fewer downloads. AZERTY Global is open source on <a href="https://github.com/AMCF-asso">GitHub</a>.</p>
+              <p>The EXE copies the layout into <code>C:\Windows\System32</code> (admin rights). The Microsoft Store app touches no system files and shows no warning. If the Store is blocked, use the signed MSIX above.</p>
+              <p><strong>To continue:</strong> click “More info”, then “Run anyway”.</p>
+            </div>
+          </details>
+        </div>
       </div>
 
+      {# macOS #}
       <div id="os-macos" role="tabpanel" aria-labelledby="tab-macos" tabindex="0" hidden>
         <div class="canaux">
-          <article class="canal">
-            <h3>macOS installer</h3>
-            <p class="canal__contexte">macOS 10.12 or later. A .keylayout file to install manually.</p>
-            <a href="{{ telechargements.kit('macos').url }}"
-              id="btn-download-macos"
-              data-mesure="telechargement" data-mesure-os="macos" data-mesure-canal="r2"
-              class="bouton bouton--primaire">Download for macOS</a>
+          <article class="canal canal--principal">
+            <h2>macOS installer</h2>
+            <p class="canal__contexte">macOS&nbsp;10.12 or newer. Native .keylayout file.</p>
+            <ul class="canal__faits">
+              <li>Native <strong>.keylayout</strong> layout (no background app)</li>
+              <li>Archive {{ telechargements.tailleLisible(telechargements.kit('macos').octets, 'en') }}, no account or telemetry</li>
+              <li>Quick switching from the menu bar (<span class="insecable"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span>)</li>
+            </ul>
+            <div class="canal__actions">
+              <a href="{{ telechargements.kit('macos').url }}"
+                id="btn-download-macos"
+                data-mesure="telechargement" data-mesure-os="macos" data-mesure-canal="r2"
+                class="bouton bouton--primaire">Download for macOS</a>
+              <a href="/testeur" hreflang="fr" class="bouton bouton--secondaire">Try online<span class="visuellement-cache"> (in French)</span></a>
+            </div>
             {% if telechargements.dispositionAncienne('macos') %}
-            <p class="canal__note">This file still installs the 2026 layout. 2026.1 arrives with version 1.3.0 of the app.</p>
+            <p class="canal__note">This file still installs layout 2026. Layout 2026.1 ships with app 1.3.0.</p>
             {% endif %}
-            <details class="notice">
-              <summary>Installation instructions</summary>
-              <div class="notice__contenu prose">
-                <p><strong>1. Open the Finder.</strong> In the “Go” menu, hold down the
-                <kbd>Option</kbd> (Alt) key, then click “Library”.</p>
-                <p><strong>2. Open the Keyboard Layouts folder</strong> (create it if it doesn’t exist).
-                Full path: <code>~/Library/Keyboard Layouts/</code></p>
-                <p><strong>3. Copy the file AZERTY Global.keylayout</strong> into that folder. For all
-                users: <code>/Library/Keyboard Layouts/</code> (administrator password
-                required).</p>
-                <p><strong>4. Log out and back in.</strong> This is required for macOS to detect the
-                file.</p>
-                <p><strong>5. Add the keyboard:</strong> System Settings → Keyboard → Text Input →
-                Edit… → “+” → look under “Others” or
-                “French” → AZERTY Global → Add (before macOS 13: System
-                Preferences → Keyboard → Input Sources).</p>
-                <p><strong>Usage:</strong> click the keyboard icon in the menu bar
-                and select AZERTY Global. Switch between keyboards with
-                <kbd>Ctrl</kbd> + <kbd>Space</kbd> (or <kbd>Cmd</kbd> + <kbd>Space</kbd> depending on your
-                settings).</p>
-                <p><strong>Check:</strong> press the key marked <kbd>;</kbd>. It should type a period. <a href="/en/guide">One-keystroke check in the guide</a>.</p>
-              </div>
-            </details>
-            <details class="notice">
-              <summary>Uninstall</summary>
-              <div class="notice__contenu prose">
-                <p>System Settings → Keyboard → Text Input → select AZERTY Global →
-                “−” (before macOS 13: System Preferences → Keyboard → Input
-                Sources). Then delete the file <code>AZERTY Global.keylayout</code> from
-                <code>~/Library/Keyboard Layouts/</code>, and log out and back in.</p>
-              </div>
-            </details>
           </article>
+        </div>
+
+        <div class="download-notices">
+          <details class="notice">
+            <summary>Install instructions and SHA-256</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1.</strong> In Finder, hold <kbd>Option</kbd> in the “Go” menu → “Library” → <code>~/Library/Keyboard Layouts/</code>.</p>
+              <p><strong>2.</strong> Copy <code>AZERTY Global.keylayout</code> into that folder (or <code>/Library/Keyboard Layouts/</code> for all users).</p>
+              <p><strong>3.</strong> Log out and back in, then add “AZERTY Global” in System Settings → Keyboard → Input Sources → Edit… → “+”.</p>
+              <p><strong>SHA-256 checksum</strong> ({{ telechargements.kit('macos').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('macos').octets, 'en') }}): <code>{{ telechargements.kit('macos').sha256 }}</code></p>
+            </div>
+          </details>
+          <details class="notice">
+            <summary>Uninstalling</summary>
+            <div class="notice__contenu prose">
+              <p>Remove AZERTY Global from System Settings → Keyboard → Input Sources, delete <code>AZERTY Global.keylayout</code> from <code>~/Library/Keyboard Layouts/</code>, and log out and back in.</p>
+            </div>
+          </details>
         </div>
       </div>
 
+      {# Linux #}
       <div id="os-linux" role="tabpanel" aria-labelledby="tab-linux" tabindex="0" hidden>
         <div class="canaux">
-          <article class="canal">
-            <h3>Linux installer</h3>
+          <article class="canal canal--principal">
+            <h2>Linux installer</h2>
             <p class="canal__contexte">Ubuntu, Debian, Fedora, Arch and derivatives — Wayland and X11.</p>
             <ul class="canal__faits">
-              <li>Native <strong>XKB</strong> layout + <code>~/.XCompose</code> (all dead keys included)</li>
-              <li>Works on GNOME, KDE Plasma and standard desktops</li>
-              <li>Archive ({{ telechargements.tailleLisible(telechargements.kit('linux').octets) }}), auditable installation script included</li>
+              <li>Native <strong>XKB</strong> layout + <code>~/.XCompose</code> (dead keys included)</li>
+              <li>Works with GNOME, KDE Plasma and standard desktops</li>
+              <li>Archive {{ telechargements.tailleLisible(telechargements.kit('linux').octets, 'en') }}, auditable install script included</li>
             </ul>
-            <a href="{{ telechargements.kit('linux').url }}"
-              id="btn-download-linux"
-              data-mesure="telechargement" data-mesure-os="linux" data-mesure-canal="r2"
-              class="bouton bouton--primaire">Download for Linux</a>
+            <div class="canal__actions">
+              <a href="{{ telechargements.kit('linux').url }}"
+                id="btn-download-linux"
+                data-mesure="telechargement" data-mesure-os="linux" data-mesure-canal="r2"
+                class="bouton bouton--primaire">Download for Linux</a>
+              <a href="/testeur" hreflang="fr" class="bouton bouton--secondaire">Try online<span class="visuellement-cache"> (in French)</span></a>
+            </div>
             {% if telechargements.dispositionAncienne('linux') %}
-            <p class="canal__note">This file still installs the 2026 layout. 2026.1 arrives with version 1.3.0 of the app.</p>
+            <p class="canal__note">This file still installs layout 2026. Layout 2026.1 ships with app 1.3.0.</p>
             {% endif %}
-            <details class="notice">
-              <summary>Installation instructions and checksum</summary>
-              <div class="notice__contenu prose">
-                <p><strong>1. Unzip and open a terminal</strong> in the extracted folder.</p>
-                <p><strong>2. Run the script:</strong></p>
-                <p><code>chmod +x install.sh</code><br><code>sudo ./install.sh</code></p>
-                <p><strong>3. Log out and back in</strong>, or restart.</p>
-                <p><strong>4. Add the keyboard.</strong> GNOME / Fedora / Ubuntu: Settings →
-                Keyboard → Input Sources → “+” → three dots at the bottom of the list → type
-                “azerty global” → “Other” → French (AZERTY Global).
-                KDE / Plasma: System Settings → Keyboard → Layouts → Add →
-                French (AZERTY Global).</p>
-                <p><strong>Check:</strong> press the key marked <kbd>;</kbd>. It should type a period. <a href="/en/guide">One-keystroke check in the guide</a>.</p>
-                <p><strong>SHA-256</strong> ({{ telechargements.kit('linux').fichier }}): <code>{{ telechargements.kit('linux').sha256 }}</code></p>
-              </div>
-            </details>
-            <details class="notice">
-              <summary>Uninstall</summary>
-              <div class="notice__contenu prose">
-                <p>Remove AZERTY Global from your input sources, then delete the layout file
-                with <code>sudo rm /usr/share/X11/xkb/symbols/azerty_global</code>. If
-                needed, restore your previous <code>~/.XCompose</code>: the installation backed it up
-                as <code>~/.XCompose.backup.</code> followed by the date and time. Then log out
-                and back in.</p>
-              </div>
-            </details>
           </article>
+        </div>
+
+        <div class="download-notices">
+          <details class="notice">
+            <summary>Install instructions and SHA-256</summary>
+            <div class="notice__contenu prose">
+              <p><strong>1.</strong> Unzip, open a terminal in the extracted folder and run:</p>
+              <p><code>chmod +x install.sh</code><br><code>sudo ./install.sh</code></p>
+              <p><strong>2.</strong> Log out and back in.</p>
+              <p><strong>3.</strong> Add “French (AZERTY Global)” in your desktop keyboard input sources (GNOME or KDE).</p>
+              <p><strong>SHA-256 checksum</strong> ({{ telechargements.kit('linux').fichier }}, {{ telechargements.tailleLisible(telechargements.kit('linux').octets, 'en') }}): <code>{{ telechargements.kit('linux').sha256 }}</code></p>
+            </div>
+          </details>
+          <details class="notice">
+            <summary>Uninstalling</summary>
+            <div class="notice__contenu prose">
+              <p>Remove AZERTY Global from your input sources, run <code>sudo rm /usr/share/X11/xkb/symbols/azerty_global</code>, restore your <code>~/.XCompose.backup.*</code> if needed, and log out and back in.</p>
+            </div>
+          </details>
         </div>
       </div>
 
-      <h3 class="aide-transverse">Need help?</h3>
-      <p class="aide-transverse__liens">
-        <a href="/en/guide">Quick guide</a> ·
-        <a href="/en/faq">FAQ and troubleshooting</a> ·
-        <a href="/en/contact">Contact</a>
+    </div>
+  </section>
+
+  {# 2. The five changes (flat Before -> After rows) #}
+  <section class="section" id="what-changes">
+    <div class="conteneur">
+      <h2>What changes</h2>
+      <p class="texte-2">
+        Letters A to Z stay put, and a few days of use are enough to adjust. Here are the five changes compared to traditional Windows AZERTY.
+      </p>
+      <ul class="dl-changements-tableau">
+        <li>
+          <span class="dl-changements-avant">Accented capitals impossible with Caps Lock</span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong><a href="/e-aigu-majuscule" hreflang="fr">É, È, À, Ç</a></strong> with <kbd>Caps&nbsp;Lock</kbd></span>
+        </li>
+        <li>
+          <span class="dl-changements-avant">Period requires <kbd>Shift</kbd></span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong>Direct period</strong> (<kbd>;</kbd> moves to <kbd>Shift</kbd>)</span>
+        </li>
+        <li>
+          <span class="dl-changements-avant"><kbd>²</kbd> key rarely used, <kbd>@</kbd> at bottom</span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong><a href="/arobase" hreflang="fr">@ and #</a></strong> at top left</span>
+        </li>
+        <li>
+          <span class="dl-changements-avant">Braces and brackets scattered</span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong><a href="/dev" hreflang="fr">{ } [ ] \ |</a></strong> on the home row (<kbd>AltGr</kbd>)</span>
+        </li>
+        <li>
+          <span class="dl-changements-avant">Foreign accents missing</span>
+          <span class="dl-changements-fleche" aria-hidden="true">→</span>
+          <span class="dl-changements-apres"><strong>´ ` ~</strong> on the ù key (Spanish, Italian, Portuguese, etc.)</span>
+        </li>
+      </ul>
+      <p class="texte-petit texte-2 canal__note">
+        <a href="/comparatif#methode-comparatif" hreflang="fr">Comparison method (99% unchanged keystrokes)<span class="visuellement-cache"> (in French)</span></a> ·
+        <a href="/testeur" hreflang="fr">Try the five changes online<span class="visuellement-cache"> (in French)</span></a>
       </p>
     </div>
   </section>
 
+  {# 3. Character families (compact grid, links preserved) #}
   <section class="section">
     <div class="conteneur">
-      <h2>What changes in practice</h2>
-      <div class="prose texte-2">
-        <p>The letters A to Z, the accented letters (except ù) and the vast majority of symbols
-        stay where they are. Here are the five changes.</p>
-      </div>
-      <div class="changements">
-        <details class="changement" open>
-          <summary><span class="changement__caracteres" aria-hidden="true">É Ç</span>Smart Caps Lock</summary>
-          <div class="changement__contenu prose">
-            <p>With <kbd>Caps&nbsp;Lock</kbd> on, accented letters become capitals:
-            <span class="insecable"><kbd>é</kbd> → É,</span> <span class="insecable"><kbd>è</kbd> → È,</span>
-            <span class="insecable"><kbd>à</kbd> → À,</span> <span class="insecable"><kbd>ç</kbd> → Ç.</span> Punctuation and
-            numbers are not affected. <a href="/e-aigu-majuscule" hreflang="fr">More about the capital É<span class="visuellement-cache"> (in French)</span></a>.</p>
-          </div>
-        </details>
-        <details class="changement">
-          <summary><span class="changement__caracteres changement__caracteres--grand changement__caracteres--point" aria-hidden="true">.</span>The period without Shift</summary>
-          <div class="changement__contenu prose">
-            <p>The period types without <kbd>Shift</kbd>. The semicolon moves
-            to <span class="insecable"><kbd>Shift</kbd> + <kbd>;</kbd>.</span></p>
-          </div>
-        </details>
-        <details class="changement">
-          <summary><span class="changement__caracteres" aria-hidden="true">@ <span class="caractere-renforce">#</span></span>At sign and hash at the top left</summary>
-          <div class="changement__contenu prose">
-            <p>The at sign and the hash take over the former <kbd>²</kbd> key, to the left of the
-            <kbd>1</kbd>, as on the macOS AZERTY. The hash is also available with
-            <span class="insecable"><kbd>AltGr</kbd> + <kbd>:</kbd>.</span> <a href="/arobase" hreflang="fr">The at sign page<span class="visuellement-cache"> (in French)</span></a>.</p>
-          </div>
-        </details>
-        <details class="changement">
-          <summary><span class="changement__caracteres" aria-hidden="true">{ }</span>Programming symbols on the home row</summary>
-          <div class="changement__contenu prose">
-            <p>On the home row with <kbd>AltGr</kbd>: <kbd>{</kbd> <kbd>}</kbd> under the left middle
-            and index fingers (D, F), <kbd>\</kbd> <kbd>|</kbd> in the center (G, H),
-            <kbd>[</kbd> <kbd>]</kbd> under the right index and middle fingers (J, K). Plus comfortable access
-            to <kbd>~</kbd>, <kbd>`</kbd>, <kbd>^</kbd> and <kbd>#</kbd>.
-            <a href="/dev" hreflang="fr">The developers page<span class="visuellement-cache"> (in French)</span></a>.</p>
-          </div>
-        </details>
-        <details class="changement">
-          <summary><span class="changement__caracteres changement__caracteres--grand changement__caracteres--accents" aria-hidden="true">´ ` ~</span>International accents on the ù key</summary>
-          <div class="changement__contenu prose">
-            <p>The <kbd>ù</kbd> and <kbd>%</kbd> move to make room for the acute accent
-            (á, é, í, ó, ú: Spanish, Hungarian, etc.), the grave accent (à, è, ì, ò, ù: Italian,
-            French, etc.) and the tilde (ã, ñ, õ: Portuguese, Spanish, etc.). The ù stays available with
-            <span class="insecable"><kbd>AltGr</kbd> + <kbd>U</kbd>,</span> and the % moves to <span class="insecable"><kbd>Shift</kbd> + <kbd>)</kbd>.</span></p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="conteneur">
-      <h2>The characters you can type with AZERTY&nbsp;Global</h2>
-      <div class="prose texte-2">
-        <p>Beyond the five changes, whole families of characters become accessible,
-        and the letters A to Z stay where they are.
-        Linked characters open a page in French.</p>
-      </div>
+      <h2>Characters accessible with AZERTY&nbsp;Global</h2>
       <ul class="familles">
         <li>
           <strong>French characters</strong>
-          <span class="familles__exemples"><a href="/e-aigu-majuscule" hreflang="fr" aria-label="Capital É (in French)">É</a> <a href="/e-grave-majuscule" hreflang="fr" aria-label="Capital È (in French)">È</a> <a href="/a-grave-majuscule" hreflang="fr" aria-label="Capital À (in French)">À</a> Ù <a href="/c-cedille-majuscule" hreflang="fr" aria-label="Capital Ç (in French)">Ç</a> <a href="/e-dans-l-o" hreflang="fr" aria-label="Œ, e in the o (in French)">Œ</a> <a href="/e-dans-l-a" hreflang="fr" aria-label="Æ, e in the a (in French)">Æ</a> …</span>
-          <span>Accented capitals come with <kbd>Caps&nbsp;Lock</kbd>;
-          œ and æ without a dead key.</span>
+          <span class="familles__exemples"><a href="/e-aigu-majuscule" hreflang="fr" aria-label="Capital E acute">É</a> <a href="/e-grave-majuscule" hreflang="fr" aria-label="Capital E grave">È</a> <a href="/a-grave-majuscule" hreflang="fr" aria-label="Capital A grave">À</a> Ù <a href="/c-cedille-majuscule" hreflang="fr" aria-label="Capital C cedilla">Ç</a> <a href="/e-dans-l-o" hreflang="fr" aria-label="OE ligature">Œ</a> <a href="/e-dans-l-a" hreflang="fr" aria-label="AE ligature">Æ</a></span>
+          <span>Accented capitals, œ and æ without dead keys.</span>
         </li>
         <li>
           <strong>Programming symbols</strong>
-          <span class="familles__exemples"><a href="/arobase" hreflang="fr" aria-label="At sign @ (in French)">@</a> # <a href="/accolades" hreflang="fr" aria-label="Curly braces { } (in French)">{&nbsp;}</a> <a href="/crochets" hreflang="fr" aria-label="Square brackets [ ] (in French)">[&nbsp;]</a> \ …</span>
-          <span>@ and # at the top left; the rest on the home row,
-          with <kbd>AltGr</kbd>.</span>
+          <span class="familles__exemples"><a href="/arobase" hreflang="fr" aria-label="At sign @">@</a> # <a href="/accolades" hreflang="fr" aria-label="Curly braces { }">{&nbsp;}</a> <a href="/crochets" hreflang="fr" aria-label="Square brackets [ ]">[&nbsp;]</a> \</span>
+          <span>@ and # top left; home row with <kbd>AltGr</kbd>.</span>
         </li>
         <li>
-          <strong>French and international punctuation</strong>
-          <span class="familles__exemples">. <a href="/guillemets" hreflang="fr" aria-label="French quotation marks « » (in French)">«&nbsp;»</a> “ ” <a href="/tiret-cadratin" hreflang="fr" aria-label="Em dash — (in French)">—</a> ¿ …</span>
-          <span>Quotation marks, dashes and Spanish punctuation with <kbd>AltGr</kbd>; the period
-          is direct, without <kbd>Shift</kbd>.</span>
+          <strong>French &amp; foreign punctuation</strong>
+          <span class="familles__exemples">. <a href="/guillemets" hreflang="fr" aria-label="French quotes « »">«&nbsp;»</a> “ ” <a href="/tiret-cadratin" hreflang="fr" aria-label="Em dash —">—</a> ¿</span>
+          <span>Guillemets, dashes and direct period.</span>
         </li>
         <li>
-          <strong>European and African languages</strong>
-          <span class="familles__exemples">ñ ø č ß å ŋ ɔ …</span>
-          <span>Spanish, Danish, Polish, Czech, German, Swedish, Romanian
-          and African languages: more than 300&nbsp;languages in total, counting Greek
-          and Cyrillic.</span>
+          <strong>European &amp; African languages</strong>
+          <span class="familles__exemples">ñ ø č ß å ŋ ɔ</span>
+          <span>Over 300 languages including Greek and Cyrillic.</span>
         </li>
         <li>
           <strong>Greek alphabet</strong>
-          <span class="familles__exemples">α β γ δ π σ Ω …</span>
-          <span>For math and physics, from high school to research. Statistics,
-          engineering and finance use it too.</span>
+          <span class="familles__exemples">α β γ δ π σ Ω</span>
+          <span>Maths, physics, engineering and research.</span>
         </li>
         <li>
           <strong>Cyrillic alphabet</strong>
-          <span class="familles__exemples">а б в г д е ж …</span>
-          <span>Russian, Ukrainian, Belarusian, Bulgarian, Serbian and Macedonian; a second dead key adds Kazakh, Mongolian, Tatar, Bashkir and Tajik.</span>
+          <span class="familles__exemples">а б в г д е ж</span>
+          <span>Russian, Ukrainian, Bulgarian, Serbian, Kazakh, etc.</span>
         </li>
         <li>
-          <strong>Scientific, currency and miscellaneous symbols</strong>
-          <span class="familles__exemples familles__exemples--symboles">∑ ∫ ≠ ∞ ₿ ★ ✈ …</span>
-          <span>Through dead keys: <span class="insecable"><kbd>AltGr</kbd> + <kbd>=</kbd></span>
-          for science, <span class="insecable"><kbd>AltGr</kbd> + <kbd>Shift</kbd> + <kbd>$</kbd></span>
-          for currencies, <span class="insecable"><kbd>AltGr</kbd> + <kbd>@</kbd></span> for
-          miscellaneous symbols.</span>
+          <strong>Science, currencies &amp; symbols</strong>
+          <span class="familles__exemples">∑ ∫ ≠ ∞ ₿ ★ ✈</span>
+          <span>Via dead keys <kbd>AltGr</kbd> + <kbd>=</kbd>, <kbd>$</kbd>, <kbd>@</kbd>.</span>
         </li>
         <li>
-          <strong>International Phonetic Alphabet</strong>
-          <span class="familles__exemples">ɑ ʃ ʒ ʁ ɥ ɪ ʏ …</span>
-          <span>Through the dead key <span class="insecable"><kbd>AltGr</kbd> + <kbd>Shift</kbd> + <kbd>à</kbd></span>,
-          to write down pronunciation.</span>
+          <strong>IPA phonetic alphabet</strong>
+          <span class="familles__exemples">ɑ ʃ ʒ ʁ ɥ ɪ ʏ</span>
+          <span>Via <span class="insecable"><kbd>AltGr</kbd> + <kbd>Shift</kbd> + <kbd>à</kbd></span>.</span>
         </li>
       </ul>
-      <p class="texte-petit texte-2">
-        Details by use: <a href="/dev" hreflang="fr">developers<span class="visuellement-cache"> (in French)</span></a>,
-        <a href="/en/french-typography">French typography</a>,
-        <a href="/afrique" hreflang="fr">African languages<span class="visuellement-cache"> (in French)</span></a>,
-        <a href="/francais-etranger" hreflang="fr">French outside France<span class="visuellement-cache"> (in French)</span></a>.
-      </p>
     </div>
   </section>
 
+  {# 4. Proof & governance #}
   <section class="section">
     <div class="conteneur">
-      <h2>Public feedback</h2>
-      <div class="temoignages">
-        <figure class="temoignage">
-          <blockquote>
-            <p>“Truly packed with good changes that improve the keyboard day to day.
-            I don’t understand why this isn’t the default AZERTY.”</p>
-          </blockquote>
-          <figcaption>Seyhan, physician, SourceForge review, March&nbsp;2024. Translated from French.</figcaption>
-        </figure>
-        <figure class="temoignage">
-          <blockquote>
-            <p>“It barely differs from the classic AZERTY, so adjusting is super fast. But it
-            improves everything else: Smart Caps Lock, foreign-language accents,
-            accessible symbols… 2 days and I had adopted it.”</p>
-          </blockquote>
-          <figcaption>Gelth, IT professional, Twitter, 2023. Translated from French.</figcaption>
-        </figure>
+      <h2>Adoption and public feedback</h2>
+      {% if adoption.store.total %}
+      <p class="dl-preuve-chiffre">
+        <strong>{{ adoption.nombreLisible(adoption.store.total) }}&nbsp;successful Microsoft Store installs</strong>
+        ({{ adoption.store.depuis }} to {{ adoption.store.jusquau }}).
+      </p>
+      {% endif %}
+      <div class="bloc-amcf dl-amcf">
+        <p>
+          AZERTY Global is backed by the <strong>Association pour la Modernisation du Clavier Français</strong>
+          (AMCF), which signs the installation packages intended for organizations.
+          <a href="/en/association">About the association</a> ·
+          <a href="https://github.com/AMCF-asso">Public code on GitHub</a> ·
+          <a href="/en/support">Support the project</a>.
+        </p>
       </div>
     </div>
   </section>
 
+  {# 5. Next steps #}
   <section class="section">
     <div class="conteneur">
-      <h2>What’s next?</h2>
+      <h2>What next?</h2>
       <div class="etapes-suivantes">
         <a href="/en/guide" class="etape-suivante">
           <strong>Quick guide</strong>
           <p>Get started after installing</p>
         </a>
         <a href="/testeur" hreflang="fr" class="etape-suivante">
-          <strong>Try it in your browser<span class="visuellement-cache"> (in French)</span></strong>
-          <p>7 à-la-carte challenges with live comparison, nothing to install</p>
+          <strong>Try in the browser</strong>
+          <p>7 optional challenges with live comparison</p>
         </a>
         <a href="/en/faq" class="etape-suivante">
           <strong>Help and FAQ</strong>
